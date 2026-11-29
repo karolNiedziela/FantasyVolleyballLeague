@@ -1,3 +1,4 @@
+using FantasyVolleyballLeague.Scraper.Extensions;
 using Microsoft.Extensions.Options;
 using Microsoft.Playwright;
 
@@ -41,7 +42,7 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
                 {
                     var delayMs = _options.WidgetRetryDelayMs << retries;
                     retries++;
-                    Console.WriteLine($"Widget load failed ({FirstLine(ex.Message)}). Retry {retries}/{_options.WidgetMaxRetries} in {delayMs} ms: {url}");
+                    Console.WriteLine($"Widget load failed ({ex.Message.FirstLine()}). Retry {retries}/{_options.WidgetMaxRetries} in {delayMs} ms: {url}");
                     await Task.Delay(delayMs);
                 }
             }
@@ -115,11 +116,6 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
         private static SourceBlockedException BlockedException(string url, string reason)
         {
             return new SourceBlockedException($"Widget host blocked the request ({reason}), probably Cloudflare rate limiting: {url}");
-        }
-
-        private static string FirstLine(string message)
-        {
-            return message.Split('\n')[0].Trim();
         }
     }
 }

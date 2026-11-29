@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using FantasyVolleyballLeague.Scraper.Extensions;
 using FantasyVolleyballLeague.Scraper.Models;
 using FantasyVolleyballLeague.Shared.Constants;
 using HtmlAgilityPack;

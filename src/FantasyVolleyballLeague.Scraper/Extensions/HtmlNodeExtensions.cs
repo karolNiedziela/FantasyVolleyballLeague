@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using HtmlAgilityPack;
 
-namespace FantasyVolleyballLeague.Scraper
+namespace FantasyVolleyballLeague.Scraper.Extensions
 {
     internal static partial class HtmlNodeExtensions
     {
@@ -48,6 +48,14 @@ namespace FantasyVolleyballLeague.Scraper
             AppendLines(node, line, lines);
             AddLine(line, lines);
             return lines;
+        }
+
+        /// <summary>
+        /// The attribute as a number; 0 when it is missing or not a number.
+        /// </summary>
+        public static int GetIntAttribute(this HtmlNode node, string attributeName)
+        {
+            return ParseIntOrNull(node.Attributes[attributeName]?.Value) ?? 0;
         }
 
         public static int? ParseIntOrNull(string? text)
