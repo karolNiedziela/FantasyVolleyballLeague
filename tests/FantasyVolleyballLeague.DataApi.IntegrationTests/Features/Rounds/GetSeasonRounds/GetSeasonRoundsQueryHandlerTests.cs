@@ -4,12 +4,13 @@ using FantasyVolleyballLeague.DataApi.Features.Rounds.GetSeasonRounds;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rounds.GetSeasonRounds
 {
     public sealed class GetSeasonRoundsQueryHandlerTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetSeasonRoundsQueryHandlerTests(DataApiFactory factory)
             : base(factory)

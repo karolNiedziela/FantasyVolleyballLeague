@@ -3,6 +3,7 @@ using FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagues;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Leagues.GetLeagues
 {
@@ -174,7 +175,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Leagues.GetL
 
         private static League League(string name, short divisionNumber, LeagueGender gender)
         {
-            return new League(name, divisionNumber, LeagueCountry.Poland.Id, gender.Id);
+            return new League(name, divisionNumber, Country.Poland.Id, gender.Id);
         }
 
         private Task<PagedResponse<GetLeaguesResponse>> Handle(GetLeaguesQuery query)

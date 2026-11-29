@@ -56,6 +56,1525 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.ToTable("Club");
                 });
 
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Country", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Country");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 20,
+                            Code = "ad",
+                            Name = "Andorra"
+                        },
+                        new
+                        {
+                            Id = 784,
+                            Code = "ae",
+                            Name = "United Arab Emirates"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "af",
+                            Name = "Afghanistan"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Code = "ag",
+                            Name = "Antigua & Barbuda"
+                        },
+                        new
+                        {
+                            Id = 660,
+                            Code = "ai",
+                            Name = "Anguilla"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Code = "al",
+                            Name = "Albania"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            Code = "am",
+                            Name = "Armenia"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Code = "ao",
+                            Name = "Angola"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Code = "aq",
+                            Name = "Antarctica"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Code = "ar",
+                            Name = "Argentina"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Code = "as",
+                            Name = "American Samoa"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            Code = "at",
+                            Name = "Austria"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Code = "au",
+                            Name = "Australia"
+                        },
+                        new
+                        {
+                            Id = 533,
+                            Code = "aw",
+                            Name = "Aruba"
+                        },
+                        new
+                        {
+                            Id = 248,
+                            Code = "ax",
+                            Name = "Åland Islands"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Code = "az",
+                            Name = "Azerbaijan"
+                        },
+                        new
+                        {
+                            Id = 70,
+                            Code = "ba",
+                            Name = "Bosnia & Herzegovina"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            Code = "bb",
+                            Name = "Barbados"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            Code = "bd",
+                            Name = "Bangladesh"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            Code = "be",
+                            Name = "Belgium"
+                        },
+                        new
+                        {
+                            Id = 854,
+                            Code = "bf",
+                            Name = "Burkina Faso"
+                        },
+                        new
+                        {
+                            Id = 100,
+                            Code = "bg",
+                            Name = "Bulgaria"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            Code = "bh",
+                            Name = "Bahrain"
+                        },
+                        new
+                        {
+                            Id = 108,
+                            Code = "bi",
+                            Name = "Burundi"
+                        },
+                        new
+                        {
+                            Id = 204,
+                            Code = "bj",
+                            Name = "Benin"
+                        },
+                        new
+                        {
+                            Id = 652,
+                            Code = "bl",
+                            Name = "St. Barthélemy"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            Code = "bm",
+                            Name = "Bermuda"
+                        },
+                        new
+                        {
+                            Id = 96,
+                            Code = "bn",
+                            Name = "Brunei"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            Code = "bo",
+                            Name = "Bolivia"
+                        },
+                        new
+                        {
+                            Id = 535,
+                            Code = "bq",
+                            Name = "Bonaire, Sint Eustatius and Saba"
+                        },
+                        new
+                        {
+                            Id = 76,
+                            Code = "br",
+                            Name = "Brazil"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            Code = "bs",
+                            Name = "Bahamas"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            Code = "bt",
+                            Name = "Bhutan"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            Code = "bv",
+                            Name = "Bouvet Island"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            Code = "bw",
+                            Name = "Botswana"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            Code = "by",
+                            Name = "Belarus"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            Code = "bz",
+                            Name = "Belize"
+                        },
+                        new
+                        {
+                            Id = 124,
+                            Code = "ca",
+                            Name = "Canada"
+                        },
+                        new
+                        {
+                            Id = 166,
+                            Code = "cc",
+                            Name = "Cocos (Keeling) Islands"
+                        },
+                        new
+                        {
+                            Id = 180,
+                            Code = "cd",
+                            Name = "Congo (DRC)"
+                        },
+                        new
+                        {
+                            Id = 140,
+                            Code = "cf",
+                            Name = "Central African Republic"
+                        },
+                        new
+                        {
+                            Id = 178,
+                            Code = "cg",
+                            Name = "Congo"
+                        },
+                        new
+                        {
+                            Id = 756,
+                            Code = "ch",
+                            Name = "Switzerland"
+                        },
+                        new
+                        {
+                            Id = 384,
+                            Code = "ci",
+                            Name = "Côte d’Ivoire"
+                        },
+                        new
+                        {
+                            Id = 184,
+                            Code = "ck",
+                            Name = "Cook Islands"
+                        },
+                        new
+                        {
+                            Id = 152,
+                            Code = "cl",
+                            Name = "Chile"
+                        },
+                        new
+                        {
+                            Id = 120,
+                            Code = "cm",
+                            Name = "Cameroon"
+                        },
+                        new
+                        {
+                            Id = 156,
+                            Code = "cn",
+                            Name = "China"
+                        },
+                        new
+                        {
+                            Id = 170,
+                            Code = "co",
+                            Name = "Colombia"
+                        },
+                        new
+                        {
+                            Id = 188,
+                            Code = "cr",
+                            Name = "Costa Rica"
+                        },
+                        new
+                        {
+                            Id = 192,
+                            Code = "cu",
+                            Name = "Cuba"
+                        },
+                        new
+                        {
+                            Id = 132,
+                            Code = "cv",
+                            Name = "Cabo Verde"
+                        },
+                        new
+                        {
+                            Id = 531,
+                            Code = "cw",
+                            Name = "Curaçao"
+                        },
+                        new
+                        {
+                            Id = 162,
+                            Code = "cx",
+                            Name = "Christmas Island"
+                        },
+                        new
+                        {
+                            Id = 196,
+                            Code = "cy",
+                            Name = "Cyprus"
+                        },
+                        new
+                        {
+                            Id = 203,
+                            Code = "cz",
+                            Name = "Czechia"
+                        },
+                        new
+                        {
+                            Id = 276,
+                            Code = "de",
+                            Name = "Germany"
+                        },
+                        new
+                        {
+                            Id = 262,
+                            Code = "dj",
+                            Name = "Djibouti"
+                        },
+                        new
+                        {
+                            Id = 208,
+                            Code = "dk",
+                            Name = "Denmark"
+                        },
+                        new
+                        {
+                            Id = 212,
+                            Code = "dm",
+                            Name = "Dominica"
+                        },
+                        new
+                        {
+                            Id = 214,
+                            Code = "do",
+                            Name = "Dominican Republic"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Code = "dz",
+                            Name = "Algeria"
+                        },
+                        new
+                        {
+                            Id = 218,
+                            Code = "ec",
+                            Name = "Ecuador"
+                        },
+                        new
+                        {
+                            Id = 233,
+                            Code = "ee",
+                            Name = "Estonia"
+                        },
+                        new
+                        {
+                            Id = 818,
+                            Code = "eg",
+                            Name = "Egypt"
+                        },
+                        new
+                        {
+                            Id = 732,
+                            Code = "eh",
+                            Name = "Western Sahara"
+                        },
+                        new
+                        {
+                            Id = 232,
+                            Code = "er",
+                            Name = "Eritrea"
+                        },
+                        new
+                        {
+                            Id = 724,
+                            Code = "es",
+                            Name = "Spain"
+                        },
+                        new
+                        {
+                            Id = 231,
+                            Code = "et",
+                            Name = "Ethiopia"
+                        },
+                        new
+                        {
+                            Id = 246,
+                            Code = "fi",
+                            Name = "Finland"
+                        },
+                        new
+                        {
+                            Id = 242,
+                            Code = "fj",
+                            Name = "Fiji"
+                        },
+                        new
+                        {
+                            Id = 238,
+                            Code = "fk",
+                            Name = "Falkland Islands"
+                        },
+                        new
+                        {
+                            Id = 583,
+                            Code = "fm",
+                            Name = "Micronesia"
+                        },
+                        new
+                        {
+                            Id = 234,
+                            Code = "fo",
+                            Name = "Faroe Islands"
+                        },
+                        new
+                        {
+                            Id = 250,
+                            Code = "fr",
+                            Name = "France"
+                        },
+                        new
+                        {
+                            Id = 266,
+                            Code = "ga",
+                            Name = "Gabon"
+                        },
+                        new
+                        {
+                            Id = 826,
+                            Code = "gb",
+                            Name = "United Kingdom"
+                        },
+                        new
+                        {
+                            Id = 308,
+                            Code = "gd",
+                            Name = "Grenada"
+                        },
+                        new
+                        {
+                            Id = 268,
+                            Code = "ge",
+                            Name = "Georgia"
+                        },
+                        new
+                        {
+                            Id = 254,
+                            Code = "gf",
+                            Name = "French Guiana"
+                        },
+                        new
+                        {
+                            Id = 831,
+                            Code = "gg",
+                            Name = "Guernsey"
+                        },
+                        new
+                        {
+                            Id = 288,
+                            Code = "gh",
+                            Name = "Ghana"
+                        },
+                        new
+                        {
+                            Id = 292,
+                            Code = "gi",
+                            Name = "Gibraltar"
+                        },
+                        new
+                        {
+                            Id = 304,
+                            Code = "gl",
+                            Name = "Greenland"
+                        },
+                        new
+                        {
+                            Id = 270,
+                            Code = "gm",
+                            Name = "Gambia"
+                        },
+                        new
+                        {
+                            Id = 324,
+                            Code = "gn",
+                            Name = "Guinea"
+                        },
+                        new
+                        {
+                            Id = 312,
+                            Code = "gp",
+                            Name = "Guadeloupe"
+                        },
+                        new
+                        {
+                            Id = 226,
+                            Code = "gq",
+                            Name = "Equatorial Guinea"
+                        },
+                        new
+                        {
+                            Id = 300,
+                            Code = "gr",
+                            Name = "Greece"
+                        },
+                        new
+                        {
+                            Id = 239,
+                            Code = "gs",
+                            Name = "South Georgia & South Sandwich Islands"
+                        },
+                        new
+                        {
+                            Id = 320,
+                            Code = "gt",
+                            Name = "Guatemala"
+                        },
+                        new
+                        {
+                            Id = 316,
+                            Code = "gu",
+                            Name = "Guam"
+                        },
+                        new
+                        {
+                            Id = 624,
+                            Code = "gw",
+                            Name = "Guinea-Bissau"
+                        },
+                        new
+                        {
+                            Id = 328,
+                            Code = "gy",
+                            Name = "Guyana"
+                        },
+                        new
+                        {
+                            Id = 344,
+                            Code = "hk",
+                            Name = "Hong Kong SAR"
+                        },
+                        new
+                        {
+                            Id = 334,
+                            Code = "hm",
+                            Name = "Heard & McDonald Islands"
+                        },
+                        new
+                        {
+                            Id = 340,
+                            Code = "hn",
+                            Name = "Honduras"
+                        },
+                        new
+                        {
+                            Id = 191,
+                            Code = "hr",
+                            Name = "Croatia"
+                        },
+                        new
+                        {
+                            Id = 332,
+                            Code = "ht",
+                            Name = "Haiti"
+                        },
+                        new
+                        {
+                            Id = 348,
+                            Code = "hu",
+                            Name = "Hungary"
+                        },
+                        new
+                        {
+                            Id = 360,
+                            Code = "id",
+                            Name = "Indonesia"
+                        },
+                        new
+                        {
+                            Id = 372,
+                            Code = "ie",
+                            Name = "Ireland"
+                        },
+                        new
+                        {
+                            Id = 376,
+                            Code = "il",
+                            Name = "Israel"
+                        },
+                        new
+                        {
+                            Id = 833,
+                            Code = "im",
+                            Name = "Isle of Man"
+                        },
+                        new
+                        {
+                            Id = 356,
+                            Code = "in",
+                            Name = "India"
+                        },
+                        new
+                        {
+                            Id = 86,
+                            Code = "io",
+                            Name = "British Indian Ocean Territory"
+                        },
+                        new
+                        {
+                            Id = 368,
+                            Code = "iq",
+                            Name = "Iraq"
+                        },
+                        new
+                        {
+                            Id = 364,
+                            Code = "ir",
+                            Name = "Iran"
+                        },
+                        new
+                        {
+                            Id = 352,
+                            Code = "is",
+                            Name = "Iceland"
+                        },
+                        new
+                        {
+                            Id = 380,
+                            Code = "it",
+                            Name = "Italy"
+                        },
+                        new
+                        {
+                            Id = 832,
+                            Code = "je",
+                            Name = "Jersey"
+                        },
+                        new
+                        {
+                            Id = 388,
+                            Code = "jm",
+                            Name = "Jamaica"
+                        },
+                        new
+                        {
+                            Id = 400,
+                            Code = "jo",
+                            Name = "Jordan"
+                        },
+                        new
+                        {
+                            Id = 392,
+                            Code = "jp",
+                            Name = "Japan"
+                        },
+                        new
+                        {
+                            Id = 404,
+                            Code = "ke",
+                            Name = "Kenya"
+                        },
+                        new
+                        {
+                            Id = 417,
+                            Code = "kg",
+                            Name = "Kyrgyzstan"
+                        },
+                        new
+                        {
+                            Id = 116,
+                            Code = "kh",
+                            Name = "Cambodia"
+                        },
+                        new
+                        {
+                            Id = 296,
+                            Code = "ki",
+                            Name = "Kiribati"
+                        },
+                        new
+                        {
+                            Id = 174,
+                            Code = "km",
+                            Name = "Comoros"
+                        },
+                        new
+                        {
+                            Id = 659,
+                            Code = "kn",
+                            Name = "St. Kitts & Nevis"
+                        },
+                        new
+                        {
+                            Id = 408,
+                            Code = "kp",
+                            Name = "North Korea"
+                        },
+                        new
+                        {
+                            Id = 410,
+                            Code = "kr",
+                            Name = "South Korea"
+                        },
+                        new
+                        {
+                            Id = 414,
+                            Code = "kw",
+                            Name = "Kuwait"
+                        },
+                        new
+                        {
+                            Id = 136,
+                            Code = "ky",
+                            Name = "Cayman Islands"
+                        },
+                        new
+                        {
+                            Id = 398,
+                            Code = "kz",
+                            Name = "Kazakhstan"
+                        },
+                        new
+                        {
+                            Id = 418,
+                            Code = "la",
+                            Name = "Laos"
+                        },
+                        new
+                        {
+                            Id = 422,
+                            Code = "lb",
+                            Name = "Lebanon"
+                        },
+                        new
+                        {
+                            Id = 662,
+                            Code = "lc",
+                            Name = "St. Lucia"
+                        },
+                        new
+                        {
+                            Id = 438,
+                            Code = "li",
+                            Name = "Liechtenstein"
+                        },
+                        new
+                        {
+                            Id = 144,
+                            Code = "lk",
+                            Name = "Sri Lanka"
+                        },
+                        new
+                        {
+                            Id = 430,
+                            Code = "lr",
+                            Name = "Liberia"
+                        },
+                        new
+                        {
+                            Id = 426,
+                            Code = "ls",
+                            Name = "Lesotho"
+                        },
+                        new
+                        {
+                            Id = 440,
+                            Code = "lt",
+                            Name = "Lithuania"
+                        },
+                        new
+                        {
+                            Id = 442,
+                            Code = "lu",
+                            Name = "Luxembourg"
+                        },
+                        new
+                        {
+                            Id = 428,
+                            Code = "lv",
+                            Name = "Latvia"
+                        },
+                        new
+                        {
+                            Id = 434,
+                            Code = "ly",
+                            Name = "Libya"
+                        },
+                        new
+                        {
+                            Id = 504,
+                            Code = "ma",
+                            Name = "Morocco"
+                        },
+                        new
+                        {
+                            Id = 492,
+                            Code = "mc",
+                            Name = "Monaco"
+                        },
+                        new
+                        {
+                            Id = 498,
+                            Code = "md",
+                            Name = "Moldova"
+                        },
+                        new
+                        {
+                            Id = 499,
+                            Code = "me",
+                            Name = "Montenegro"
+                        },
+                        new
+                        {
+                            Id = 663,
+                            Code = "mf",
+                            Name = "St. Martin"
+                        },
+                        new
+                        {
+                            Id = 450,
+                            Code = "mg",
+                            Name = "Madagascar"
+                        },
+                        new
+                        {
+                            Id = 584,
+                            Code = "mh",
+                            Name = "Marshall Islands"
+                        },
+                        new
+                        {
+                            Id = 807,
+                            Code = "mk",
+                            Name = "North Macedonia"
+                        },
+                        new
+                        {
+                            Id = 466,
+                            Code = "ml",
+                            Name = "Mali"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            Code = "mm",
+                            Name = "Myanmar"
+                        },
+                        new
+                        {
+                            Id = 496,
+                            Code = "mn",
+                            Name = "Mongolia"
+                        },
+                        new
+                        {
+                            Id = 446,
+                            Code = "mo",
+                            Name = "Macao SAR"
+                        },
+                        new
+                        {
+                            Id = 580,
+                            Code = "mp",
+                            Name = "Northern Mariana Islands"
+                        },
+                        new
+                        {
+                            Id = 474,
+                            Code = "mq",
+                            Name = "Martinique"
+                        },
+                        new
+                        {
+                            Id = 478,
+                            Code = "mr",
+                            Name = "Mauritania"
+                        },
+                        new
+                        {
+                            Id = 500,
+                            Code = "ms",
+                            Name = "Montserrat"
+                        },
+                        new
+                        {
+                            Id = 470,
+                            Code = "mt",
+                            Name = "Malta"
+                        },
+                        new
+                        {
+                            Id = 480,
+                            Code = "mu",
+                            Name = "Mauritius"
+                        },
+                        new
+                        {
+                            Id = 462,
+                            Code = "mv",
+                            Name = "Maldives"
+                        },
+                        new
+                        {
+                            Id = 454,
+                            Code = "mw",
+                            Name = "Malawi"
+                        },
+                        new
+                        {
+                            Id = 484,
+                            Code = "mx",
+                            Name = "Mexico"
+                        },
+                        new
+                        {
+                            Id = 458,
+                            Code = "my",
+                            Name = "Malaysia"
+                        },
+                        new
+                        {
+                            Id = 508,
+                            Code = "mz",
+                            Name = "Mozambique"
+                        },
+                        new
+                        {
+                            Id = 516,
+                            Code = "na",
+                            Name = "Namibia"
+                        },
+                        new
+                        {
+                            Id = 540,
+                            Code = "nc",
+                            Name = "New Caledonia"
+                        },
+                        new
+                        {
+                            Id = 562,
+                            Code = "ne",
+                            Name = "Niger"
+                        },
+                        new
+                        {
+                            Id = 574,
+                            Code = "nf",
+                            Name = "Norfolk Island"
+                        },
+                        new
+                        {
+                            Id = 566,
+                            Code = "ng",
+                            Name = "Nigeria"
+                        },
+                        new
+                        {
+                            Id = 558,
+                            Code = "ni",
+                            Name = "Nicaragua"
+                        },
+                        new
+                        {
+                            Id = 528,
+                            Code = "nl",
+                            Name = "Netherlands"
+                        },
+                        new
+                        {
+                            Id = 578,
+                            Code = "no",
+                            Name = "Norway"
+                        },
+                        new
+                        {
+                            Id = 524,
+                            Code = "np",
+                            Name = "Nepal"
+                        },
+                        new
+                        {
+                            Id = 520,
+                            Code = "nr",
+                            Name = "Nauru"
+                        },
+                        new
+                        {
+                            Id = 570,
+                            Code = "nu",
+                            Name = "Niue"
+                        },
+                        new
+                        {
+                            Id = 554,
+                            Code = "nz",
+                            Name = "New Zealand"
+                        },
+                        new
+                        {
+                            Id = 512,
+                            Code = "om",
+                            Name = "Oman"
+                        },
+                        new
+                        {
+                            Id = 591,
+                            Code = "pa",
+                            Name = "Panama"
+                        },
+                        new
+                        {
+                            Id = 604,
+                            Code = "pe",
+                            Name = "Peru"
+                        },
+                        new
+                        {
+                            Id = 258,
+                            Code = "pf",
+                            Name = "French Polynesia"
+                        },
+                        new
+                        {
+                            Id = 598,
+                            Code = "pg",
+                            Name = "Papua New Guinea"
+                        },
+                        new
+                        {
+                            Id = 608,
+                            Code = "ph",
+                            Name = "Philippines"
+                        },
+                        new
+                        {
+                            Id = 586,
+                            Code = "pk",
+                            Name = "Pakistan"
+                        },
+                        new
+                        {
+                            Id = 616,
+                            Code = "pl",
+                            Name = "Poland"
+                        },
+                        new
+                        {
+                            Id = 666,
+                            Code = "pm",
+                            Name = "St. Pierre & Miquelon"
+                        },
+                        new
+                        {
+                            Id = 612,
+                            Code = "pn",
+                            Name = "Pitcairn Islands"
+                        },
+                        new
+                        {
+                            Id = 630,
+                            Code = "pr",
+                            Name = "Puerto Rico"
+                        },
+                        new
+                        {
+                            Id = 275,
+                            Code = "ps",
+                            Name = "Palestine"
+                        },
+                        new
+                        {
+                            Id = 620,
+                            Code = "pt",
+                            Name = "Portugal"
+                        },
+                        new
+                        {
+                            Id = 585,
+                            Code = "pw",
+                            Name = "Palau"
+                        },
+                        new
+                        {
+                            Id = 600,
+                            Code = "py",
+                            Name = "Paraguay"
+                        },
+                        new
+                        {
+                            Id = 634,
+                            Code = "qa",
+                            Name = "Qatar"
+                        },
+                        new
+                        {
+                            Id = 638,
+                            Code = "re",
+                            Name = "Réunion"
+                        },
+                        new
+                        {
+                            Id = 642,
+                            Code = "ro",
+                            Name = "Romania"
+                        },
+                        new
+                        {
+                            Id = 688,
+                            Code = "rs",
+                            Name = "Serbia"
+                        },
+                        new
+                        {
+                            Id = 643,
+                            Code = "ru",
+                            Name = "Russia"
+                        },
+                        new
+                        {
+                            Id = 646,
+                            Code = "rw",
+                            Name = "Rwanda"
+                        },
+                        new
+                        {
+                            Id = 682,
+                            Code = "sa",
+                            Name = "Saudi Arabia"
+                        },
+                        new
+                        {
+                            Id = 90,
+                            Code = "sb",
+                            Name = "Solomon Islands"
+                        },
+                        new
+                        {
+                            Id = 690,
+                            Code = "sc",
+                            Name = "Seychelles"
+                        },
+                        new
+                        {
+                            Id = 729,
+                            Code = "sd",
+                            Name = "Sudan"
+                        },
+                        new
+                        {
+                            Id = 752,
+                            Code = "se",
+                            Name = "Sweden"
+                        },
+                        new
+                        {
+                            Id = 702,
+                            Code = "sg",
+                            Name = "Singapore"
+                        },
+                        new
+                        {
+                            Id = 654,
+                            Code = "sh",
+                            Name = "St Helena, Ascension, Tristan da Cunha"
+                        },
+                        new
+                        {
+                            Id = 705,
+                            Code = "si",
+                            Name = "Slovenia"
+                        },
+                        new
+                        {
+                            Id = 744,
+                            Code = "sj",
+                            Name = "Svalbard & Jan Mayen"
+                        },
+                        new
+                        {
+                            Id = 703,
+                            Code = "sk",
+                            Name = "Slovakia"
+                        },
+                        new
+                        {
+                            Id = 694,
+                            Code = "sl",
+                            Name = "Sierra Leone"
+                        },
+                        new
+                        {
+                            Id = 674,
+                            Code = "sm",
+                            Name = "San Marino"
+                        },
+                        new
+                        {
+                            Id = 686,
+                            Code = "sn",
+                            Name = "Senegal"
+                        },
+                        new
+                        {
+                            Id = 706,
+                            Code = "so",
+                            Name = "Somalia"
+                        },
+                        new
+                        {
+                            Id = 740,
+                            Code = "sr",
+                            Name = "Suriname"
+                        },
+                        new
+                        {
+                            Id = 728,
+                            Code = "ss",
+                            Name = "South Sudan"
+                        },
+                        new
+                        {
+                            Id = 678,
+                            Code = "st",
+                            Name = "São Tomé & Príncipe"
+                        },
+                        new
+                        {
+                            Id = 222,
+                            Code = "sv",
+                            Name = "El Salvador"
+                        },
+                        new
+                        {
+                            Id = 534,
+                            Code = "sx",
+                            Name = "Sint Maarten"
+                        },
+                        new
+                        {
+                            Id = 760,
+                            Code = "sy",
+                            Name = "Syria"
+                        },
+                        new
+                        {
+                            Id = 748,
+                            Code = "sz",
+                            Name = "Eswatini"
+                        },
+                        new
+                        {
+                            Id = 796,
+                            Code = "tc",
+                            Name = "Turks & Caicos Islands"
+                        },
+                        new
+                        {
+                            Id = 148,
+                            Code = "td",
+                            Name = "Chad"
+                        },
+                        new
+                        {
+                            Id = 260,
+                            Code = "tf",
+                            Name = "French Southern Territories"
+                        },
+                        new
+                        {
+                            Id = 768,
+                            Code = "tg",
+                            Name = "Togo"
+                        },
+                        new
+                        {
+                            Id = 764,
+                            Code = "th",
+                            Name = "Thailand"
+                        },
+                        new
+                        {
+                            Id = 762,
+                            Code = "tj",
+                            Name = "Tajikistan"
+                        },
+                        new
+                        {
+                            Id = 772,
+                            Code = "tk",
+                            Name = "Tokelau"
+                        },
+                        new
+                        {
+                            Id = 626,
+                            Code = "tl",
+                            Name = "Timor-Leste"
+                        },
+                        new
+                        {
+                            Id = 795,
+                            Code = "tm",
+                            Name = "Turkmenistan"
+                        },
+                        new
+                        {
+                            Id = 788,
+                            Code = "tn",
+                            Name = "Tunisia"
+                        },
+                        new
+                        {
+                            Id = 776,
+                            Code = "to",
+                            Name = "Tonga"
+                        },
+                        new
+                        {
+                            Id = 792,
+                            Code = "tr",
+                            Name = "Türkiye"
+                        },
+                        new
+                        {
+                            Id = 780,
+                            Code = "tt",
+                            Name = "Trinidad & Tobago"
+                        },
+                        new
+                        {
+                            Id = 798,
+                            Code = "tv",
+                            Name = "Tuvalu"
+                        },
+                        new
+                        {
+                            Id = 158,
+                            Code = "tw",
+                            Name = "Taiwan"
+                        },
+                        new
+                        {
+                            Id = 834,
+                            Code = "tz",
+                            Name = "Tanzania"
+                        },
+                        new
+                        {
+                            Id = 804,
+                            Code = "ua",
+                            Name = "Ukraine"
+                        },
+                        new
+                        {
+                            Id = 800,
+                            Code = "ug",
+                            Name = "Uganda"
+                        },
+                        new
+                        {
+                            Id = 581,
+                            Code = "um",
+                            Name = "U.S. Outlying Islands"
+                        },
+                        new
+                        {
+                            Id = 840,
+                            Code = "us",
+                            Name = "United States"
+                        },
+                        new
+                        {
+                            Id = 858,
+                            Code = "uy",
+                            Name = "Uruguay"
+                        },
+                        new
+                        {
+                            Id = 860,
+                            Code = "uz",
+                            Name = "Uzbekistan"
+                        },
+                        new
+                        {
+                            Id = 336,
+                            Code = "va",
+                            Name = "Vatican City"
+                        },
+                        new
+                        {
+                            Id = 670,
+                            Code = "vc",
+                            Name = "St. Vincent & Grenadines"
+                        },
+                        new
+                        {
+                            Id = 862,
+                            Code = "ve",
+                            Name = "Venezuela"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            Code = "vg",
+                            Name = "British Virgin Islands"
+                        },
+                        new
+                        {
+                            Id = 850,
+                            Code = "vi",
+                            Name = "U.S. Virgin Islands"
+                        },
+                        new
+                        {
+                            Id = 704,
+                            Code = "vn",
+                            Name = "Vietnam"
+                        },
+                        new
+                        {
+                            Id = 548,
+                            Code = "vu",
+                            Name = "Vanuatu"
+                        },
+                        new
+                        {
+                            Id = 876,
+                            Code = "wf",
+                            Name = "Wallis & Futuna"
+                        },
+                        new
+                        {
+                            Id = 882,
+                            Code = "ws",
+                            Name = "Samoa"
+                        },
+                        new
+                        {
+                            Id = 887,
+                            Code = "ye",
+                            Name = "Yemen"
+                        },
+                        new
+                        {
+                            Id = 175,
+                            Code = "yt",
+                            Name = "Mayotte"
+                        },
+                        new
+                        {
+                            Id = 710,
+                            Code = "za",
+                            Name = "South Africa"
+                        },
+                        new
+                        {
+                            Id = 894,
+                            Code = "zm",
+                            Name = "Zambia"
+                        },
+                        new
+                        {
+                            Id = 716,
+                            Code = "zw",
+                            Name = "Zimbabwe"
+                        });
+                });
+
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.League", b =>
                 {
                     b.Property<Guid>("Id")
@@ -87,40 +1606,6 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.ToTable("League", t =>
                         {
                             t.HasCheckConstraint("CK_Leagues_DivisionNumber", "\"DivisionNumber\" >= 1");
-                        });
-                });
-
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.LeagueCountry", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(2)
-                        .HasColumnType("character varying(2)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.ToTable("LeagueCountry");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Code = "pl",
-                            Name = "Poland"
                         });
                 });
 
@@ -406,6 +1891,9 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.Property<int?>("HeightCm")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("NationalityId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("NormalizedName")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -417,6 +1905,8 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("NationalityId");
 
                     b.HasIndex("NormalizedName");
 
@@ -919,7 +2409,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.League", b =>
                 {
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.LeagueCountry", "Country")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1029,7 +2519,14 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Country", "Nationality")
+                        .WithMany()
+                        .HasForeignKey("NationalityId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Gender");
+
+                    b.Navigation("Nationality");
                 });
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.PlayerMatchStatistics", b =>

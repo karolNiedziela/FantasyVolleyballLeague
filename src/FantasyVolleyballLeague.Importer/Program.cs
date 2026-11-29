@@ -31,6 +31,7 @@ builder.Services.AddTransient<IImportStep, RostersImportStep>();
 builder.Services.AddTransient<IImportStep, MatchesImportStep>();
 builder.Services.AddTransient<IImportStep, SeasonLeagueNamesImportStep>();
 builder.Services.AddTransient<IImportStep, ClubGroupingImportStep>();
+builder.Services.AddTransient<IImportStep, NationalitiesImportStep>();
 builder.Services.AddTransient<ImportRunner>();
 
 using var host = builder.Build();

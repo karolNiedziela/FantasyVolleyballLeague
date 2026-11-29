@@ -10,6 +10,8 @@ namespace FantasyVolleyballLeague.Importer.Import
 
         public const string ClubSplitsFileName = "club-splits.json";
 
+        public const string NationalitiesFileName = "nationalities.json";
+
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
             PropertyNameCaseInsensitive = true,

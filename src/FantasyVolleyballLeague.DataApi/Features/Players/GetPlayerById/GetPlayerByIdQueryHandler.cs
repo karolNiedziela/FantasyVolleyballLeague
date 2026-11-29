@@ -26,6 +26,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerById
                     x.FullName,
                     Gender = x.Gender.Code,
                     x.DateOfBirth,
+                    Nationality = x.Nationality == null ? null : x.Nationality.Code,
                     x.HeightCm,
                     x.WeightKg,
                     x.AttackReachCm
@@ -46,6 +47,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerById
                 FullName = player.FullName,
                 Gender = player.Gender,
                 DateOfBirth = player.DateOfBirth,
+                Nationality = player.Nationality,
                 HeightCm = player.HeightCm,
                 WeightKg = player.WeightKg,
                 AttackReachCm = player.AttackReachCm,

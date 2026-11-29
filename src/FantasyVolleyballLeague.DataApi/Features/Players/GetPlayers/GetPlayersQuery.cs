@@ -7,6 +7,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayers
 {
     internal sealed record GetPlayersQuery(
         [FromQuery(Name = PlayerQueryParameters.Gender)] string? Gender = null,
+        [FromQuery(Name = PlayerQueryParameters.Nationality)] string? Nationality = null,
         [FromQuery(Name = PlayerQueryParameters.Position)] string? Position = null,
         [FromQuery(Name = PlayerQueryParameters.RosterId)] Guid? RosterId = null,
         [FromQuery(Name = PlayerQueryParameters.SeasonId)] Guid? SeasonId = null,

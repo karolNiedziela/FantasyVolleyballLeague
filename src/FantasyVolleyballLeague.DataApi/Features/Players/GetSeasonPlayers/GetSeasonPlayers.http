@@ -12,6 +12,10 @@ Accept: application/json
 GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/players?q=kaczmarek lukasz
 Accept: application/json
 
+### Polish players of the season (nationality: ISO 3166-1 alpha-2 code in lowercase)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/players?nationality=pl
+Accept: application/json
+
 ### Setters of the season: the position is the one from this season
 GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/players?position=setter
 Accept: application/json

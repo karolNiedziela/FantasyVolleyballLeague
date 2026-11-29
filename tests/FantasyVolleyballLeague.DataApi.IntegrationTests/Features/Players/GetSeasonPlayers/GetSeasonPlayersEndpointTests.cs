@@ -7,6 +7,7 @@ using FantasyVolleyballLeague.DataApi.Features.Players;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetS
 {
     public sealed class GetSeasonPlayersEndpointTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetSeasonPlayersEndpointTests(DataApiFactory factory)
             : base(factory)
@@ -138,6 +139,8 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetS
         }
 
         [Theory]
+        [InlineData("nationality", "PL")]
+        [InlineData("nationality", "xx")]
         [InlineData("position", "striker")]
         [InlineData("position", "Setter")]
         public async Task GetSeasonPlayers_Should_ReturnBadRequest_When_ALookupCodeIsUnknown(string parameter, string value)

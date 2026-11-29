@@ -97,6 +97,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rosters.GetRosterById
                     PlayerId = x.PlayerId,
                     FullName = x.Player.FullName,
                     DateOfBirth = x.Player.DateOfBirth,
+                    Nationality = x.Player.Nationality == null ? null : x.Player.Nationality.Code,
                     HeightCm = x.Player.HeightCm,
                     WeightKg = x.Player.WeightKg,
                     AttackReachCm = x.Player.AttackReachCm,

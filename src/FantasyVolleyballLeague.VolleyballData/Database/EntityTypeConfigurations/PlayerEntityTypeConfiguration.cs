@@ -33,6 +33,11 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.EntityTypeConfiguratio
                 .WithMany()
                 .HasForeignKey(p => p.GenderId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(p => p.Nationality)
+                .WithMany()
+                .HasForeignKey(p => p.NationalityId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

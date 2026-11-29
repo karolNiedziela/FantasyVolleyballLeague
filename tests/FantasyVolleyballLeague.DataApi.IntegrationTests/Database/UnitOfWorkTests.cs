@@ -1,5 +1,6 @@
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Database
@@ -42,7 +43,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Database
 
         private static League CreateLeague()
         {
-            return new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+            return new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
         }
 
         private Task<int> CountLeaguesAsync()

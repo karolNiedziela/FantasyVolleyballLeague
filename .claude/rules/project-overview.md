@@ -90,7 +90,11 @@ League → Season → Phase → Round (with `Stage`) → Match → SetScore / Pl
   name), and `club-splits.json` splits an id that passed to another club from a given season (a licence transfer). A
   successor of a dissolved club is a separate club (as on volleybox.net). A club is named after its newest roster, and
   the men's and women's sections are different clubs.
-- `Player` is a **global person**. Its `ExternalId` is the player id. `RosterPlayer` is the season
+- `Country` is the lookup of all ISO 3166-1 countries (`Id` = the numeric code, 616 for Poland; `Code` = lower-case
+  alpha-2): the country of a `League` and the nationality of a `Player`.
+- `Player` is a **global person**. Its `ExternalId` is the player id. `Player.Nationality` is the sporting nationality
+  (a `Country`), entered by hand in `Importer/ManualData/nationalities.json` (by gender and player id, the country
+  by its code), because the websites do not give it. `RosterPlayer` is the season
   roster entry (shirt number, position, `MemberFrom`/`MemberTo` = the dates the player belonged to the club, taken from his career).
 - `StaffMember` is a coach or club official, without a website id: identified by the normalized name (unique), so
   namesakes are one person. `RosterStaffMember` is a role (`StaffRole`: head, second, third coach, president) in a

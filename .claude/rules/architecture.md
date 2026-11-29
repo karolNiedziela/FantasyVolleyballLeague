@@ -30,12 +30,13 @@ Project references:
 ### Importer layout
 
 `ImportRunner` runs the `IImportStep`s ordered by `Order` (`RostersImportStep`, `MatchesImportStep`, then
-`SeasonLeagueNamesImportStep`, which sets the league name of each season, and `ClubGroupingImportStep`, which groups the rosters
-into clubs) and writes an
+`SeasonLeagueNamesImportStep`, which sets the league name of each season, `ClubGroupingImportStep`, which groups the rosters
+into clubs, and `NationalitiesImportStep`, which sets the nationalities of the players) and writes an
 `ImportReport` (unresolved players, file errors, warnings, counters) next to the data. `Records/*File` are the DTOs
 that mirror the raw JSON and the manual data files, `ManualData/*.json` is the data entered by hand (in git, copied to
-the output: `league-names.json`, `clubs.json`, `club-splits.json`), `Import/` holds the pure helpers (`RosterMatching`, `PlayerNameKey`,
-`CareerMembership`, `SeasonNameIndex`, `StatisticsParsing`, `LeagueNaming`, `ClubKey`, `ClubGrouping`, `RosterStaffChanges`) and the readers
+the output: `league-names.json`, `clubs.json`, `club-splits.json`, `nationalities.json`), `Import/` holds the pure helpers (`RosterMatching`, `PlayerNameKey`,
+`CareerMembership`, `SeasonNameIndex`, `StatisticsParsing`, `LeagueNaming`, `ClubKey`, `ClubGrouping`, `RosterStaffChanges`,
+`PlayerNationalities`) and the readers
 `RawDataReader` (raw JSON; tested on read-only files in `Fixtures/RawData`) and `ManualDataReader` (reads and validates
 the manual files; `Fixtures/ManualData`)
 that `Importer.Tests` cover, and `Steps/` holds the steps and the per-match context.
@@ -123,7 +124,7 @@ implements `IPagedQuery` must call `.WithPaging()`. Without them a bad `sort` or
 Range and allow-list checks stay in the filters. Unparseable parameters (`?offset=abc`) are handled by the framework
 and `GlobalExceptionHandler`.
 
-Lookups (gender, country, position, match status, statistics level) are exposed by their `Code`: a stable `snake_case`
+Lookups (gender, country, position, match status, statistics level, staff role) are exposed by their `Code`: a stable `snake_case`
 value (`women`, `outside_hitter`, `lineup_only`; countries use lowercase ISO 3166-1 alpha-2, `pl`), never by id or
 `Name`. Responses carry the plain code (`"gender": "women"`); labels and translations belong to the clients. A lookup
 filter is a `string?` query parameter registered with `.WithCodeFilter(parameter, description, codes)`, which answers
@@ -182,11 +183,11 @@ Postgres sorts text with the database collation (`en_US.utf8`), which sorts Poli
 - **When the first league from another country is added, replace this.** No single collation is right for all
   languages (Turkish `I`/`İ`, Czech `ch` after `h`, Polish `Ł`/`Ś`), and a collation belongs to a column or an
   expression, never to a row. Planned design:
-  - `LeagueCountry` gets a collation name (Poland `pl-x-icu`, Turkey `tr-x-icu`, Italy `it-x-icu`).
+  - `Country` gets a collation name (Poland `pl-x-icu`, Turkey `tr-x-icu`, Italy `it-x-icu`).
   - Remove the column collations with a migration (they would force one language on all rows).
   - Sorting by name for lists spanning countries groups by country first (`ORDER BY CountryId`), then sorts each
     group with its own collation. `EF.Functions.Collate` needs a constant, so generate one
-    `CASE WHEN CountryId = n THEN Collate(Name, "<collation>") END` ordering per country from `LeagueCountry.All`.
+    `CASE WHEN CountryId = n THEN Collate(Name, "<collation>") END` ordering per country from `Country.All`.
   - `SortMap` allows one expression per sort key today. A key must be able to produce several orderings.
   - `Player` and `StaffMember` have no country, so decide the rule for their names (for example use the country of the league being
     queried, or a neutral collation such as `und-x-icu`).

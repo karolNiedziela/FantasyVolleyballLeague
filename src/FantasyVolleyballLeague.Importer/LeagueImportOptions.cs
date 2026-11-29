@@ -1,4 +1,4 @@
-﻿using FantasyVolleyballLeague.VolleyballData.Domain;
+﻿using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.Importer
 {
@@ -17,9 +17,9 @@ namespace FantasyVolleyballLeague.Importer
 
         public short DivisionNumber { get; set; }
 
-        public LeagueCountry ResolveCountry()
+        public Country ResolveCountry()
         {
-            return LeagueCountry.All.FirstOrDefault(c => string.Equals(c.Name, Country, StringComparison.OrdinalIgnoreCase))
+            return VolleyballData.Domain.Lookups.Country.All.FirstOrDefault(c => string.Equals(c.Name, Country, StringComparison.OrdinalIgnoreCase))
                 ?? throw new InvalidOperationException($"Unknown country '{Country}' for league '{Key}'.");
         }
 

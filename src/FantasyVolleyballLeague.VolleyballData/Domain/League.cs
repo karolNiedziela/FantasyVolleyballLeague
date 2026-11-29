@@ -1,3 +1,5 @@
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
+
 namespace FantasyVolleyballLeague.VolleyballData.Domain
 {
     internal sealed class League : Entity
@@ -8,7 +10,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
 
         public int CountryId { get; private set; }
 
-        public LeagueCountry Country { get; private set; } = default!;
+        public Country Country { get; private set; } = default!;
 
         public int GenderId { get; private set; }
 

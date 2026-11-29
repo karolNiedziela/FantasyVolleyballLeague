@@ -15,6 +15,8 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players
 
         public DateOnly? DateOfBirth { get; init; }
 
+        public string? Nationality { get; init; }
+
         public int? HeightCm { get; init; }
 
         public int? WeightKg { get; init; }

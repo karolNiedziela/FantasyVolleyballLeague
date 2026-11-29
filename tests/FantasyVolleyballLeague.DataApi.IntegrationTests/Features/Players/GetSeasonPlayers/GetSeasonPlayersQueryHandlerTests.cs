@@ -4,12 +4,13 @@ using FantasyVolleyballLeague.DataApi.Features.Players.GetSeasonPlayers;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetSeasonPlayers
 {
     public sealed class GetSeasonPlayersQueryHandlerTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetSeasonPlayersQueryHandlerTests(DataApiFactory factory)
             : base(factory)
@@ -37,6 +38,29 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetS
 
             page.ShouldNotBeNull().Items.ShouldBeEmpty();
             page.TotalCount.ShouldBe(0);
+        }
+
+        [Fact]
+        public async Task HandleAsync_Should_FilterByNationality()
+        {
+            var season = SeasonSeeds.Season(_men, 2023);
+            var club = NameSeeds.Club(_men, "Lublin");
+            var roster = NameSeeds.Roster(_men, season, club, "Lublin");
+            var pole = NameSeeds.Player("Jan Kowalski", nationality: Country.FromCode("pl"));
+            var frenchman = NameSeeds.Player("Jean Dupont", nationality: Country.FromCode("fr"));
+            await SeedAsync(
+                _men,
+                season,
+                club,
+                roster,
+                pole,
+                frenchman,
+                NameSeeds.RosterPlayer(roster, pole),
+                NameSeeds.RosterPlayer(roster, frenchman));
+
+            var page = await Handle(new GetSeasonPlayersQuery(season.Id, Nationality: "pl"));
+
+            page.ShouldNotBeNull().Items.ShouldHaveSingleItem().Id.ShouldBe(pole.Id);
         }
 
         [Fact]

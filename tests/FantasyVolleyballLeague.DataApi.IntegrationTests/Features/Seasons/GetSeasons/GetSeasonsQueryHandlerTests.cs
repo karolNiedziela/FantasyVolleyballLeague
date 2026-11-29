@@ -4,13 +4,14 @@ using FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasons;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Seasons.GetSeasons
 {
     public sealed class GetSeasonsQueryHandlerTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
-        private readonly League _women = new League("Women's league", 1, LeagueCountry.Poland.Id, LeagueGender.Women.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _women = new League("Women's league", 1, Country.Poland.Id, LeagueGender.Women.Id);
 
         public GetSeasonsQueryHandlerTests(DataApiFactory factory)
             : base(factory)
@@ -29,7 +30,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Seasons.GetS
         [Fact]
         public async Task HandleAsync_Should_ReturnTheLeagueNameOfTheSeason()
         {
-            var league = new League("TAURON Liga", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+            var league = new League("TAURON Liga", 1, Country.Poland.Id, LeagueGender.Men.Id);
             await SeedAsync(league, SeasonSeeds.Season(league, 2023, leagueName: "PlusLiga"));
 
             var page = await Handle(new GetSeasonsQuery());

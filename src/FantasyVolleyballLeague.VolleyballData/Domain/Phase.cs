@@ -1,4 +1,6 @@
-﻿namespace FantasyVolleyballLeague.VolleyballData.Domain
+﻿using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
+
+namespace FantasyVolleyballLeague.VolleyballData.Domain
 {
     internal sealed class Phase : Entity
     {

@@ -1,6 +1,6 @@
 using FantasyVolleyballLeague.Shared.Constants;
 
-namespace FantasyVolleyballLeague.VolleyballData.Domain
+namespace FantasyVolleyballLeague.VolleyballData.Domain.Lookups
 {
     internal sealed class StaffRole
     {

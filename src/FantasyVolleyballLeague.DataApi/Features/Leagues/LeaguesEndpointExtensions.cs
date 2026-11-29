@@ -1,6 +1,7 @@
 using FantasyVolleyballLeague.DataApi.Common.API;
 using FantasyVolleyballLeague.DataApi.Common.API.Lookups;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Leagues
 {
@@ -24,7 +25,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Leagues
             return builder.WithCodeFilter(
                 LeaguesQueryParameters.Country,
                 "Country of the league, ISO 3166-1 alpha-2 code in lowercase.",
-                LeagueCountry.All.Select(country => country.Code));
+                Country.All.Select(country => country.Code));
         }
     }
 }

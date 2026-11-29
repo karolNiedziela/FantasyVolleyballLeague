@@ -3,13 +3,14 @@ using FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerRosters;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetPlayerRosters
 {
     public sealed class GetPlayerRostersQueryHandlerTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
-        private readonly League _secondDivision = new League("Men's second league", 2, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _secondDivision = new League("Men's second league", 2, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetPlayerRostersQueryHandlerTests(DataApiFactory factory)
             : base(factory)

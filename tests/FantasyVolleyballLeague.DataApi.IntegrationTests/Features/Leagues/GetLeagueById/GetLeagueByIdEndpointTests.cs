@@ -4,6 +4,7 @@ using System.Net.Mime;
 using FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagueById;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -59,7 +60,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Leagues.GetL
 
         private static League League(string name, short divisionNumber, LeagueGender gender)
         {
-            return new League(name, divisionNumber, LeagueCountry.Poland.Id, gender.Id);
+            return new League(name, divisionNumber, Country.Poland.Id, gender.Id);
         }
 
         private async Task<HttpResponseMessage> Get(string pathAndQuery)

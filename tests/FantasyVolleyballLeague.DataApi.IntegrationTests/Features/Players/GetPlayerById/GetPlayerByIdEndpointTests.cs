@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
     {
         private const string Players = "/api/v1/players";
 
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetPlayerByIdEndpointTests(DataApiFactory factory)
             : base(factory)
@@ -29,6 +30,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
             var roster = NameSeeds.Roster(_men, season, club, "Lublin");
             var player = new Player(LeagueGender.Men.Id, "Jan Kowalski", externalId: 77);
             player.UpdateProfile("Jan Kowalski", new DateOnly(1990, 1, 31), 200, 95, 345);
+            player.AssignNationality(Country.FromCode("pl"));
             await SeedAsync(
                 _men,
                 season,
@@ -43,8 +45,9 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
             response.ShouldHaveMediaType(MediaTypeNames.Application.Json);
             var root = (await response.Content.ReadFromJsonAsync<JsonObject>(TestContext.Current.CancellationToken)).ShouldNotBeNull();
             PropertyNames(root).ShouldBe(
-                ["id", "externalId", "fullName", "gender", "dateOfBirth", "heightCm", "weightKg", "attackReachCm", "currentRoster"],
+                ["id", "externalId", "fullName", "gender", "dateOfBirth", "nationality", "heightCm", "weightKg", "attackReachCm", "currentRoster"],
                 ignoreOrder: true);
+            root["nationality"]!.GetValue<string>().ShouldBe("pl");
             root["externalId"]!.GetValue<int>().ShouldBe(77);
             root["gender"]!.GetValue<string>().ShouldBe("men");
             root["dateOfBirth"]!.GetValue<string>().ShouldBe("1990-01-31");

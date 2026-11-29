@@ -6,6 +6,7 @@ using FantasyVolleyballLeague.DataApi.Features.Seasons;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,8 +14,8 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Seasons.GetL
 {
     public sealed class GetLeagueSeasonsEndpointTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
-        private readonly League _women = new League("Women's league", 1, LeagueCountry.Poland.Id, LeagueGender.Women.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _women = new League("Women's league", 1, Country.Poland.Id, LeagueGender.Women.Id);
 
         public GetLeagueSeasonsEndpointTests(DataApiFactory factory)
             : base(factory)

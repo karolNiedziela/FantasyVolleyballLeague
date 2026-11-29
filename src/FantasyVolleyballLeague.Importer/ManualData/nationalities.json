@@ -1,0 +1,23 @@
+[
+  { "gender": "men", "externalId": 1579, "name": "Mateusz Bieniek", "nationality": "pl" },
+  { "gender": "men", "externalId": 2281, "name": "Tomasz Fornal", "nationality": "pl" },
+  { "gender": "men", "externalId": 2479, "name": "Aleks Grozdanov", "nationality": "bg" },
+  { "gender": "men", "externalId": 2839, "name": "Daenan Gyimah", "nationality": "ca" },
+  { "gender": "men", "externalId": 1078, "name": "Karol Kłos", "nationality": "pl" },
+  { "gender": "men", "externalId": 803, "name": "Jakub Kochanowski", "nationality": "pl" },
+  { "gender": "men", "externalId": 1453, "name": "Marcin Komenda", "nationality": "pl" },
+  { "gender": "men", "externalId": 2480, "name": "Wilfredo Leon Venero", "nationality": "pl" },
+  { "gender": "men", "externalId": 2433, "name": "Yacine Louati", "nationality": "fr" },
+  { "gender": "men", "externalId": 3260, "name": "Tomohiro Ogawa", "nationality": "jp" },
+  { "gender": "men", "externalId": 3268, "name": "Yuri Romano", "nationality": "it" },
+  { "gender": "men", "externalId": 2532, "name": "Aaron Russell", "nationality": "us" },
+  { "gender": "men", "externalId": 2841, "name": "Kamil Rychlicki", "nationality": "it" },
+  { "gender": "men", "externalId": 2443, "name": "Yurii Semeniuk", "nationality": "ua" },
+  { "gender": "men", "externalId": 87, "name": "Aleksander Śliwka", "nationality": "pl" },
+  { "gender": "men", "externalId": 3259, "name": "Ran Takahashi", "nationality": "jp" },
+  { "gender": "men", "externalId": 1728, "name": "Miguel Tavares Rodrigues", "nationality": "pt" },
+  { "gender": "men", "externalId": 1149, "name": "Kévin Tillie", "nationality": "fr" },
+  { "gender": "men", "externalId": 1786, "name": "Moussé Gueye", "nationality": "fr" },
+  { "gender": "men", "externalId": 1603, "name": "Mateusz Malinowski", "nationality": "pl" },
+  { "gender": "men", "externalId": 842, "name": "Jakub Wachnik", "nationality": "pl" }
+]

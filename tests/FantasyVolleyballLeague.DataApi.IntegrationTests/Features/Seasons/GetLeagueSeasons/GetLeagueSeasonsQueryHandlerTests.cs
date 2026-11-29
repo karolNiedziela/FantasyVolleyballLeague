@@ -4,13 +4,14 @@ using FantasyVolleyballLeague.DataApi.Features.Seasons.GetLeagueSeasons;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Seasons.GetLeagueSeasons
 {
     public sealed class GetLeagueSeasonsQueryHandlerTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
-        private readonly League _women = new League("Women's league", 1, LeagueCountry.Poland.Id, LeagueGender.Women.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _women = new League("Women's league", 1, Country.Poland.Id, LeagueGender.Women.Id);
 
         public GetLeagueSeasonsQueryHandlerTests(DataApiFactory factory)
             : base(factory)

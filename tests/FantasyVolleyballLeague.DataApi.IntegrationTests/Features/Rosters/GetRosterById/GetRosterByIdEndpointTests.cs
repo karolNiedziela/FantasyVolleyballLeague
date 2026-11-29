@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetR
     {
         private const string Rosters = "/api/v1/rosters";
 
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetRosterByIdEndpointTests(DataApiFactory factory)
             : base(factory)
@@ -61,6 +62,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetR
                     "playerId",
                     "fullName",
                     "dateOfBirth",
+                    "nationality",
                     "heightCm",
                     "weightKg",
                     "attackReachCm",
@@ -71,6 +73,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetR
                 ],
                 ignoreOrder: true);
             playerNode["dateOfBirth"]!.GetValue<string>().ShouldBe("1994-12-02");
+            playerNode["nationality"].ShouldBeNull();
             playerNode["heightCm"].ShouldBeNull();
             playerNode["position"]!.GetValue<string>().ShouldBe("opposite_hitter");
             playerNode["memberFrom"]!.GetValue<string>().ShouldBe("2023-09-01");
