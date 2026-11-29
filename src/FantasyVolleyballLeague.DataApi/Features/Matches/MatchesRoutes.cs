@@ -4,6 +4,8 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches
     {
         public const string Resource = "/matches";
 
+        public const string ResourceById = Resource + "/{id:guid}";
+
         public const string BySeason = "/seasons/{seasonId:guid}/matches";
 
         public const string ByRound = "/rounds/{roundId:guid}/matches";
