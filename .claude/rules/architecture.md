@@ -58,6 +58,7 @@ The backend is split by product area, not by technical layer. Do not add Domain/
 
       src/FantasyVolleyballLeague.DataApi/
       ├── Common/          # Shared plumbing (endpoint scanning, versioning, base types)
+      │   └── Extensions/  # Static extensions unrelated to the API (for example DateOnly)
       ├── Features/        # Vertical slices — one folder per feature
       └── Infrastructure/  # DI wiring
 

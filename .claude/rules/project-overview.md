@@ -79,6 +79,10 @@ tauronliga.pl / tauron1liga.pl ──(Scraper, Playwright)──► data/raw/*.j
 
 League → Season → Phase → Round (with `Stage`) → Match → SetScore / PlayerMatchStatistics; Club → Roster (per season).
 
+`Match.HomeSetsWon` and `AwaySetsWon` are stored columns, set by `Match.ReplaceSets` (the number of sets with a higher
+score); both are `null` while a match has no sets, so the API shows no `0:0` for a match that was not played. The
+Importer needs no extra field.
+
 - `Season.LeagueName` is the name of the league in that season (`PlusLiga` in 2015/16); `League.Name` is the current
   name. The Importer sets it from `Importer/ManualData/league-names.json`, because the league websites show the current
   brand for old seasons too.
