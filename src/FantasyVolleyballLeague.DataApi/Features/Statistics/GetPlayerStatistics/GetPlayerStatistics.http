@@ -1,0 +1,26 @@
+@PlayerId = 00000000-0000-0000-0000-000000000000
+@SeasonId = 00000000-0000-0000-0000-000000000000
+
+### Statistics of a player, match by match (take the id from GET /players; defaults: newest first, offset 0, limit 25)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/{{PlayerId}}/statistics
+Accept: application/json
+
+### Oldest first
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/{{PlayerId}}/statistics?sort=date
+Accept: application/json
+
+### One season
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/{{PlayerId}}/statistics?seasonId={{SeasonId}}
+Accept: application/json
+
+### Matches in a date range (UTC days, both inclusive)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/{{PlayerId}}/statistics?dateFrom=2025-10-01&dateTo=2025-12-31
+Accept: application/json
+
+### Error: the player does not exist (404)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/00000000-0000-0000-0000-000000000001/statistics
+Accept: application/json
+
+### Error: dateFrom is later than dateTo (400)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/{{PlayerId}}/statistics?dateFrom=2025-11-01&dateTo=2025-10-31
+Accept: application/json
