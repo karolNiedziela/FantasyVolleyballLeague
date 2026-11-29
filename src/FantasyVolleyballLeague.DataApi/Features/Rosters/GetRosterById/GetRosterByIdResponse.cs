@@ -2,7 +2,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Rosters.GetRosterById
 {
-    internal sealed class GetRosterByIdResponse
+    internal sealed record GetRosterByIdResponse
     {
         public Guid Id { get; init; }
 

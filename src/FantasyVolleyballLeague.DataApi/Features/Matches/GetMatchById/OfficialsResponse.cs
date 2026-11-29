@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
 {
-    internal sealed class OfficialsResponse
+    internal sealed record OfficialsResponse
     {
         public string? FirstReferee { get; init; }
 

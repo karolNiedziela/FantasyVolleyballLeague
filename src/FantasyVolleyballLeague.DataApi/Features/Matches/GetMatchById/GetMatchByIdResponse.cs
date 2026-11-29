@@ -2,7 +2,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
 {
-    internal sealed class GetMatchByIdResponse
+    internal sealed record GetMatchByIdResponse
     {
         public Guid Id { get; init; }
 

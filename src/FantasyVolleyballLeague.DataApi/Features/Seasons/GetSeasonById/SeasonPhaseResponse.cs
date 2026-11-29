@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasonById
 {
-    internal sealed class SeasonPhaseResponse
+    internal sealed record SeasonPhaseResponse
     {
         public Guid Id { get; init; }
 

@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetMatchStatistics
 {
-    internal sealed class GetMatchStatisticsResponse
+    internal sealed record GetMatchStatisticsResponse
     {
         public Guid MatchId { get; init; }
 

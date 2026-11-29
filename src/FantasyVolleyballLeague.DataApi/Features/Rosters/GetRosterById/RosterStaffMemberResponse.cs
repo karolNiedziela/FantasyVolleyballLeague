@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Features.Rosters.GetRosterById
 {
-    internal sealed class RosterStaffMemberResponse
+    internal sealed record RosterStaffMemberResponse
     {
         public Guid StaffMemberId { get; init; }
 

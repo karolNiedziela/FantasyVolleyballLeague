@@ -5,7 +5,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerRosters
     /// <summary>
     /// One roster player of the career: the player on one roster (a club in one season).
     /// </summary>
-    internal sealed class PlayerCareerResponse
+    internal sealed record PlayerCareerResponse
     {
         public RosterSummaryResponse Roster { get; init; } = new();
 

@@ -3,7 +3,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetPlayerStatistics
 {
-    internal sealed class PlayerStatisticsResponse : PlayerMatchStatisticsResponse
+    internal sealed record PlayerStatisticsResponse : PlayerMatchStatisticsResponse
     {
         public RosterSummaryResponse Roster { get; init; } = new();
 
