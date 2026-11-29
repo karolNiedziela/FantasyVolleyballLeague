@@ -1,0 +1,13 @@
+@MatchId = 00000000-0000-0000-0000-000000000000
+
+### Statistics of a match, grouped into the home and the away roster (take the id from GET /matches?hasStatistics=true)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches/{{MatchId}}/statistics
+Accept: application/json
+
+### Error: the match does not exist (404)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches/00000000-0000-0000-0000-000000000001/statistics
+Accept: application/json
+
+### Error: the id is not a GUID (404, the route does not match)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches/not-a-guid/statistics
+Accept: application/json

@@ -1,0 +1,9 @@
+namespace FantasyVolleyballLeague.DataApi.Features.Statistics
+{
+    internal static class StatisticsRoutes
+    {
+        public const string OfMatch = "/matches/{matchId:guid}/statistics";
+
+        public const string Tag = "Statistics";
+    }
+}
