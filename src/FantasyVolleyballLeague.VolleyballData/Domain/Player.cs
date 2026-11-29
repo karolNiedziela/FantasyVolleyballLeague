@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.Shared.Text;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.VolleyballData.Domain
 {
@@ -35,6 +36,10 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
 
         public int? AttackReachCm { get; private set; }
 
+        public int? NationalityId { get; private set; }
+
+        public Country? Nationality { get; private set; } = default!;
+
         private Player() { }
 
         public Player(int genderId, string fullName, int? externalId)
@@ -53,6 +58,11 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
             HeightCm = heightCm ?? HeightCm;
             WeightKg = weightKg ?? WeightKg;
             AttackReachCm = attackReachCm ?? AttackReachCm;
+        }
+
+        public void AssignNationality(Country? nationality)
+        {
+            NationalityId = nationality?.Id;
         }
 
         /// <summary>

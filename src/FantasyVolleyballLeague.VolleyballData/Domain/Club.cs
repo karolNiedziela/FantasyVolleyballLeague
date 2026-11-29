@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.Shared.Text;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.VolleyballData.Domain
 {

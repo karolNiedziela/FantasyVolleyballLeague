@@ -1,4 +1,4 @@
-namespace FantasyVolleyballLeague.VolleyballData.Domain
+namespace FantasyVolleyballLeague.VolleyballData.Domain.Lookups
 {
     internal sealed class LeagueGender
     {

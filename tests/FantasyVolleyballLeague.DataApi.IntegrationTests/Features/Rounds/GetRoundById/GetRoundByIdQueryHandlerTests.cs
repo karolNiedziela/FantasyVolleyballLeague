@@ -2,12 +2,13 @@ using FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rounds.GetRoundById
 {
     public sealed class GetRoundByIdQueryHandlerTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetRoundByIdQueryHandlerTests(DataApiFactory factory)
             : base(factory)

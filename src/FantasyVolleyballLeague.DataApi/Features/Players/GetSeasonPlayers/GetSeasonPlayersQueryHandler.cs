@@ -33,6 +33,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetSeasonPlayers
 
             return await _dbContext.Set<Player>()
                 .WhereOnRosters(rosterPlayers)
+                .WhereNationality(query.Nationality)
                 .WhereNameMatches(query.Search)
                 .WherePosition(rosterPlayers, query.Position)
                 .ApplySort(query)

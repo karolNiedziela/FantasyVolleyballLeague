@@ -7,6 +7,7 @@ using FantasyVolleyballLeague.DataApi.Features.Players;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.AspNetCore.Http;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetPlayers
@@ -15,7 +16,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
     {
         private const string Players = "/api/v1/players";
 
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetPlayersEndpointTests(DataApiFactory factory)
             : base(factory)
@@ -48,7 +49,8 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
                 dateOfBirth: new DateOnly(1990, 1, 31),
                 heightCm: 200,
                 weightKg: 95,
-                attackReachCm: 345);
+                attackReachCm: 345,
+                nationality: Country.FromCode("pl"));
             await SeedAsync(
                 _men,
                 season,
@@ -63,9 +65,10 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
             var item = json.RootElement.GetProperty("items")[0];
             item.EnumerateObject().Select(property => property.Name).ShouldBe(
-                ["id", "fullName", "gender", "dateOfBirth", "heightCm", "weightKg", "attackReachCm", "roster", "position"],
+                ["id", "fullName", "gender", "dateOfBirth", "nationality", "heightCm", "weightKg", "attackReachCm", "roster", "position"],
                 ignoreOrder: true);
             item.GetProperty("gender").GetString().ShouldBe("men");
+            item.GetProperty("nationality").GetString().ShouldBe("pl");
             item.GetProperty("dateOfBirth").GetString().ShouldBe("1990-01-31");
             item.GetProperty("position").GetString().ShouldBe("middle_blocker");
             var rosterJson = item.GetProperty("roster");
@@ -129,6 +132,8 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
         [Theory]
         [InlineData("gender", "female")]
         [InlineData("gender", "Women")]
+        [InlineData("nationality", "PL")]
+        [InlineData("nationality", "xx")]
         [InlineData("position", "striker")]
         [InlineData("position", "Setter")]
         public async Task GetPlayers_Should_ReturnBadRequest_When_ALookupCodeIsUnknown(string parameter, string value)

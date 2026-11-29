@@ -4,13 +4,14 @@ using FantasyVolleyballLeague.DataApi.Features.Players.GetPlayers;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetPlayers
 {
     public sealed class GetPlayersQueryHandlerTests : IntegrationTestBase
     {
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
-        private readonly League _otherMen = new League("Men's league 2", 2, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _otherMen = new League("Men's league 2", 2, Country.Poland.Id, LeagueGender.Men.Id);
 
         public GetPlayersQueryHandlerTests(DataApiFactory factory)
             : base(factory)
@@ -35,7 +36,8 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
                 dateOfBirth: new DateOnly(1993, 5, 2),
                 heightCm: 201,
                 weightKg: 96,
-                attackReachCm: 350);
+                attackReachCm: 350,
+                nationality: Country.FromCode("fr"));
             await SeedAsync(player);
 
             var page = await Handle(new GetPlayersQuery());
@@ -46,10 +48,24 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
                 () => item.FullName.ShouldBe("Łukasz Kaczmarek"),
                 () => item.Gender.ShouldBe("women"),
                 () => item.DateOfBirth.ShouldBe(new DateOnly(1993, 5, 2)),
+                () => item.Nationality.ShouldBe("fr"),
                 () => item.HeightCm.ShouldBe(201),
                 () => item.WeightKg.ShouldBe(96),
                 () => item.AttackReachCm.ShouldBe(350),
                 () => item.Position.ShouldBeNull());
+        }
+
+        [Fact]
+        public async Task HandleAsync_Should_FilterByNationality()
+        {
+            var pole = NameSeeds.Player("Jan Kowalski", nationality: Country.FromCode("pl"));
+            var frenchman = NameSeeds.Player("Jean Dupont", nationality: Country.FromCode("fr"));
+            var unknown = NameSeeds.Player("Bez Obywatelstwa");
+            await SeedAsync(pole, frenchman, unknown);
+
+            var page = await Handle(new GetPlayersQuery(Nationality: "pl"));
+
+            page.Items.ShouldHaveSingleItem().Id.ShouldBe(pole.Id);
         }
 
         [Fact]

@@ -46,6 +46,8 @@ namespace FantasyVolleyballLeague.Importer.Import
 
         public int StaffMembersCreated { get; set; }
 
+        public int NationalitiesChanged { get; set; }
+
         public int ClubsCreated { get; set; }
 
         public int ClubsRenamed { get; set; }

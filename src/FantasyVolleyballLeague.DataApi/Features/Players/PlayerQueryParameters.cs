@@ -4,6 +4,8 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players
     {
         public const string Gender = "gender";
 
+        public const string Nationality = "nationality";
+
         public const string Position = "position";
 
         public const string RosterId = "rosterId";

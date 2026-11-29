@@ -65,7 +65,7 @@ A connection string from environment variables (as set by Aspire) takes preceden
 | `Storage:DataRoot` | Same data folder as the Scraper. A relative path is resolved against the directory containing `FantasyVolleyballLeague.sln`. |
 | `Importer:Leagues:Key` | League key used by the Scraper in folder names (`data/raw/*/{Key}/`). |
 | `Importer:Leagues:Name` | Current display name. A league is identified by **country, gender and division**, not by its name, so a sponsor rename only updates `League.Name`. |
-| `Country`, `Gender` | Must match an entry of the `LeagueCountry` and `LeagueGender` lookups in the Api domain (`Poland`; `Men`, `Women`). An unknown value stops the import with an error. |
+| `Country`, `Gender` | Must match an entry of the `Country` (the English name, e.g. `Poland`) and `LeagueGender` (`Men`, `Women`) lookups in the Api domain. An unknown value stops the import with an error. |
 | `DivisionNumber` | 1 for the top division, 2 for the second, ... |
 
 Only leagues listed here are imported.
@@ -74,7 +74,7 @@ Only leagues listed here are imported.
 
 Data the league websites do not provide is entered by hand in `ManualData/*.json` (in git, copied to the output
 directory). Each file is a JSON array; property names are case-insensitive. Leagues are named by their
-`Importer:Leagues` key. Steps 3 and 4 apply the files on every run, so editing a file and re-running the Importer is
+`Importer:Leagues` key. Steps 3 to 5 apply the files on every run, so editing a file and re-running the Importer is
 enough.
 
 | File | Entry | Meaning |
@@ -82,10 +82,12 @@ enough.
 | `league-names.json` | `{ "league": "PlusLiga", "fromStartYear": 2008, "name": "PlusLiga" }` | The league is called `name` from the season starting in `fromStartYear` until the next entry of that league. A season before the first entry keeps the current `League.Name`. |
 | `clubs.json` | `{ "key": "lublin", "ids": ["PLS1Liga:46", "PlusLiga:45"] }` | The club ids (`League:clubId`) are one club. `key` only names the entry. |
 | `club-splits.json` | `{ "id": "PLS1Liga:57", "fromStartYear": 2026 }` | The rosters of the club id from that season on are another club (the id passed to another club, e.g. Astra Nowa Sól → FORT Poznań). In `clubs.json` that part is `PLS1Liga:57@2026`; `PLS1Liga:57` is the part before the first split. |
+| `nationalities.json` | `{ "gender": "men", "externalId": 2433, "name": "Yacine Louati", "nationality": "fr" }` | The sporting nationality of the player with this website id (unique per gender): a lower-case ISO 3166-1 alpha-2 code. The file is the source of truth: a player it does not list has no nationality. `name` is for the reader; a name that does not match the player is a warning. |
 
 To merge two clubs, add an entry to `clubs.json`; to split them again, remove it. A file with errors (invalid JSON,
 an unknown league, a malformed or repeated id, a group of one id or of two genders, a repeated year, an `@year` that
-`club-splits.json` does not have) is listed in
+`club-splits.json` does not have; in `nationalities.json` an unknown gender, a code that is not ISO or a player listed
+twice) is listed in
 `FileErrors` and the step that uses it is skipped: the data stays as it was, so a typo does not split the merged clubs
 and change their ids.
 
@@ -99,12 +101,14 @@ flowchart TD
     B[Step 1: Rosters<br/>data/raw/rosters] --> C
     C[Step 2: Matches<br/>data/raw/matches] --> E
     E[Step 3: League name of each season<br/>ManualData/league-names.json] --> F
-    F[Step 4: Clubs<br/>ManualData/clubs.json, club-splits.json] --> D
+    F[Step 4: Clubs<br/>ManualData/clubs.json, club-splits.json] --> G
+    G[Step 5: Nationalities<br/>ManualData/nationalities.json] --> D
     D[Write data/import-report.json]
 ```
 
 Rosters run first, so that the match step can match widget-era players (statistics without player ids) to the
-season roster. Steps 3 and 4 run last, because steps 1 and 2 both create seasons and rosters.
+season roster. Steps 3 and 4 run after them, because steps 1 and 2 both create seasons and rosters, and step 5 runs
+last, after all players exist.
 
 ### Step 1: rosters
 
@@ -158,6 +162,12 @@ name (`Importer:Leagues:Name`, which also keeps `League.Name` current in every s
 The grouping is a pure function (`Import/ClubGrouping`, unit-tested); the step applies its result in one transaction.
 A second run with the same data changes nothing.
 
+### Step 5: nationalities
+
+`NationalitiesImportStep`: every player gets the nationality that `nationalities.json` gives for his gender and website
+id, and a player the file does not list gets none (`PlayerNationalities`). The changes are written with one `UPDATE` per
+nationality. An entry without a player and a name that does not match the player are warnings.
+
 ### Player resolution
 
 Each statistics line is matched to a player within the roster of its team:
@@ -184,7 +194,7 @@ Every run writes `data/import-report.json` and prints a summary:
 
 ```
 Rosters: 705, staff members created: 0; matches inserted: 0, updated: 0, skipped: 8641; players by roster: 0, by season: 0, unresolved players: 0, matches without MVP: 0, file errors: 0, warnings: 0
-Seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to another club: 62
+Seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to another club: 62; nationalities changed: 0
 ```
 
 | Field | Meaning |
@@ -196,6 +206,7 @@ Seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to
 | `StaffMembersCreated` | New coaches and presidents (step 1). |
 | `SeasonsRenamed` | Seasons whose league name changed (step 3). |
 | `ClubsCreated`, `ClubsRenamed`, `ClubsDeleted`, `RostersMovedToAnotherClub` | Changes made by the club grouping (step 4). |
+| `NationalitiesChanged` | Players whose nationality was set or cleared (step 5). |
 | `UnresolvedPlayers` | Players that could not be matched. Usually means the roster of that season was not scraped. |
 | `UnresolvedMvps` | MVPs given by name that are not among the match participants. |
 | `FileErrors` | Files that could not be read (invalid JSON, unsupported `SchemaVersion`, unknown status) or duplicate lines, and errors in the manual data files. Such files are skipped; the rest of the import continues. |

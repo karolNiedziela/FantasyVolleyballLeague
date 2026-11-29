@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds
 {
@@ -10,10 +11,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds
             DateOnly? dateOfBirth = null,
             int? heightCm = null,
             int? weightKg = null,
-            int? attackReachCm = null)
+            int? attackReachCm = null,
+            Country? nationality = null)
         {
             var player = new Player((gender ?? LeagueGender.Men).Id, fullName, externalId: null);
             player.UpdateProfile(fullName, dateOfBirth, heightCm, weightKg, attackReachCm);
+            player.AssignNationality(nationality);
 
             return player;
         }

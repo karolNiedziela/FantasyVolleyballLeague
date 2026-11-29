@@ -4,6 +4,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Sorting;
 using FantasyVolleyballLeague.DataApi.Common.Handlers;
 using FantasyVolleyballLeague.VolleyballData.Database;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayers
 {
@@ -26,6 +27,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayers
 
             var players = _dbContext.Set<Player>()
                 .WhereGender(genderId)
+                .WhereNationality(query.Nationality)
                 .WhereNameMatches(query.Search);
 
             if (query.RosterId.HasValue || query.SeasonId.HasValue || query.LeagueId.HasValue)

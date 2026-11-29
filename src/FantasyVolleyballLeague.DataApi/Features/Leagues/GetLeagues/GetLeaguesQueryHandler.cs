@@ -3,6 +3,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Sorting;
 using FantasyVolleyballLeague.DataApi.Common.Handlers;
 using FantasyVolleyballLeague.VolleyballData.Database;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagues
 {
@@ -32,7 +33,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagues
 
             if (query.Country is not null)
             {
-                var countryId = LeagueCountry.FromCode(query.Country)?.Id;
+                var countryId = Country.FromCode(query.Country)?.Id;
                 leagues = leagues.Where(x => x.CountryId == countryId);
             }
 

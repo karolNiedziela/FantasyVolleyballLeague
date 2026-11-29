@@ -43,7 +43,7 @@ whole HTML pages into this conversation.
   2. Propose a design: `src/FantasyVolleyballLeague.Scraper/Sources/<Country>/<Provider>/` with a class implementing
      `ILeagueSource` (unique `Key`), the mapping to `Models/` (`MatchRecord`, `RosterRecord`, `ScheduleEntry`,
      `Season`), which fields stay `null`, and the configuration entries. A new country also needs a
-     `LeagueCountry` entry in the Api domain and an EF Core migration. Wait for approval.
+     `Country` entry in the Api domain (all ISO 3166-1 countries are there already) and an EF Core migration. Wait for approval.
   3. Implement following `Sources/Poland/Pls/` as the reference: static parsers that take an `HtmlDocument`
      (testable without a browser), Playwright only for pages that need a browser, a `<Provider>Urls` class
      for URL patterns, registration `builder.Services.AddScoped<ILeagueSource, ...>()` in `Program.cs`.

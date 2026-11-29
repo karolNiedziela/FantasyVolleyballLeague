@@ -1,4 +1,5 @@
 ﻿using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds
 {
@@ -13,10 +14,10 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds
         // two calls for the same country and gender collide.
         public static IEnumerable<League> CreateLeagues(
             int count,
-            LeagueCountry? country = null,
+            Country? country = null,
             LeagueGender? gender = null)
         {
-            var countryId = (country ?? LeagueCountry.Poland).Id;
+            var countryId = (country ?? Country.Poland).Id;
             var genderId = (gender ?? LeagueGender.Men).Id;
 
             return Enumerable.Range(1, count)

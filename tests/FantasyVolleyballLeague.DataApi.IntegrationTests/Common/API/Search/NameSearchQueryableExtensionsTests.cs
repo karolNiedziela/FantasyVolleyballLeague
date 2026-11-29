@@ -2,6 +2,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Search;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Common.API.Search

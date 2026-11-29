@@ -6,6 +6,7 @@ using FantasyVolleyballLeague.DataApi.Features.Rosters;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Fixtures;
 using FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.AspNetCore.Http;
 
 namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetRosters
@@ -14,8 +15,8 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetR
     {
         private const string Rosters = "/api/v1/rosters";
 
-        private readonly League _men = new League("Men's league", 1, LeagueCountry.Poland.Id, LeagueGender.Men.Id);
-        private readonly League _women = new League("Women's league", 1, LeagueCountry.Poland.Id, LeagueGender.Women.Id);
+        private readonly League _men = new League("Men's league", 1, Country.Poland.Id, LeagueGender.Men.Id);
+        private readonly League _women = new League("Women's league", 1, Country.Poland.Id, LeagueGender.Women.Id);
 
         public GetRostersEndpointTests(DataApiFactory factory)
             : base(factory)

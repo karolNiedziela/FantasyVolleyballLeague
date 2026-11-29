@@ -1,14 +1,17 @@
-﻿using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace FantasyVolleyballLeague.VolleyballData.Database.EntityTypeConfigurations
 {
-    internal sealed class LeagueCountryEntityTypeConfiguration : IEntityTypeConfiguration<LeagueCountry>
+    internal sealed class CountryEntityTypeConfiguration : IEntityTypeConfiguration<Country>
     {
-        public void Configure(EntityTypeBuilder<LeagueCountry> builder)
+        public void Configure(EntityTypeBuilder<Country> builder)
         {
             builder.HasKey(x => x.Id);
+
+            builder.Property(x => x.Id)
+                .ValueGeneratedNever();
 
             builder.Property(x => x.Code)
                 .HasMaxLength(2)
@@ -21,7 +24,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.EntityTypeConfiguratio
                 .HasMaxLength(100)
                 .IsRequired();
 
-            builder.HasData(LeagueCountry.All);
+            builder.HasData(Country.All);
         }
     }
 }

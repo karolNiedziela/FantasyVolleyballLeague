@@ -1,6 +1,6 @@
 using FantasyVolleyballLeague.DataApi.Common.API;
 using FantasyVolleyballLeague.DataApi.Common.API.Lookups;
-using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Players
 {
@@ -12,6 +12,14 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players
                 PlayerQueryParameters.Gender,
                 "Gender of the player.",
                 LeagueGender.All.Select(gender => gender.Code));
+        }
+
+        public static RouteHandlerBuilder WithNationalityFilter(this RouteHandlerBuilder builder)
+        {
+            return builder.WithCodeFilter(
+                PlayerQueryParameters.Nationality,
+                "Nationality of the player, ISO 3166-1 alpha-2 code in lowercase.",
+                Country.All.Select(country => country.Code));
         }
 
         public static RouteHandlerBuilder WithPositionFilter(this RouteHandlerBuilder builder)

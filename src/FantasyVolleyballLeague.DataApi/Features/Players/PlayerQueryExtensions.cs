@@ -1,5 +1,6 @@
 using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
 using FantasyVolleyballLeague.VolleyballData.Domain;
+using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Players
 {
@@ -13,6 +14,18 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players
             }
 
             return players.Where(x => x.GenderId == genderId.Value);
+        }
+
+        public static IQueryable<Player> WhereNationality(this IQueryable<Player> players, string? nationalityCode)
+        {
+            if (nationalityCode is null)
+            {
+                return players;
+            }
+
+            var nationalityId = Country.FromCode(nationalityCode)?.Id;
+
+            return players.Where(x => x.NationalityId == nationalityId);
         }
 
         public static IQueryable<RosterPlayer> WhereRoster(this IQueryable<RosterPlayer> rosterPlayers, Guid? rosterId)
@@ -117,6 +130,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players
                     FullName = x.Player.FullName,
                     Gender = x.Player.Gender.Code,
                     DateOfBirth = x.Player.DateOfBirth,
+                    Nationality = x.Player.Nationality == null ? null : x.Player.Nationality.Code,
                     HeightCm = x.Player.HeightCm,
                     WeightKg = x.Player.WeightKg,
                     AttackReachCm = x.Player.AttackReachCm,
