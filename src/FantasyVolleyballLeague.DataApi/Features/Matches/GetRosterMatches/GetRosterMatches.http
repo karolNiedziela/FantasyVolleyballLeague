@@ -1,0 +1,25 @@
+@RosterId = 00000000-0000-0000-0000-000000000000
+
+### Matches of a roster, at home or away (take the id from GET /rosters; defaults: offset 0, limit 25)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rosters/{{RosterId}}/matches
+Accept: application/json
+
+### Finished matches, newest first
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rosters/{{RosterId}}/matches?status=finished&sort=-date
+Accept: application/json
+
+### Matches in a date range (UTC days, both inclusive)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rosters/{{RosterId}}/matches?dateFrom=2025-10-01&dateTo=2025-12-31
+Accept: application/json
+
+### Matches with a lineup or statistics (statisticsLevel other than none)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rosters/{{RosterId}}/matches?hasStatistics=true
+Accept: application/json
+
+### Error: the roster does not exist (404, unlike GET /matches?rosterId= which returns an empty list)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rosters/00000000-0000-0000-0000-000000000001/matches
+Accept: application/json
+
+### Error: dateFrom later than dateTo (400, errors.dateFrom)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rosters/{{RosterId}}/matches?dateFrom=2025-11-01&dateTo=2025-10-01
+Accept: application/json

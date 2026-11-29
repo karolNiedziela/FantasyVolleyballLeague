@@ -1,0 +1,21 @@
+@RoundId = 00000000-0000-0000-0000-000000000000
+
+### Matches of a round, by date (take the id from GET /rounds?seasonId=; defaults: offset 0, limit 25)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rounds/{{RoundId}}/matches
+Accept: application/json
+
+### Only the scheduled matches (status: scheduled or finished)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rounds/{{RoundId}}/matches?status=scheduled
+Accept: application/json
+
+### Matches with a lineup or statistics (statisticsLevel other than none)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rounds/{{RoundId}}/matches?hasStatistics=true
+Accept: application/json
+
+### Error: the round does not exist (404, unlike GET /matches?roundId= which returns an empty list)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rounds/00000000-0000-0000-0000-000000000001/matches
+Accept: application/json
+
+### Error: unknown sort field (400, errors.sort)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/rounds/{{RoundId}}/matches?sort=venue
+Accept: application/json
