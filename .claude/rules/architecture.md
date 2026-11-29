@@ -99,6 +99,9 @@ Each feature owns everything it needs. Organise by feature, not by technical lay
   is a resource of its own (shirt number, position, `memberFrom`/`memberTo`, which `RosterResponse` does not carry), so
   it has its own DTO in `Features/Players/GetPlayerRosters/`. It keeps the rest of the alias rules: paging, sorting
   and 404 when the player does not exist.
+- A feature never references another feature (`FeatureIndependenceTests`). A projection that several features need
+  lives next to its DTO in `Common/API/Summaries` (`MatchSummaryQueryExtensions.ProjectToSummary`, used by `Matches`
+  and `Statistics`).
 - Detail responses carry the summaries of their parents and the navigation the client cannot compute
   (`currentSeason`, `previousSeason`/`nextSeason`, `previousRound`/`nextRound`) as typed fields. No `links` to
   sub-collections: `links` exist only in the paging envelope.
