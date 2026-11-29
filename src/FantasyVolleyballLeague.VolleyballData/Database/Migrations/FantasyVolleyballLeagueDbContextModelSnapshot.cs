@@ -56,7 +56,41 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.ToTable("Club");
                 });
 
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Country", b =>
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.League", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<int>("CountryId")
+                        .HasColumnType("integer");
+
+                    b.Property<short>("DivisionNumber")
+                        .HasColumnType("smallint");
+
+                    b.Property<int>("GenderId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .UseCollation("pl-x-icu");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GenderId");
+
+                    b.HasIndex("CountryId", "GenderId", "DivisionNumber")
+                        .IsUnique();
+
+                    b.ToTable("League", t =>
+                        {
+                            t.HasCheckConstraint("CK_Leagues_DivisionNumber", "\"DivisionNumber\" >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.Country", b =>
                 {
                     b.Property<int>("Id")
                         .HasColumnType("integer");
@@ -1575,41 +1609,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         });
                 });
 
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.League", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uuid")
-                        .HasDefaultValueSql("uuidv7()");
-
-                    b.Property<int>("CountryId")
-                        .HasColumnType("integer");
-
-                    b.Property<short>("DivisionNumber")
-                        .HasColumnType("smallint");
-
-                    b.Property<int>("GenderId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .UseCollation("pl-x-icu");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("GenderId");
-
-                    b.HasIndex("CountryId", "GenderId", "DivisionNumber")
-                        .IsUnique();
-
-                    b.ToTable("League", t =>
-                        {
-                            t.HasCheckConstraint("CK_Leagues_DivisionNumber", "\"DivisionNumber\" >= 1");
-                        });
-                });
-
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.LeagueGender", b =>
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.LeagueGender", b =>
                 {
                     b.Property<int>("Id")
                         .HasColumnType("integer");
@@ -1646,6 +1646,246 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         });
                 });
 
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.MatchStatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("MatchStatus");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "scheduled",
+                            Name = "Scheduled"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "finished",
+                            Name = "Finished"
+                        });
+                });
+
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.PhaseType", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("PhaseType");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "regular_season",
+                            Name = "Regular Season"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "playoff",
+                            Name = "Playoff"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "relegation",
+                            Name = "Relegation"
+                        });
+                });
+
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.PlayerPosition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Abbreviation")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("PlayerPosition");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Abbreviation = "OH",
+                            Code = "outside_hitter",
+                            Name = "Outside Hitter"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Abbreviation = "MB",
+                            Code = "middle_blocker",
+                            Name = "Middle Blocker"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Abbreviation = "OPP",
+                            Code = "opposite_hitter",
+                            Name = "Opposite Hitter"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Abbreviation = "S",
+                            Code = "setter",
+                            Name = "Setter"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Abbreviation = "L",
+                            Code = "libero",
+                            Name = "Libero"
+                        });
+                });
+
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.StaffRole", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("StaffRole");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "head_coach",
+                            Name = "Head Coach"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "second_coach",
+                            Name = "Second Coach"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "third_coach",
+                            Name = "Third Coach"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "president",
+                            Name = "President"
+                        });
+                });
+
+            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.StatisticsLevel", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("StatisticsLevel");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "none",
+                            Name = "None"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "lineup_only",
+                            Name = "LineupOnly"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "full",
+                            Name = "Full"
+                        });
+                });
+
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Match", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1658,6 +1898,9 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.Property<Guid>("AwayRosterId")
                         .HasColumnType("uuid");
 
+                    b.Property<int?>("AwaySetsWon")
+                        .HasColumnType("integer");
+
                     b.Property<DateTimeOffset?>("Date")
                         .HasColumnType("timestamp with time zone");
 
@@ -1666,6 +1909,9 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
 
                     b.Property<Guid>("HomeRosterId")
                         .HasColumnType("uuid");
+
+                    b.Property<int?>("HomeSetsWon")
+                        .HasColumnType("integer");
 
                     b.Property<bool>("IsTimeConfirmed")
                         .HasColumnType("boolean");
@@ -1754,43 +2000,6 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.ToTable("Match");
                 });
 
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.MatchStatus", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.ToTable("MatchStatus");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Code = "scheduled",
-                            Name = "Scheduled"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Code = "finished",
-                            Name = "Finished"
-                        });
-                });
-
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Phase", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1819,49 +2028,6 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         .IsUnique();
 
                     b.ToTable("Phase");
-                });
-
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.PhaseType", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.ToTable("PhaseType");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Code = "regular_season",
-                            Name = "Regular Season"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Code = "playoff",
-                            Name = "Playoff"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Code = "relegation",
-                            Name = "Relegation"
-                        });
                 });
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Player", b =>
@@ -1993,74 +2159,6 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         .IsUnique();
 
                     b.ToTable("PlayerMatchStatistics");
-                });
-
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.PlayerPosition", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Abbreviation")
-                        .IsRequired()
-                        .HasMaxLength(3)
-                        .HasColumnType("character varying(3)");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.ToTable("PlayerPosition");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Abbreviation = "OH",
-                            Code = "outside_hitter",
-                            Name = "Outside Hitter"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Abbreviation = "MB",
-                            Code = "middle_blocker",
-                            Name = "Middle Blocker"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Abbreviation = "OPP",
-                            Code = "opposite_hitter",
-                            Name = "Opposite Hitter"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Abbreviation = "S",
-                            Code = "setter",
-                            Name = "Setter"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Abbreviation = "L",
-                            Code = "libero",
-                            Name = "Libero"
-                        });
                 });
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Roster", b =>
@@ -2304,101 +2402,9 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.ToTable("StaffMember");
                 });
 
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.StaffRole", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.ToTable("StaffRole");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Code = "head_coach",
-                            Name = "Head Coach"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Code = "second_coach",
-                            Name = "Second Coach"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Code = "third_coach",
-                            Name = "Third Coach"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Code = "president",
-                            Name = "President"
-                        });
-                });
-
-            modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.StatisticsLevel", b =>
-                {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("character varying(30)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Code")
-                        .IsUnique();
-
-                    b.ToTable("StatisticsLevel");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Code = "none",
-                            Name = "None"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Code = "lineup_only",
-                            Name = "LineupOnly"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Code = "full",
-                            Name = "Full"
-                        });
-                });
-
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Club", b =>
                 {
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.LeagueGender", "Gender")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.LeagueGender", "Gender")
                         .WithMany()
                         .HasForeignKey("GenderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2409,13 +2415,13 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.League", b =>
                 {
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Country", "Country")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.Country", "Country")
                         .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.LeagueGender", "Gender")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.LeagueGender", "Gender")
                         .WithMany()
                         .HasForeignKey("GenderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2463,13 +2469,13 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.StatisticsLevel", "StatisticsLevel")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.StatisticsLevel", "StatisticsLevel")
                         .WithMany()
                         .HasForeignKey("StatisticsLevelId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.MatchStatus", "Status")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.MatchStatus", "Status")
                         .WithMany()
                         .HasForeignKey("StatusId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2494,7 +2500,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Phase", b =>
                 {
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.PhaseType", "PhaseType")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.PhaseType", "PhaseType")
                         .WithMany()
                         .HasForeignKey("PhaseTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2513,13 +2519,13 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.Player", b =>
                 {
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.LeagueGender", "Gender")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.LeagueGender", "Gender")
                         .WithMany()
                         .HasForeignKey("GenderId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Country", "Nationality")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.Country", "Nationality")
                         .WithMany()
                         .HasForeignKey("NationalityId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -2591,7 +2597,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.PlayerPosition", "Position")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.PlayerPosition", "Position")
                         .WithMany()
                         .HasForeignKey("PositionId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -2611,7 +2617,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
 
             modelBuilder.Entity("FantasyVolleyballLeague.VolleyballData.Domain.RosterStaffMember", b =>
                 {
-                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.StaffRole", "Role")
+                    b.HasOne("FantasyVolleyballLeague.VolleyballData.Domain.Lookups.StaffRole", "Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Restrict)
