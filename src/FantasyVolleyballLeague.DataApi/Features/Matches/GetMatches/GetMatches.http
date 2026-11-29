@@ -1,0 +1,39 @@
+### List matches (defaults: by date ascending, offset 0, limit 25)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches
+Accept: application/json
+
+### Page through the list
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?offset=0&limit=10
+Accept: application/json
+
+### Newest first
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?sort=-date
+Accept: application/json
+
+### Finished matches of the women's leagues (status: scheduled or finished; gender: men or women)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?status=finished&gender=women
+Accept: application/json
+
+### Matches of one season (take the id from GET /seasons)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?seasonId=00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Matches of one league
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?leagueId=00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Matches of one round (take the id from GET /rounds?seasonId=)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?roundId=00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Matches of one roster, at home or away (take the id from GET /rosters)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?rosterId=00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Matches in a date range (UTC days, both inclusive)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?dateFrom=2025-10-01&dateTo=2025-10-31
+Accept: application/json
+
+### Matches with a lineup or statistics (statisticsLevel other than none)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches?hasStatistics=true
+Accept: application/json
