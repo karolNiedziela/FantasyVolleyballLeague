@@ -1,3 +1,4 @@
+using FantasyVolleyballLeague.Scraper.Extensions;
 using FantasyVolleyballLeague.Scraper.Models;
 using HtmlAgilityPack;
 
@@ -76,20 +77,20 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
             {
                 Number = HtmlNodeExtensions.ParseIntOrNull(items[0].InnerText),
                 Name = name,
-                PointsTotal = GetInt(points, 0),
-                ServeTotal = GetInt(serve, 0),
-                ServeErrors = GetInt(serve, 1),
-                Aces = GetInt(serve, 2),
-                ReceptionTotal = GetInt(reception, 0),
-                ReceptionErrors = GetInt(reception, 1),
-                ReceptionPositivePercent = GetText(reception, 2),
-                ReceptionPerfectPercent = GetText(reception, 3),
-                AttackTotal = GetInt(attack, 0),
-                AttackErrors = GetInt(attack, 1),
-                AttackBlocked = GetInt(attack, 2),
-                AttackPoints = GetInt(attack, 3),
-                AttackEfficiencyPercent = GetText(attack, 4),
-                Blocks = GetInt(block, 0),
+                PointsTotal = points.IntAt(0),
+                ServeTotal = serve.IntAt(0),
+                ServeErrors = serve.IntAt(1),
+                Aces = serve.IntAt(2),
+                ReceptionTotal = reception.IntAt(0),
+                ReceptionErrors = reception.IntAt(1),
+                ReceptionPositivePercent = reception.TextAt(2),
+                ReceptionPerfectPercent = reception.TextAt(3),
+                AttackTotal = attack.IntAt(0),
+                AttackErrors = attack.IntAt(1),
+                AttackBlocked = attack.IntAt(2),
+                AttackPoints = attack.IntAt(3),
+                AttackEfficiencyPercent = attack.TextAt(4),
+                Blocks = block.IntAt(0),
             };
         }
 
@@ -98,16 +99,6 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
             return [.. section.Descendants("div")
                 .Where(d => d.HasClass("columns-item"))
                 .Select(d => d.CleanText())];
-        }
-
-        private static int? GetInt(string[] columns, int index)
-        {
-            return index < columns.Length ? HtmlNodeExtensions.ParseIntOrNull(columns[index]) : null;
-        }
-
-        private static string? GetText(string[] columns, int index)
-        {
-            return index < columns.Length && columns[index].Length > 0 ? columns[index] : null;
         }
     }
 }

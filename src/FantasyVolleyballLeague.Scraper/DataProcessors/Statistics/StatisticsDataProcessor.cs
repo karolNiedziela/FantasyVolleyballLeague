@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using FantasyVolleyballLeague.Scraper.Extensions;
 using FantasyVolleyballLeague.Scraper.Models;
 using FantasyVolleyballLeague.Scraper.Sources;
 using FantasyVolleyballLeague.Scraper.Storage;
@@ -210,13 +211,13 @@ namespace FantasyVolleyballLeague.Scraper.DataProcessors.Statistics
                 }
                 catch (SourceBlockedException ex)
                 {
-                    Console.WriteLine($"{label} Match {entry.MatchId} blocked, not counted as an attempt: {FirstLine(ex.Message)}");
-                    return MatchScrapeResult.NotSaved(entry.MatchId, attempts, FirstLine(ex.Message));
+                    Console.WriteLine($"{label} Match {entry.MatchId} blocked, not counted as an attempt: {ex.Message.FirstLine()}");
+                    return MatchScrapeResult.NotSaved(entry.MatchId, attempts, ex.Message.FirstLine());
                 }
                 catch (Exception ex) when (IsMatchFailure(ex))
                 {
                     attempts++;
-                    lastError = FirstLine(ex.Message);
+                    lastError = ex.Message.FirstLine();
                     Console.WriteLine($"{label} Match {entry.MatchId} failed (attempt {attempts}/{maxAttempts}): {lastError}");
                     if (attempts < maxAttempts)
                     {
@@ -234,24 +235,19 @@ namespace FantasyVolleyballLeague.Scraper.DataProcessors.Statistics
             }
             catch (SourceBlockedException ex)
             {
-                Console.WriteLine($"{label} Match {entry.MatchId} blocked while saving without statistics: {FirstLine(ex.Message)}");
+                Console.WriteLine($"{label} Match {entry.MatchId} blocked while saving without statistics: {ex.Message.FirstLine()}");
                 return MatchScrapeResult.NotSaved(entry.MatchId, attempts, lastError);
             }
             catch (Exception ex) when (IsMatchFailure(ex))
             {
-                Console.WriteLine($"{label} Match {entry.MatchId} failed even without statistics: {FirstLine(ex.Message)}");
-                return MatchScrapeResult.NotSaved(entry.MatchId, attempts, FirstLine(ex.Message));
+                Console.WriteLine($"{label} Match {entry.MatchId} failed even without statistics: {ex.Message.FirstLine()}");
+                return MatchScrapeResult.NotSaved(entry.MatchId, attempts, ex.Message.FirstLine());
             }
         }
 
         private static bool IsMatchFailure(Exception ex)
         {
             return ex is PlaywrightException or TimeoutException or InvalidOperationException or FormatException;
-        }
-
-        private static string FirstLine(string message)
-        {
-            return message.Split('\n')[0].Trim();
         }
     }
 }

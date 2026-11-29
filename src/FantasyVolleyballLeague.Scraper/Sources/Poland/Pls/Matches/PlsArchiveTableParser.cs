@@ -1,3 +1,4 @@
+using FantasyVolleyballLeague.Scraper.Extensions;
 using FantasyVolleyballLeague.Scraper.Models;
 using HtmlAgilityPack;
 

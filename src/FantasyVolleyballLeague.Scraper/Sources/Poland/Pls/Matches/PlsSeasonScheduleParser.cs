@@ -1,4 +1,5 @@
 using System.Globalization;
+using FantasyVolleyballLeague.Scraper.Extensions;
 using FantasyVolleyballLeague.Scraper.Models;
 using HtmlAgilityPack;
 using static FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches.PlsScheduleConstants;
@@ -31,26 +32,26 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
                     .Where(s => s.GetAttributeValue(Attributes.Phase, "") == phaseCode
                         && s.Attributes[Attributes.Round] is not null
                         && s.Attributes[Attributes.Term] is null)
-                    .OrderBy(s => GetIntAttribute(s, Attributes.Round))
+                    .OrderBy(s => s.GetIntAttribute(Attributes.Round))
                     .ToList();
 
                 foreach (var stageSection in stageSections)
                 {
-                    var stageNumber = GetIntAttribute(stageSection, Attributes.Round);
+                    var stageNumber = stageSection.GetIntAttribute(Attributes.Round);
                     var stage = stageSections.Count > 1
                         ? new NamedOrder(ExtractStageName(stageSection, stageNumber), stageNumber)
                         : new NamedOrder(string.Empty, 1);
 
                     var termSections = sections
                         .Where(s => s.GetAttributeValue(Attributes.Phase, "") == phaseCode
-                            && GetIntAttribute(s, Attributes.Round) == stageNumber
+                            && s.GetIntAttribute(Attributes.Round) == stageNumber
                             && s.Attributes[Attributes.Term] is not null)
-                        .OrderBy(s => GetIntAttribute(s, Attributes.Term))
+                        .OrderBy(s => s.GetIntAttribute(Attributes.Term))
                         .ToList();
 
                     foreach (var termSection in termSections)
                     {
-                        var termNumber = GetIntAttribute(termSection, Attributes.Term);
+                        var termNumber = termSection.GetIntAttribute(Attributes.Term);
                         var roundName = ExtractTermName(termSection)
                             ?? (stage.Name.Length > 0 ? stage.Name : phase.Name);
                         var round = new NamedOrder(roundName, termNumber);
@@ -131,11 +132,6 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
                 .Select(n => HtmlNodeExtensions.ParseIntOrNull(n.Attributes[Attributes.GameId]?.Value))
                 .OfType<int>()
                 .Distinct();
-        }
-
-        private static int GetIntAttribute(HtmlNode node, string attributeName)
-        {
-            return HtmlNodeExtensions.ParseIntOrNull(node.Attributes[attributeName]?.Value) ?? 0;
         }
     }
 }

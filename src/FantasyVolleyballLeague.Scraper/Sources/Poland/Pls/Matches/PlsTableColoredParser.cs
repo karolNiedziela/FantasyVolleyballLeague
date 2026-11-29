@@ -1,3 +1,4 @@
+using FantasyVolleyballLeague.Scraper.Extensions;
 using FantasyVolleyballLeague.Scraper.Models;
 using HtmlAgilityPack;
 
@@ -57,31 +58,21 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
                 Number = HtmlNodeExtensions.ParseIntOrNull(th.Element("span")?.InnerText),
                 Name = link.CleanText(),
                 ExternalId = PlsExternalIds.FromPlayerUrl(link.GetAttributeValue("href", string.Empty)),
-                PointsTotal = GetInt(cells, 5),
-                ServeTotal = GetInt(cells, 8),
-                ServeErrors = GetInt(cells, 9),
-                Aces = GetInt(cells, 10),
-                ReceptionTotal = GetInt(cells, 12),
-                ReceptionErrors = GetInt(cells, 13),
-                ReceptionPositivePercent = GetText(cells, 14),
-                ReceptionPerfectPercent = GetText(cells, 15),
-                AttackTotal = GetInt(cells, 16),
-                AttackErrors = GetInt(cells, 17),
-                AttackBlocked = GetInt(cells, 18),
-                AttackPoints = GetInt(cells, 19),
-                AttackEfficiencyPercent = GetText(cells, 20),
-                Blocks = GetInt(cells, 22),
+                PointsTotal = cells.IntAt(5),
+                ServeTotal = cells.IntAt(8),
+                ServeErrors = cells.IntAt(9),
+                Aces = cells.IntAt(10),
+                ReceptionTotal = cells.IntAt(12),
+                ReceptionErrors = cells.IntAt(13),
+                ReceptionPositivePercent = cells.TextAt(14),
+                ReceptionPerfectPercent = cells.TextAt(15),
+                AttackTotal = cells.IntAt(16),
+                AttackErrors = cells.IntAt(17),
+                AttackBlocked = cells.IntAt(18),
+                AttackPoints = cells.IntAt(19),
+                AttackEfficiencyPercent = cells.TextAt(20),
+                Blocks = cells.IntAt(22),
             };
-        }
-
-        private static int? GetInt(string[] cells, int index)
-        {
-            return index < cells.Length ? HtmlNodeExtensions.ParseIntOrNull(cells[index]) : null;
-        }
-
-        private static string? GetText(string[] cells, int index)
-        {
-            return index < cells.Length && cells[index].Length > 0 ? cells[index] : null;
         }
     }
 }
