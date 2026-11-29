@@ -2,7 +2,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasonById
 {
-    internal sealed class SeasonRoundResponse
+    internal sealed record SeasonRoundResponse
     {
         public Guid Id { get; init; }
 

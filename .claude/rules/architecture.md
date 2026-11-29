@@ -106,6 +106,10 @@ Each feature owns everything it needs. Organise by feature, not by technical lay
   (`currentSeason`, `previousSeason`/`nextSeason`, `previousRound`/`nextRound`) as typed fields. No `links` to
   sub-collections: `links` exist only in the paging envelope.
 - Features read from the DbContext directly (through `IDbContext`) — no generic repository pattern.
+- Queries and responses are records. A query is a positional record (`[AsParameters]` binds its parameters). A
+  response is a non-positional `sealed record` with `init` properties, so its `///` comments stay on the properties
+  for OpenAPI and projections use object initializers. Value equality is shallow: a list property compares by
+  reference. Entities stay classes, and so does `PagedResponse<T>` (its constructor validates).
 
 ### Endpoints
 

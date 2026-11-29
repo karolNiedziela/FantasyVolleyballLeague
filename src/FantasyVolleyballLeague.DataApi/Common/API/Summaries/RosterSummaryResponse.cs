@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Common.API.Summaries
 {
-    internal sealed class RosterSummaryResponse
+    internal sealed record RosterSummaryResponse
     {
         public Guid Id { get; init; }
 

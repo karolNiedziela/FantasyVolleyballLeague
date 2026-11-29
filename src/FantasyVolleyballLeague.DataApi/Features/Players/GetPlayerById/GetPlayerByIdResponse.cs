@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerById
 {
-    internal sealed class GetPlayerByIdResponse
+    internal sealed record GetPlayerByIdResponse
     {
         public Guid Id { get; init; }
 

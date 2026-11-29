@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Common.API.Summaries
 {
-    internal sealed class SetScoreResponse
+    internal sealed record SetScoreResponse
     {
         public int HomePoints { get; init; }
 

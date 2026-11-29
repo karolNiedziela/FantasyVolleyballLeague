@@ -2,7 +2,7 @@ using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById
 {
-    internal sealed class GetRoundByIdResponse
+    internal sealed record GetRoundByIdResponse
     {
         public Guid Id { get; init; }
 

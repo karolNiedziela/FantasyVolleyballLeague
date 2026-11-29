@@ -1,6 +1,6 @@
 namespace FantasyVolleyballLeague.DataApi.Common.API.Summaries
 {
-    internal sealed class StageSummaryResponse
+    internal sealed record StageSummaryResponse
     {
         public string Name { get; init; } = string.Empty;
 

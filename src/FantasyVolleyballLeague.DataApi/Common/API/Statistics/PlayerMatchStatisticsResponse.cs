@@ -4,7 +4,7 @@ namespace FantasyVolleyballLeague.DataApi.Common.API.Statistics
     /// The statistics of one player in one match. Every counting statistic is null when the match has none
     /// (statistics level lineup_only); the percentages are 0-100.
     /// </summary>
-    internal abstract class PlayerMatchStatisticsResponse
+    internal abstract record PlayerMatchStatisticsResponse
     {
         public int? ShirtNumber { get; init; }
 

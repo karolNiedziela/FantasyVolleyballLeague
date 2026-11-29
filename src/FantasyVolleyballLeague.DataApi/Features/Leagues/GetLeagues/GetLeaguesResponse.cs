@@ -1,6 +1,6 @@
 ﻿namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagues
 {
-    internal sealed class GetLeaguesResponse
+    internal sealed record GetLeaguesResponse
     {
         public Guid Id { get; set; }
 
