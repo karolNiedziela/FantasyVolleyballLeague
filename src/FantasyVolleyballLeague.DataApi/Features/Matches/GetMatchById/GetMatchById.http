@@ -1,0 +1,13 @@
+@MatchId = 00000000-0000-0000-0000-000000000000
+
+### Match with its league, season, round, rosters, sets, venue, officials and MVP (take the id from GET /matches)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches/{{MatchId}}
+Accept: application/json
+
+### Error: the match does not exist (404)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### Error: the id is not a GUID (404, the route does not match)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches/not-a-guid
+Accept: application/json

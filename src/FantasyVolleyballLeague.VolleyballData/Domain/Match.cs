@@ -26,6 +26,10 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
 
         public string? MatchNumber { get; private set; }
 
+        public int? HomeSetsWon { get; private set; }
+
+        public int? AwaySetsWon { get; private set; }
+
         public int? Attendance { get; private set; }
 
         public Venue Venue { get; private set; } = new(null, null);
@@ -112,6 +116,9 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
             {
                 _sets.Add(new SetScore(setNumber++, homeScore, awayScore, Id));
             }
+
+            HomeSetsWon = _sets.Count == 0 ? null : _sets.Count(set => set.HomeScore > set.AwayScore);
+            AwaySetsWon = _sets.Count == 0 ? null : _sets.Count(set => set.AwayScore > set.HomeScore);
         }
 
         public void ReplacePlayerStatistics(int statisticsLevelId, IEnumerable<PlayerMatchStatistics> playerStatistics)

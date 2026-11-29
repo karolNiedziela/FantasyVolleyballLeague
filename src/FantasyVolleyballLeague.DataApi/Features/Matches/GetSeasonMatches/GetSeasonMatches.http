@@ -1,0 +1,41 @@
+@SeasonId = 00000000-0000-0000-0000-000000000000
+
+### Matches of a season, by date (take the id from GET /seasons; defaults: offset 0, limit 25)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches
+Accept: application/json
+
+### Page through the matches
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?offset=0&limit=10
+Accept: application/json
+
+### Finished matches, newest first
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?status=finished&sort=-date
+Accept: application/json
+
+### Matches of one round of the season (take the id from GET /rounds?seasonId=)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?roundId=00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Matches of one roster of the season, at home or away (take the id from GET /seasons/{id}/rosters)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?rosterId=00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Matches in a date range (UTC days, both inclusive)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?dateFrom=2025-10-01&dateTo=2025-10-31
+Accept: application/json
+
+### Matches with a lineup or statistics (statisticsLevel other than none)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?hasStatistics=true
+Accept: application/json
+
+### Error: the season does not exist (404, unlike GET /matches?seasonId= which returns an empty list)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/00000000-0000-0000-0000-000000000001/matches
+Accept: application/json
+
+### Error: dateFrom later than dateTo (400, errors.dateFrom)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?dateFrom=2025-11-01&dateTo=2025-10-01
+Accept: application/json
+
+### Error: unknown status (400, errors.status)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/matches?status=played
+Accept: application/json
