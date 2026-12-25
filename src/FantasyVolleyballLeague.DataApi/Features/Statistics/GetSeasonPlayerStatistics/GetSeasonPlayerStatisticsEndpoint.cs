@@ -33,17 +33,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetSeasonPlayerSta
 
         private static async Task<Results<PagedOk<SeasonPlayerStatisticsResponse>, ProblemHttpResult>> GetSeasonPlayerStatistics(
             [AsParameters] GetSeasonPlayerStatisticsQuery query,
-            IQueryHandler<GetSeasonPlayerStatisticsQuery, PagedResponse<SeasonPlayerStatisticsResponse>?> handler,
+            IQueryHandler<GetSeasonPlayerStatisticsQuery, Result<PagedResponse<SeasonPlayerStatisticsResponse>>> handler,
             CancellationToken cancellationToken)
         {
             var result = await handler.HandleAsync(query, cancellationToken);
 
-            if (result is null)
-            {
-                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
-            }
-
-            return PagedResults.Ok(result);
+            return result.ToPagedOk();
         }
     }
 }

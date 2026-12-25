@@ -19,15 +19,15 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetS
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheSeasonDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheSeasonDoesNotExist()
         {
             var season = SeasonSeeds.Season(_men, 2023);
             var club = NameSeeds.Club(_men, "Lublin");
             await SeedAsync(_men, season, club, NameSeeds.Roster(_men, season, club, "Lublin"));
 
-            var page = await Handle(new GetSeasonRostersQuery(EntityId.New()));
+            var result = await HandleResult(new GetSeasonRostersQuery(EntityId.New()));
 
-            page.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Season);
         }
 
         [Fact]
@@ -167,7 +167,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetS
             alias.Items.Select(roster => roster.Id).ShouldBe(list.Items.Select(roster => roster.Id));
         }
 
-        private Task<PagedResponse<RosterResponse>?> Handle(GetSeasonRostersQuery query)
+        private async Task<PagedResponse<RosterResponse>> Handle(GetSeasonRostersQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<PagedResponse<RosterResponse>>> HandleResult(GetSeasonRostersQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetSeasonRostersQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagueById
 {
-    internal sealed class GetLeagueByIdQueryHandler : IQueryHandler<GetLeagueByIdQuery, GetLeagueByIdResponse?>
+    internal sealed class GetLeagueByIdQueryHandler : IQueryHandler<GetLeagueByIdQuery, Result<GetLeagueByIdResponse>>
     {
         private readonly IDbContext _dbContext;
 
@@ -15,11 +15,11 @@ namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagueById
             _dbContext = dbContext;
         }
 
-        public async Task<GetLeagueByIdResponse?> HandleAsync(GetLeagueByIdQuery query, CancellationToken cancellationToken)
+        public async Task<Result<GetLeagueByIdResponse>> HandleAsync(GetLeagueByIdQuery query, CancellationToken cancellationToken)
         {
             var seasons = _dbContext.Set<Season>();
 
-            return await _dbContext.Set<League>()
+            var league = await _dbContext.Set<League>()
                 .Where(x => x.Id == query.Id)
                 .Select(x => new GetLeagueByIdResponse
                 {
@@ -41,6 +41,13 @@ namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagueById
                         .FirstOrDefault()
                 })
                 .FirstOrDefaultAsync(cancellationToken);
+
+            if (league is null)
+            {
+                return NotFoundErrors.League;
+            }
+
+            return league;
         }
     }
 }

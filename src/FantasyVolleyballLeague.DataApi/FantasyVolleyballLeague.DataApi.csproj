@@ -32,6 +32,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Using Include="FantasyVolleyballLeague.DataApi.Common.ErrorHandling" />
     <Using Include="FantasyVolleyballLeague.Shared.Types" />
   </ItemGroup>
 

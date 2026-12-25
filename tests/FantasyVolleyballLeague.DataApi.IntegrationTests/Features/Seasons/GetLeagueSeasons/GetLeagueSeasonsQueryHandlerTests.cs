@@ -19,13 +19,13 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Seasons.GetL
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheLeagueDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheLeagueDoesNotExist()
         {
             await SeedAsync(_men, SeasonSeeds.Season(_men, 2023));
 
-            var page = await Handle(new GetLeagueSeasonsQuery(EntityId.New()));
+            var result = await HandleResult(new GetLeagueSeasonsQuery(EntityId.New()));
 
-            page.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.League);
         }
 
         [Fact]
@@ -123,7 +123,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Seasons.GetL
             page.Limit.ShouldBe(2);
         }
 
-        private Task<PagedResponse<SeasonResponse>?> Handle(GetLeagueSeasonsQuery query)
+        private async Task<PagedResponse<SeasonResponse>> Handle(GetLeagueSeasonsQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<PagedResponse<SeasonResponse>>> HandleResult(GetLeagueSeasonsQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetLeagueSeasonsQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

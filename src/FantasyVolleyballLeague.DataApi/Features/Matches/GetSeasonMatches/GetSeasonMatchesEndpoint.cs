@@ -30,17 +30,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetSeasonMatches
 
         private static async Task<Results<PagedOk<MatchSummaryResponse>, ProblemHttpResult>> GetSeasonMatches(
             [AsParameters] GetSeasonMatchesQuery query,
-            IQueryHandler<GetSeasonMatchesQuery, PagedResponse<MatchSummaryResponse>?> handler,
+            IQueryHandler<GetSeasonMatchesQuery, Result<PagedResponse<MatchSummaryResponse>>> handler,
             CancellationToken cancellationToken)
         {
             var result = await handler.HandleAsync(query, cancellationToken);
 
-            if (result is null)
-            {
-                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
-            }
-
-            return PagedResults.Ok(result);
+            return result.ToPagedOk();
         }
     }
 }

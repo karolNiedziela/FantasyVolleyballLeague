@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetSeasonMatches
 {
-    internal sealed class GetSeasonMatchesQueryHandler : IQueryHandler<GetSeasonMatchesQuery, PagedResponse<MatchSummaryResponse>?>
+    internal sealed class GetSeasonMatchesQueryHandler : IQueryHandler<GetSeasonMatchesQuery, Result<PagedResponse<MatchSummaryResponse>>>
     {
         private readonly IDbContext _dbContext;
 
@@ -17,14 +17,14 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetSeasonMatches
             _dbContext = dbContext;
         }
 
-        public async Task<PagedResponse<MatchSummaryResponse>?> HandleAsync(GetSeasonMatchesQuery query, CancellationToken cancellationToken)
+        public async Task<Result<PagedResponse<MatchSummaryResponse>>> HandleAsync(GetSeasonMatchesQuery query, CancellationToken cancellationToken)
         {
             var seasonExists = await _dbContext.Set<Season>()
                 .AnyAsync(x => x.Id == query.SeasonId, cancellationToken);
 
             if (!seasonExists)
             {
-                return null;
+                return NotFoundErrors.Season;
             }
 
             return await _dbContext.Set<Match>()

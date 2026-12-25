@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerRosters
 {
-    internal sealed class GetPlayerRostersQueryHandler : IQueryHandler<GetPlayerRostersQuery, PagedResponse<PlayerCareerResponse>?>
+    internal sealed class GetPlayerRostersQueryHandler : IQueryHandler<GetPlayerRostersQuery, Result<PagedResponse<PlayerCareerResponse>>>
     {
         private readonly IDbContext _dbContext;
 
@@ -17,14 +17,14 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerRosters
             _dbContext = dbContext;
         }
 
-        public async Task<PagedResponse<PlayerCareerResponse>?> HandleAsync(GetPlayerRostersQuery query, CancellationToken cancellationToken)
+        public async Task<Result<PagedResponse<PlayerCareerResponse>>> HandleAsync(GetPlayerRostersQuery query, CancellationToken cancellationToken)
         {
             var playerExists = await _dbContext.Set<Player>()
                 .AnyAsync(x => x.Id == query.PlayerId, cancellationToken);
 
             if (!playerExists)
             {
-                return null;
+                return NotFoundErrors.Player;
             }
 
             return await _dbContext.Set<RosterPlayer>()

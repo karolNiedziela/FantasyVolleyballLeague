@@ -22,11 +22,11 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheSeasonDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheSeasonDoesNotExist()
         {
-            var page = await Handle(new GetSeasonPlayerStatisticsQuery(EntityId.New()));
+            var result = await HandleResult(new GetSeasonPlayerStatisticsQuery(EntityId.New()));
 
-            page.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Season);
         }
 
         [Fact]
@@ -282,7 +282,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
             await SeedAsync(_arena.Entities.Concat(entities));
         }
 
-        private Task<PagedResponse<SeasonPlayerStatisticsResponse>?> Handle(GetSeasonPlayerStatisticsQuery query)
+        private async Task<PagedResponse<SeasonPlayerStatisticsResponse>> Handle(GetSeasonPlayerStatisticsQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<PagedResponse<SeasonPlayerStatisticsResponse>>> HandleResult(GetSeasonPlayerStatisticsQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetSeasonPlayerStatisticsQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

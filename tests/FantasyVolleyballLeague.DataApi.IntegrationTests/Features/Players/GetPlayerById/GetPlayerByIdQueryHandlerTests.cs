@@ -16,13 +16,13 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_ThePlayerDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_ThePlayerDoesNotExist()
         {
             await SeedAsync(NameSeeds.Player("Jan Kowalski"));
 
-            var result = await Handle(EntityId.New());
+            var result = await HandleResult(EntityId.New());
 
-            result.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Player);
         }
 
         [Fact]
@@ -256,7 +256,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
             result.ShouldNotBeNull().CurrentRoster.ShouldNotBeNull().Roster.Id.ShouldBe(roster.Id);
         }
 
-        private Task<GetPlayerByIdResponse?> Handle(Guid id)
+        private async Task<GetPlayerByIdResponse> Handle(Guid id)
+        {
+            return (await HandleResult(id)).ShouldBeSuccess();
+        }
+
+        private Task<Result<GetPlayerByIdResponse>> HandleResult(Guid id)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetPlayerByIdQueryHandler(dbContext).HandleAsync(new GetPlayerByIdQuery(id), TestContext.Current.CancellationToken));

@@ -19,15 +19,15 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetR
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheRosterDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheRosterDoesNotExist()
         {
             var arena = new MatchArena(_men);
             await SeedAsync(_men);
             await SeedAsync(arena.Entities.Append(arena.Match()));
 
-            var page = await Handle(new GetRosterMatchesQuery(EntityId.New()));
+            var result = await HandleResult(new GetRosterMatchesQuery(EntityId.New()));
 
-            page.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Roster);
         }
 
         [Fact]
@@ -116,7 +116,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetR
             page.Items.Select(match => match.Id).ShouldBe([matches[1].Id, matches[2].Id]);
         }
 
-        private Task<PagedResponse<MatchSummaryResponse>?> Handle(GetRosterMatchesQuery query)
+        private async Task<PagedResponse<MatchSummaryResponse>> Handle(GetRosterMatchesQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<PagedResponse<MatchSummaryResponse>>> HandleResult(GetRosterMatchesQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetRosterMatchesQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

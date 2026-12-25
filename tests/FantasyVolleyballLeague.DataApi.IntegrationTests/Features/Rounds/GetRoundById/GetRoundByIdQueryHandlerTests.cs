@@ -16,15 +16,15 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rounds.GetRo
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheRoundDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheRoundDoesNotExist()
         {
             var season = SeasonSeeds.Season(_men, 2023);
             var phase = SeasonSeeds.Phase(season, PhaseType.RegularSeason, order: 1);
             await SeedAsync(_men, season, phase, SeasonSeeds.Round(phase, "Kolejka 1", order: 1));
 
-            var round = await Handle(EntityId.New());
+            var result = await HandleResult(EntityId.New());
 
-            round.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Round);
         }
 
         [Fact]
@@ -232,7 +232,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rounds.GetRo
             round.NextRound.ShouldBeNull();
         }
 
-        private Task<GetRoundByIdResponse?> Handle(Guid id)
+        private async Task<GetRoundByIdResponse> Handle(Guid id)
+        {
+            return (await HandleResult(id)).ShouldBeSuccess();
+        }
+
+        private Task<Result<GetRoundByIdResponse>> HandleResult(Guid id)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetRoundByIdQueryHandler(dbContext).HandleAsync(new GetRoundByIdQuery(id), TestContext.Current.CancellationToken));

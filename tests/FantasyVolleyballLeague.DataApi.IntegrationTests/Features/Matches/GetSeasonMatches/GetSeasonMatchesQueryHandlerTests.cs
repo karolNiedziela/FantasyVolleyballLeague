@@ -19,15 +19,15 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetS
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheSeasonDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheSeasonDoesNotExist()
         {
             var arena = new MatchArena(_men);
             await SeedAsync(_men);
             await SeedAsync(arena.Entities.Append(arena.Match()));
 
-            var page = await Handle(new GetSeasonMatchesQuery(EntityId.New()));
+            var result = await HandleResult(new GetSeasonMatchesQuery(EntityId.New()));
 
-            page.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Season);
         }
 
         [Fact]
@@ -135,7 +135,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetS
             page.Items.Select(match => match.Id).ShouldBe([matches[1].Id, matches[2].Id]);
         }
 
-        private Task<PagedResponse<MatchSummaryResponse>?> Handle(GetSeasonMatchesQuery query)
+        private async Task<PagedResponse<MatchSummaryResponse>> Handle(GetSeasonMatchesQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<PagedResponse<MatchSummaryResponse>>> HandleResult(GetSeasonMatchesQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetSeasonMatchesQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

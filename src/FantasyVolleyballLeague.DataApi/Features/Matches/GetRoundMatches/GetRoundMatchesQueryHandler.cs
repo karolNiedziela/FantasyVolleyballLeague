@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetRoundMatches
 {
-    internal sealed class GetRoundMatchesQueryHandler : IQueryHandler<GetRoundMatchesQuery, PagedResponse<MatchSummaryResponse>?>
+    internal sealed class GetRoundMatchesQueryHandler : IQueryHandler<GetRoundMatchesQuery, Result<PagedResponse<MatchSummaryResponse>>>
     {
         private readonly IDbContext _dbContext;
 
@@ -17,14 +17,14 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetRoundMatches
             _dbContext = dbContext;
         }
 
-        public async Task<PagedResponse<MatchSummaryResponse>?> HandleAsync(GetRoundMatchesQuery query, CancellationToken cancellationToken)
+        public async Task<Result<PagedResponse<MatchSummaryResponse>>> HandleAsync(GetRoundMatchesQuery query, CancellationToken cancellationToken)
         {
             var roundExists = await _dbContext.Set<Round>()
                 .AnyAsync(x => x.Id == query.RoundId, cancellationToken);
 
             if (!roundExists)
             {
-                return null;
+                return NotFoundErrors.Round;
             }
 
             return await _dbContext.Set<Match>()

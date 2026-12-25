@@ -22,17 +22,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetSeasonRounds
 
         private static async Task<Results<PagedOk<RoundSummaryResponse>, ProblemHttpResult>> GetSeasonRounds(
             [AsParameters] GetSeasonRoundsQuery query,
-            IQueryHandler<GetSeasonRoundsQuery, PagedResponse<RoundSummaryResponse>?> handler,
+            IQueryHandler<GetSeasonRoundsQuery, Result<PagedResponse<RoundSummaryResponse>>> handler,
             CancellationToken cancellationToken)
         {
             var result = await handler.HandleAsync(query, cancellationToken);
 
-            if (result is null)
-            {
-                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
-            }
-
-            return PagedResults.Ok(result);
+            return result.ToPagedOk();
         }
     }
 }
