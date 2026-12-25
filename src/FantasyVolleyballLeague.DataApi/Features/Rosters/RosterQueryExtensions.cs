@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
+using FantasyVolleyballLeague.DataApi.Common.Extensions;
 using FantasyVolleyballLeague.VolleyballData.Domain;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Rosters
@@ -7,22 +8,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rosters
     {
         public static IQueryable<Roster> WhereLeague(this IQueryable<Roster> rosters, Guid? leagueId)
         {
-            if (!leagueId.HasValue)
-            {
-                return rosters;
-            }
-
-            return rosters.Where(x => x.LeagueId == leagueId.Value);
+            return rosters.WhereIfProvided(leagueId, id => x => x.LeagueId == id);
         }
 
         public static IQueryable<Roster> WhereSeason(this IQueryable<Roster> rosters, Guid? seasonId)
         {
-            if (!seasonId.HasValue)
-            {
-                return rosters;
-            }
-
-            return rosters.Where(x => x.SeasonId == seasonId.Value);
+            return rosters.WhereIfProvided(seasonId, id => x => x.SeasonId == id);
         }
 
         public static IQueryable<RosterResponse> ProjectToResponse(this IQueryable<Roster> rosters)

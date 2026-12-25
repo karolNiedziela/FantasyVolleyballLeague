@@ -6,5 +6,10 @@ namespace FantasyVolleyballLeague.DataApi.Common.Extensions
         {
             return new DateTimeOffset(date.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero);
         }
+
+        public static DateTimeOffset ToStartOfNextUtcDay(this DateOnly date)
+        {
+            return date.AddDays(1).ToStartOfUtcDay();
+        }
     }
 }

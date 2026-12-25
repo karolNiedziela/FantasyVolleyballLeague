@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
+using FantasyVolleyballLeague.DataApi.Common.Extensions;
 using FantasyVolleyballLeague.VolleyballData.Domain;
 using FantasyVolleyballLeague.VolleyballData.Domain.Lookups;
 
@@ -8,12 +9,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players
     {
         public static IQueryable<Player> WhereGender(this IQueryable<Player> players, int? genderId)
         {
-            if (!genderId.HasValue)
-            {
-                return players;
-            }
-
-            return players.Where(x => x.GenderId == genderId.Value);
+            return players.WhereIfProvided(genderId, id => x => x.GenderId == id);
         }
 
         public static IQueryable<Player> WhereNationality(this IQueryable<Player> players, string? nationalityCode)
@@ -30,32 +26,17 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players
 
         public static IQueryable<RosterPlayer> WhereRoster(this IQueryable<RosterPlayer> rosterPlayers, Guid? rosterId)
         {
-            if (!rosterId.HasValue)
-            {
-                return rosterPlayers;
-            }
-
-            return rosterPlayers.Where(x => x.RosterId == rosterId.Value);
+            return rosterPlayers.WhereIfProvided(rosterId, id => x => x.RosterId == id);
         }
 
         public static IQueryable<RosterPlayer> WhereSeason(this IQueryable<RosterPlayer> rosterPlayers, Guid? seasonId)
         {
-            if (!seasonId.HasValue)
-            {
-                return rosterPlayers;
-            }
-
-            return rosterPlayers.Where(x => x.Roster.SeasonId == seasonId.Value);
+            return rosterPlayers.WhereIfProvided(seasonId, id => x => x.Roster.SeasonId == id);
         }
 
         public static IQueryable<RosterPlayer> WhereLeague(this IQueryable<RosterPlayer> rosterPlayers, Guid? leagueId)
         {
-            if (!leagueId.HasValue)
-            {
-                return rosterPlayers;
-            }
-
-            return rosterPlayers.Where(x => x.Roster.LeagueId == leagueId.Value);
+            return rosterPlayers.WhereIfProvided(leagueId, id => x => x.Roster.LeagueId == id);
         }
 
         /// <summary>
