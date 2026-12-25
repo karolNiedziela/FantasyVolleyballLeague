@@ -1,13 +1,21 @@
-using FantasyVolleyballLeague.VolleyballData.Domain;
 using System.Linq.Expressions;
 
 namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
 {
-    internal sealed class SortMap<T> where T : Entity
+    internal sealed class SortMap<T>
     {
         private readonly Dictionary<string, ISortKey<T>> _sortKeys = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Expression<Func<T, Guid>> _tieBreaker;
 
         private string? _defaultSort;
+
+        /// <param name="tieBreaker">
+        /// A unique key that orders the rows equal in every requested field, so that pages never repeat or skip a row.
+        /// </param>
+        public SortMap(Expression<Func<T, Guid>> tieBreaker)
+        {
+            _tieBreaker = tieBreaker;
+        }
 
         public IReadOnlyCollection<string> Fields => _sortKeys.Keys;
 
@@ -16,6 +24,16 @@ namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
         public SortMap<T> Add<TKey>(string key, Expression<Func<T, TKey>> keySelector)
         {
             _sortKeys[key] = new TypedSortKey<T, TKey>(keySelector);
+
+            return this;
+        }
+
+        /// <summary>
+        /// Adds a field whose missing values come last in both directions (Postgres puts them first when descending).
+        /// </summary>
+        public SortMap<T> AddWithNullsLast<TKey>(string key, Expression<Func<T, TKey?>> keySelector) where TKey : struct
+        {
+            _sortKeys[key] = new NullsLastSortKey<T, TKey>(keySelector);
 
             return this;
         }
@@ -40,7 +58,7 @@ namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
             var query = string.IsNullOrWhiteSpace(sortQuery) ? _defaultSort : sortQuery;
             if (query is null)
             {
-                return SortParseResult<T>.Success([]);
+                return SortParseResult<T>.Success([], _tieBreaker);
             }
 
             return ParseFields(query);
@@ -78,10 +96,10 @@ namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
 
             if (errors.Count > 0)
             {
-                return SortParseResult<T>.Failure(SortingQueryParameters.Sort, errors);
+                return SortParseResult<T>.Failure(SortingQueryParameters.Sort, errors, _tieBreaker);
             }
 
-            return SortParseResult<T>.Success(instructions);
+            return SortParseResult<T>.Success(instructions, _tieBreaker);
         }
     }
 }

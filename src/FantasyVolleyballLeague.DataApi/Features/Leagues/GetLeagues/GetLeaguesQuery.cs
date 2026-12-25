@@ -13,7 +13,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagues
         [FromQuery(Name = PagingQueryParameters.Offset)] int Offset = PagingDefaults.DefaultOffset,
         [FromQuery(Name = PagingQueryParameters.Limit)] int Limit = PagingDefaults.DefaultLimit) : ISortableQuery<League>, IPagedQuery
     {
-        public static SortMap<League> SortMap { get; } = new SortMap<League>()
+        public static SortMap<League> SortMap { get; } = new SortMap<League>(x => x.Id)
             .Add(LeaguesSortFields.Name, x => x.Name)
             .Add(LeaguesSortFields.DivisionNumber, x => x.DivisionNumber)
             .WithDefault(LeaguesSortFields.Name);

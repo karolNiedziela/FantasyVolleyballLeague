@@ -5,7 +5,7 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Common.API.Sorting
 {
     public sealed class SortMapTests
     {
-        private static readonly SortMap<SortItem> Map = new SortMap<SortItem>()
+        private static readonly SortMap<SortItem> Map = new SortMap<SortItem>(item => item.Id)
             .Add("name", item => item.Name)
             .Add("rank", item => item.Rank)
             .WithDefault("name");
@@ -97,7 +97,7 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Common.API.Sorting
         [InlineData("name,-NAME", "listed more than once")]
         public void WithDefaultRejectsADefaultThatParseWouldReject(string sort, string expectedMessage)
         {
-            var map = new SortMap<SortItem>()
+            var map = new SortMap<SortItem>(item => item.Id)
                 .Add("name", item => item.Name)
                 .Add("rank", item => item.Rank);
 
@@ -109,7 +109,7 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Common.API.Sorting
         [Fact]
         public void WithDefaultAcceptsDescendingAndSecondaryFields()
         {
-            var map = new SortMap<SortItem>()
+            var map = new SortMap<SortItem>(item => item.Id)
                 .Add("name", item => item.Name)
                 .Add("rank", item => item.Rank)
                 .WithDefault("-name,rank");
@@ -117,6 +117,22 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Common.API.Sorting
             var result = map.Parse(null).Apply(Items().AsQueryable()).ToList();
 
             result.Select(item => (item.Name, item.Rank)).ShouldBe([("c", 1), ("b", 2), ("b", 9), ("a", 5)]);
+        }
+
+        [Theory]
+        [InlineData("score", new[] { "low", "high", "missing" })]
+        [InlineData("-score", new[] { "high", "low", "missing" })]
+        [InlineData("rank,-score", new[] { "high", "low", "missing" })]
+        public void AddWithNullsLast_Should_PutMissingValuesLast_InBothDirections(string sort, string[] expected)
+        {
+            var map = new SortMap<SortItem>(item => item.Id)
+                .Add("rank", item => item.Rank)
+                .AddWithNullsLast("score", item => item.Score);
+            var items = new[] { new SortItem("missing"), new SortItem("high", score: 9), new SortItem("low", score: 1) };
+
+            var result = map.Parse(sort).Apply(items.AsQueryable());
+
+            Names(result).ShouldBe(expected);
         }
 
         private static IQueryable<SortItem> Sorted(string? sort)

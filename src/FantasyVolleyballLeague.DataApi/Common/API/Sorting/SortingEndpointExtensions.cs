@@ -1,14 +1,11 @@
-using FantasyVolleyballLeague.VolleyballData.Domain;
-
 namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
 {
     internal static class SortingEndpointExtensions
     {
-        public static RouteHandlerBuilder WithSorting<TQuery, TEntity>(this RouteHandlerBuilder builder)
-            where TQuery : class, ISortableQuery<TEntity>
-            where TEntity : Entity
+        public static RouteHandlerBuilder WithSorting<TQuery, T>(this RouteHandlerBuilder builder)
+            where TQuery : class, ISortableQuery<T>
         {
-            builder.AddEndpointFilter<SortValidationFilter<TQuery, TEntity>>();
+            builder.AddEndpointFilter<SortValidationFilter<TQuery, T>>();
 
             var sortMap = TQuery.SortMap;
             var defaultSort = sortMap.DefaultSort is null ? string.Empty : $" Default: {sortMap.DefaultSort}.";

@@ -1,0 +1,38 @@
+@SeasonId = 00000000-0000-0000-0000-000000000000
+@RosterId = 00000000-0000-0000-0000-000000000000
+
+### Best scorers of a season (take the id from GET /seasons; defaults: sort -points, offset 0, limit 25)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics
+Accept: application/json
+
+### Best blockers
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics?sort=-blocks&limit=10
+Accept: application/json
+
+### Best servers
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics?sort=-aces&limit=10
+Accept: application/json
+
+### Best receivers with at least 100 receptions
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics?sort=-receptionPositivePercent&minReceptions=100&limit=10
+Accept: application/json
+
+### Liberos only
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics?sort=-receptionPositivePercent&position=libero
+Accept: application/json
+
+### One roster: only the matches played for it
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics?rosterId={{RosterId}}
+Accept: application/json
+
+### Error: the season does not exist (404)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/00000000-0000-0000-0000-000000000001/player-statistics
+Accept: application/json
+
+### Error: unknown sort field (400, errors.sort)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics?sort=height
+Accept: application/json
+
+### Error: unknown position (400, errors.position)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/seasons/{{SeasonId}}/player-statistics?position=goalkeeper
+Accept: application/json
