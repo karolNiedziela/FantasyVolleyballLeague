@@ -61,7 +61,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
                 attackErrors: 4,
                 attackBlocked: 2,
                 attackPoints: 13,
-                attackEfficiencyPercent: 28m,
+                attackSuccessPercent: 28m,
                 blocks: 2);
             await SeedAsync(_men, player);
             await SeedAsync(arena.Entities.Concat([match, line]));
@@ -89,7 +89,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
             actual.AttackErrors.ShouldBe(4);
             actual.AttackBlocked.ShouldBe(2);
             actual.AttackPoints.ShouldBe(13);
-            actual.AttackEfficiencyPercent.ShouldBe(28m);
+            actual.AttackSuccessPercent.ShouldBe(28m);
             actual.Blocks.ShouldBe(2);
         }
 
@@ -108,7 +108,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
             actual.Match.StatisticsLevel.ShouldBe("lineup_only");
             actual.ShirtNumber.ShouldBe(7);
             actual.PointsTotal.ShouldBeNull();
-            actual.AttackEfficiencyPercent.ShouldBeNull();
+            actual.AttackSuccessPercent.ShouldBeNull();
         }
 
         [Fact]

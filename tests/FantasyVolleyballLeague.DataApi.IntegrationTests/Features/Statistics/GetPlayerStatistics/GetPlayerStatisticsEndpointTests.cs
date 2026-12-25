@@ -43,7 +43,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
                 [
                     "roster", "match", "shirtNumber", "pointsTotal", "serveTotal", "serveErrors", "aces", "receptionTotal",
                     "receptionErrors", "receptionPositivePercent", "receptionPerfectPercent", "attackTotal", "attackErrors",
-                    "attackBlocked", "attackPoints", "attackEfficiencyPercent", "blocks"
+                    "attackBlocked", "attackPoints", "attackSuccessPercent", "blocks"
                 ],
                 ignoreOrder: true);
             PropertyNames(item["roster"]!.AsObject()).ShouldBe(["id", "name"], ignoreOrder: true);

@@ -19,7 +19,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.EntityTypeConfiguratio
             builder.Property(x => x.ReceptionPerfectPercent)
                 .HasPrecision(5, 2);
 
-            builder.Property(x => x.AttackEfficiencyPercent)
+            builder.Property(x => x.AttackSuccessPercent)
                 .HasPrecision(5, 2);
 
             builder.HasOne(x => x.Player)

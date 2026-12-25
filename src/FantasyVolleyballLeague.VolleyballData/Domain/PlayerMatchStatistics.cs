@@ -36,7 +36,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
 
         public int? AttackPoints { get; private set; }
 
-        public decimal? AttackEfficiencyPercent { get; private set; }
+        public decimal? AttackSuccessPercent { get; private set; }
 
         public int? Blocks { get; private set; }
 
@@ -73,7 +73,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
             int? attackErrors,
             int? attackBlocked,
             int? attackPoints,
-            decimal? attackEfficiencyPercent,
+            decimal? attackSuccessPercent,
             int? blocks,
             Guid matchId,
             Guid playerId,
@@ -94,7 +94,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
             AttackErrors = attackErrors;
             AttackBlocked = attackBlocked;
             AttackPoints = attackPoints;
-            AttackEfficiencyPercent = attackEfficiencyPercent;
+            AttackSuccessPercent = attackSuccessPercent;
             Blocks = blocks;
             MatchId = matchId;
             PlayerId = playerId;

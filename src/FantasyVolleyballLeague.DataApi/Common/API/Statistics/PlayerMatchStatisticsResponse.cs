@@ -32,7 +32,7 @@ namespace FantasyVolleyballLeague.DataApi.Common.API.Statistics
 
         public int? AttackPoints { get; init; }
 
-        public decimal? AttackEfficiencyPercent { get; init; }
+        public decimal? AttackSuccessPercent { get; init; }
 
         public int? Blocks { get; init; }
     }

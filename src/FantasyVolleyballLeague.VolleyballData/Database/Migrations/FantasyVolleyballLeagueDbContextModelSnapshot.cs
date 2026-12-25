@@ -2098,15 +2098,15 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.Property<int?>("AttackBlocked")
                         .HasColumnType("integer");
 
-                    b.Property<decimal?>("AttackEfficiencyPercent")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("numeric(5,2)");
-
                     b.Property<int?>("AttackErrors")
                         .HasColumnType("integer");
 
                     b.Property<int?>("AttackPoints")
                         .HasColumnType("integer");
+
+                    b.Property<decimal?>("AttackSuccessPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
 
                     b.Property<int?>("AttackTotal")
                         .HasColumnType("integer");

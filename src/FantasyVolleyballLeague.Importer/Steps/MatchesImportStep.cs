@@ -212,7 +212,7 @@ namespace FantasyVolleyballLeague.Importer.Steps
                     attackErrors: row.AttackErrors,
                     attackBlocked: row.AttackBlocked,
                     attackPoints: row.AttackPoints,
-                    attackEfficiencyPercent: StatisticsParsing.ParsePercent(row.AttackEfficiencyPercent),
+                    attackSuccessPercent:StatisticsParsing.ParsePercent(row.AttackEfficiencyPercent),
                     blocks: row.Blocks,
                     matchId: context.MatchId,
                     playerId: playerId,

@@ -24,7 +24,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds
             int? attackErrors = null,
             int? attackBlocked = null,
             int? attackPoints = null,
-            decimal? attackEfficiencyPercent = null,
+            decimal? attackSuccessPercent = null,
             int? blocks = null)
         {
             return new PlayerMatchStatistics(
@@ -43,7 +43,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Seeds
                 attackErrors,
                 attackBlocked,
                 attackPoints,
-                attackEfficiencyPercent,
+                attackSuccessPercent,
                 blocks,
                 match.Id,
                 player.Id,

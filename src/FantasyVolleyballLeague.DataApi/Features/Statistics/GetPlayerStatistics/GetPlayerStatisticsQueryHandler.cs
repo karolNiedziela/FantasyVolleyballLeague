@@ -69,7 +69,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetPlayerStatistic
                 AttackErrors = statistics.AttackErrors,
                 AttackBlocked = statistics.AttackBlocked,
                 AttackPoints = statistics.AttackPoints,
-                AttackEfficiencyPercent = statistics.AttackEfficiencyPercent,
+                AttackSuccessPercent = statistics.AttackSuccessPercent,
                 Blocks = statistics.Blocks
             };
         }
