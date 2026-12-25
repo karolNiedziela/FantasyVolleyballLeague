@@ -16,7 +16,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagueById
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<Ok<GetLeagueByIdResponse>, NotFound>> GetLeagueById(
+        private static async Task<Results<Ok<GetLeagueByIdResponse>, ProblemHttpResult>> GetLeagueById(
             [AsParameters] GetLeagueByIdQuery query,
             IQueryHandler<GetLeagueByIdQuery, GetLeagueByIdResponse?> handler,
             CancellationToken cancellationToken)
@@ -25,7 +25,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Leagues.GetLeagueById
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return TypedResults.Ok(result);

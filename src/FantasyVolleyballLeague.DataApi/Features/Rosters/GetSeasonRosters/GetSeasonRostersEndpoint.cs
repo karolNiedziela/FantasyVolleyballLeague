@@ -22,7 +22,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rosters.GetSeasonRosters
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<PagedOk<RosterResponse>, NotFound>> GetSeasonRosters(
+        private static async Task<Results<PagedOk<RosterResponse>, ProblemHttpResult>> GetSeasonRosters(
             [AsParameters] GetSeasonRostersQuery query,
             IQueryHandler<GetSeasonRostersQuery, PagedResponse<RosterResponse>?> handler,
             CancellationToken cancellationToken)
@@ -31,7 +31,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rosters.GetSeasonRosters
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return PagedResults.Ok(result);

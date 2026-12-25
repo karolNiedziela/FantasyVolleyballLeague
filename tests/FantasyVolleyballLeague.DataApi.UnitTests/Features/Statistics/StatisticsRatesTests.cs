@@ -1,3 +1,4 @@
+using System.Globalization;
 using FantasyVolleyballLeague.DataApi.Features.Statistics;
 
 namespace FantasyVolleyballLeague.DataApi.UnitTests.Features.Statistics
@@ -5,14 +6,14 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Features.Statistics
     public sealed class StatisticsRatesTests
     {
         [Theory]
-        [InlineData(13, 43, 30.23)]
-        [InlineData(1, 800, 0.13)]
-        [InlineData(5, 5, 100)]
-        [InlineData(0, 5, 0)]
-        [InlineData(-3, 10, -30)]
-        public void Percent_Should_RoundToTwoDecimals(int part, int total, double expected)
+        [InlineData(13, 43, "30.23")]
+        [InlineData(1, 800, "0.13")]
+        [InlineData(5, 5, "100")]
+        [InlineData(0, 5, "0")]
+        [InlineData(-3, 10, "-30")]
+        public void Percent_Should_RoundToTwoDecimals(int part, int total, string expected)
         {
-            StatisticsRates.Percent(part, total).ShouldBe((decimal)expected);
+            StatisticsRates.Percent(part, total).ShouldBe(decimal.Parse(expected, CultureInfo.InvariantCulture));
         }
 
         [Fact]

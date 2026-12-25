@@ -21,7 +21,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerRosters
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<PagedOk<PlayerCareerResponse>, NotFound>> GetPlayerRosters(
+        private static async Task<Results<PagedOk<PlayerCareerResponse>, ProblemHttpResult>> GetPlayerRosters(
             [AsParameters] GetPlayerRostersQuery query,
             IQueryHandler<GetPlayerRostersQuery, PagedResponse<PlayerCareerResponse>?> handler,
             CancellationToken cancellationToken)
@@ -30,7 +30,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerRosters
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return PagedResults.Ok(result);

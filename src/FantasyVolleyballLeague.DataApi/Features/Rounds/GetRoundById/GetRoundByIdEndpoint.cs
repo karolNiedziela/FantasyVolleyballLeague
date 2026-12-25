@@ -16,7 +16,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<Ok<GetRoundByIdResponse>, NotFound>> GetRoundById(
+        private static async Task<Results<Ok<GetRoundByIdResponse>, ProblemHttpResult>> GetRoundById(
             [AsParameters] GetRoundByIdQuery query,
             IQueryHandler<GetRoundByIdQuery, GetRoundByIdResponse?> handler,
             CancellationToken cancellationToken)
@@ -25,7 +25,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return TypedResults.Ok(result);

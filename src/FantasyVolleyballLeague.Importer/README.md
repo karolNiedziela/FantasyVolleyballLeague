@@ -16,7 +16,7 @@ and re-imported at any time (e.g. after a domain model change).
 
 ## Quick start
 
-Prerequisites: .NET 10 SDK, Docker Desktop (PostgreSQL runs in a container started by the Aspire AppHost) and the
+Prerequisites: .NET 11 SDK, Docker Desktop (PostgreSQL runs in a container started by the Aspire AppHost) and the
 database schema applied (see [Database schema](#database-schema)).
 
 **From the Aspire dashboard:** start the AppHost, then start the `importer` resource. Aspire passes the

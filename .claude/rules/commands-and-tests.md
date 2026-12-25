@@ -1,6 +1,6 @@
 ## Commands
 
-Prerequisites: .NET 10 SDK and Docker Desktop. All commands run from the repository root (PowerShell).
+Prerequisites: .NET 11 SDK and Docker Desktop. All commands run from the repository root (PowerShell).
 
 ```powershell
 # Postgres + DataApi (applies migrations); explicit-start resources are started from the dashboard
@@ -8,7 +8,7 @@ dotnet run --project FantasyVolleyballLeague.AppHost
 
 # Playwright browser for the Scraper (once per Playwright version)
 dotnet build src/FantasyVolleyballLeague.Scraper
-pwsh src/FantasyVolleyballLeague.Scraper/bin/Debug/net10.0/playwright.ps1 install chromium
+pwsh src/FantasyVolleyballLeague.Scraper/bin/Debug/net11.0/playwright.ps1 install chromium
 
 # Scraper: rosters first (widget-era players are resolved through them), then matches
 dotnet run --project src/FantasyVolleyballLeague.Scraper -- --job Rosters --from 2018

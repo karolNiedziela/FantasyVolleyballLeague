@@ -31,7 +31,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetSeasonPlayerSta
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<PagedOk<SeasonPlayerStatisticsResponse>, NotFound>> GetSeasonPlayerStatistics(
+        private static async Task<Results<PagedOk<SeasonPlayerStatisticsResponse>, ProblemHttpResult>> GetSeasonPlayerStatistics(
             [AsParameters] GetSeasonPlayerStatisticsQuery query,
             IQueryHandler<GetSeasonPlayerStatisticsQuery, PagedResponse<SeasonPlayerStatisticsResponse>?> handler,
             CancellationToken cancellationToken)
@@ -40,7 +40,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetSeasonPlayerSta
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return PagedResults.Ok(result);

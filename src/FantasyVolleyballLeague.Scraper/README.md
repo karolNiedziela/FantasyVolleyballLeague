@@ -17,12 +17,12 @@ logic changes, the database is rebuilt from these files without scraping again.
 
 ## Quick start
 
-Prerequisites: .NET 10 SDK and the Playwright browser.
+Prerequisites: .NET 11 SDK and the Playwright browser.
 
 ```powershell
 dotnet build src/FantasyVolleyballLeague.Scraper
 # Once per Playwright version: downloads Chromium
-pwsh src/FantasyVolleyballLeague.Scraper/bin/Debug/net10.0/playwright.ps1 install chromium
+pwsh src/FantasyVolleyballLeague.Scraper/bin/Debug/net11.0/playwright.ps1 install chromium
 
 # Refresh the current season of every configured league
 dotnet run --project src/FantasyVolleyballLeague.Scraper -- --job Matches --current true
