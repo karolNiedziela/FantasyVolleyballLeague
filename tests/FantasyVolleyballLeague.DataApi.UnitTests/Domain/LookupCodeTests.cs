@@ -15,6 +15,7 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Domain
             .. PlayerPosition.All.Select(x => x.Code),
             .. PhaseType.All.Select(x => x.Code),
             .. StaffRole.All.Select(x => x.Code),
+            .. Award.All.Select(x => x.Code),
         ];
 
         [Fact]
@@ -104,6 +105,12 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Domain
                 (3, "third_coach"),
                 (4, "president"),
             ]);
+        }
+
+        [Fact]
+        public void Award_Should_HaveTheContractCodes()
+        {
+            Codes(Award.All, x => x.Id, x => x.Code).ShouldBe([(1, "red_bull_super_ace")]);
         }
 
         [Theory]

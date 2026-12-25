@@ -6,6 +6,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
     {
         private readonly List<SetScore> _sets = [];
         private readonly List<PlayerMatchStatistics> _playerStatistics = [];
+        private readonly List<MatchAward> _awards = [];
 
         public int? ExternalId { get; private set; }
 
@@ -69,6 +70,11 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
 
         public IReadOnlyCollection<PlayerMatchStatistics> PlayerStatistics => _playerStatistics.AsReadOnly();
 
+        /// <summary>
+        /// The awards won in this match. The MVP is not one of them (see <see cref="Mvp"/>).
+        /// </summary>
+        public IReadOnlyCollection<MatchAward> Awards => _awards.AsReadOnly();
+
         private Match() { }
 
         public Match(
@@ -131,6 +137,22 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
         public void AssignMvp(Guid? playerId)
         {
             MvpId = playerId;
+        }
+
+        /// <summary>
+        /// Replaces the winners of one award given for a serve; the other awards of the match stay. Players who tie
+        /// all win it.
+        /// </summary>
+        public void ReplaceServeAward(int awardId, IEnumerable<(Guid PlayerId, int SpeedKmh)> winners)
+        {
+            _awards.RemoveAll(award => award.AwardId == awardId);
+
+            foreach (var (playerId, speedKmh) in winners)
+            {
+                var award = new MatchAward(Id, awardId, playerId);
+                award.AssignServe(speedKmh);
+                _awards.Add(award);
+            }
         }
 
         public void MarkSynced(DateTimeOffset scrapedAt)
