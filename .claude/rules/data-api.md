@@ -63,6 +63,10 @@ implements `IPagedQuery` must call `.WithPaging()`. Without them a bad `sort` or
 Range and allow-list checks stay in the filters. Unparseable parameters (`?offset=abc`) are handled by the framework
 and `GlobalExceptionHandler`.
 
+A 404 is `TypedResults.Problem(statusCode: StatusCodes.Status404NotFound)` (`ProblemHttpResult` in the return type) with
+`.ProducesProblem(StatusCodes.Status404NotFound)`. Do not put `NotFound` in `Results<...>`: it describes the 404 a second
+time, and since ASP.NET Core 11 two descriptions of one status code make the OpenAPI document answer 500.
+
 Lookups (gender, country, position, match status, statistics level, staff role) are exposed by their `Code`: a stable `snake_case`
 value (`women`, `outside_hitter`, `lineup_only`; countries use lowercase ISO 3166-1 alpha-2, `pl`), never by id or
 `Name`. Responses carry the plain code (`"gender": "women"`); labels and translations belong to the clients. A lookup

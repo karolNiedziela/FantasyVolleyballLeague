@@ -16,7 +16,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasonById
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<Ok<GetSeasonByIdResponse>, NotFound>> GetSeasonById(
+        private static async Task<Results<Ok<GetSeasonByIdResponse>, ProblemHttpResult>> GetSeasonById(
             [AsParameters] GetSeasonByIdQuery query,
             IQueryHandler<GetSeasonByIdQuery, GetSeasonByIdResponse?> handler,
             CancellationToken cancellationToken)
@@ -25,7 +25,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasonById
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return TypedResults.Ok(result);

@@ -26,7 +26,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetPlayerStatistic
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<PagedOk<PlayerStatisticsResponse>, NotFound>> GetPlayerStatistics(
+        private static async Task<Results<PagedOk<PlayerStatisticsResponse>, ProblemHttpResult>> GetPlayerStatistics(
             [AsParameters] GetPlayerStatisticsQuery query,
             IQueryHandler<GetPlayerStatisticsQuery, PagedResponse<PlayerStatisticsResponse>?> handler,
             CancellationToken cancellationToken)
@@ -35,7 +35,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetPlayerStatistic
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return PagedResults.Ok(result);

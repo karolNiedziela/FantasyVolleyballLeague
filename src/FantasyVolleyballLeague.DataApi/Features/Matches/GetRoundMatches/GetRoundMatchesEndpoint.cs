@@ -24,7 +24,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetRoundMatches
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<PagedOk<MatchSummaryResponse>, NotFound>> GetRoundMatches(
+        private static async Task<Results<PagedOk<MatchSummaryResponse>, ProblemHttpResult>> GetRoundMatches(
             [AsParameters] GetRoundMatchesQuery query,
             IQueryHandler<GetRoundMatchesQuery, PagedResponse<MatchSummaryResponse>?> handler,
             CancellationToken cancellationToken)
@@ -33,7 +33,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetRoundMatches
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return PagedResults.Ok(result);

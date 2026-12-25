@@ -27,7 +27,7 @@ the websites again.
 
 ## 🚀 Getting started
 
-Prerequisites: [.NET 10 SDK](https://dotnet.microsoft.com/download) and
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and
 [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
 ```powershell
@@ -36,7 +36,7 @@ dotnet run --project FantasyVolleyballLeague.AppHost
 
 # 2. Install the Playwright browser used by the Scraper (once per Playwright version)
 dotnet build src/FantasyVolleyballLeague.Scraper
-pwsh src/FantasyVolleyballLeague.Scraper/bin/Debug/net10.0/playwright.ps1 install chromium
+pwsh src/FantasyVolleyballLeague.Scraper/bin/Debug/net11.0/playwright.ps1 install chromium
 
 # 3. Scrape data: rosters first, then matches (the full history takes a few hours)
 dotnet run --project src/FantasyVolleyballLeague.Scraper -- --job Rosters --from 2018

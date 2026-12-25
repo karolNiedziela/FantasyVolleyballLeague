@@ -23,7 +23,7 @@ The Scraper and the Importer share nothing but the raw JSON files and the positi
 Project references:
 - `DataApi` → `VolleyballData`, `Shared`, `ServiceDefaults`.
 - `Importer` → `VolleyballData`, `Shared`.
-- `AppHost` → `DataApi`, `Scraper`, `Importer`, `Shared`.
+- `AppHost` → `Shared`. It starts `DataApi`, `Scraper` and `Importer` by project path (`AddDotnetProject`), without a reference.
 - `Scraper` → `Shared`; it references no other project.
 - `VolleyballData` → `Shared`; it references no web project.
 
@@ -90,7 +90,7 @@ All NuGet package versions are managed centrally in `Directory.Packages.props`.
 ## Build
 
 Defined in `Directory.Build.props` and applies to all projects:
-- Target framework: `net10.0`
+- Target framework: `net11.0`
 - Nullable reference types: enabled
 - Implicit usings: enabled
 - Analysis level: latest, all rules enabled

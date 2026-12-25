@@ -20,7 +20,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetSeasonRounds
                 .ProducesProblem(StatusCodes.Status404NotFound);
         }
 
-        private static async Task<Results<PagedOk<RoundSummaryResponse>, NotFound>> GetSeasonRounds(
+        private static async Task<Results<PagedOk<RoundSummaryResponse>, ProblemHttpResult>> GetSeasonRounds(
             [AsParameters] GetSeasonRoundsQuery query,
             IQueryHandler<GetSeasonRoundsQuery, PagedResponse<RoundSummaryResponse>?> handler,
             CancellationToken cancellationToken)
@@ -29,7 +29,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetSeasonRounds
 
             if (result is null)
             {
-                return TypedResults.NotFound();
+                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
             }
 
             return PagedResults.Ok(result);
