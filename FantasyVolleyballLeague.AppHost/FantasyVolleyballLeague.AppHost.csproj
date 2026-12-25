@@ -16,6 +16,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <!-- Not used directly: Aspire brings 18.1.0, which is vulnerable (GHSA-r5w3-c3gf-w53h). Remove when Aspire requires 18.1.2 or newer. -->
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 
   <ItemGroup>
