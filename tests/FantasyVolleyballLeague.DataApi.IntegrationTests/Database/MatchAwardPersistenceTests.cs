@@ -13,7 +13,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Database
         {
         }
 
-        // The Importer replaces the winners on every run, so the same player is deleted and inserted in one save.
+        // When the website corrects a speed, the same player is deleted and inserted in one save.
         [Fact]
         public async Task ReplaceServeAward_Should_StoreTheNewSpeed_When_TheSamePlayerWinsAgain()
         {

@@ -31,5 +31,10 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain.Lookups
         }
 
         public static IReadOnlyCollection<Award> All => [RedBullSuperAce];
+
+        public static Award? FromCode(string code)
+        {
+            return All.FirstOrDefault(award => string.Equals(award.Code, code, StringComparison.Ordinal));
+        }
     }
 }

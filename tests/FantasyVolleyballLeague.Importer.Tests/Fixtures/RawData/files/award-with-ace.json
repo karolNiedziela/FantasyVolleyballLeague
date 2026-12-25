@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 1,
+  "ScrapedAtUtc": "2026-12-25T10:00:00Z",
+  "League": "TestLeague",
+  "Season": { "StartYear": 2026, "EndYear": 2027, "ExternalId": 53 },
+  "Award": "red_bull_super_ace",
+  "Aces": [
+    { "MatchId": 101, "Player": { "Name": "Jan Kowalski", "ExternalId": 7 }, "SpeedKmh": 126 }
+  ]
+}

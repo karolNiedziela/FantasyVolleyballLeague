@@ -23,7 +23,7 @@ namespace FantasyVolleyballLeague.Importer.Steps
             _report = report;
         }
 
-        public int Order => 5;
+        public int Order => 6;
 
         public string Name => "Set the nationalities of the players";
 

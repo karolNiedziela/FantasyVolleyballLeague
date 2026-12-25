@@ -31,6 +31,7 @@ builder.Services.AddSingleton(new ManualDataReader(Path.Combine(AppContext.BaseD
 builder.Services.AddScoped<ImportCatalog>();
 builder.Services.AddTransient<IImportStep, RostersImportStep>();
 builder.Services.AddTransient<IImportStep, MatchesImportStep>();
+builder.Services.AddTransient<IImportStep, AwardsImportStep>();
 builder.Services.AddTransient<IImportStep, SeasonLeagueNamesImportStep>();
 builder.Services.AddTransient<IImportStep, ClubGroupingImportStep>();
 builder.Services.AddTransient<IImportStep, NationalitiesImportStep>();

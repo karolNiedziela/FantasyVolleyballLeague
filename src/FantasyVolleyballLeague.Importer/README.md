@@ -78,7 +78,7 @@ Only leagues listed here are imported.
 
 Data the league websites do not provide is entered by hand in `ManualData/*.json` (in git, copied to the output
 directory). Each file is a JSON array; property names are case-insensitive. Leagues are named by their
-`Importer:Leagues` key. Steps 3 to 5 apply the files on every run, so editing a file and re-running the Importer is
+`Importer:Leagues` key. Steps 4 to 6 apply the files on every run, so editing a file and re-running the Importer is
 enough.
 
 | File | Entry | Meaning |
@@ -103,15 +103,16 @@ The import runs a sequence of **steps** (`Steps/`, `IImportStep`) ordered by `Or
 flowchart TD
     A[Load ids of existing seasons, phases, rounds,<br/>rosters, players and roster entries] --> B
     B[Step 1: Rosters<br/>data/raw/rosters] --> C
-    C[Step 2: Matches<br/>data/raw/matches] --> E
-    E[Step 3: League name of each season<br/>ManualData/league-names.json] --> F
-    F[Step 4: Clubs<br/>ManualData/clubs.json, club-splits.json] --> G
-    G[Step 5: Nationalities<br/>ManualData/nationalities.json] --> D
+    C[Step 2: Matches<br/>data/raw/matches] --> H
+    H[Step 3: Awards<br/>data/raw/awards] --> E
+    E[Step 4: League name of each season<br/>ManualData/league-names.json] --> F
+    F[Step 5: Clubs<br/>ManualData/clubs.json, club-splits.json] --> G
+    G[Step 6: Nationalities<br/>ManualData/nationalities.json] --> D
     D[Write data/import-report.json]
 ```
 
 Rosters run first, so that the match step can match widget-era players (statistics without player ids) to the
-season roster. Steps 3 and 4 run after them, because steps 1 and 2 both create seasons and rosters, and step 5 runs
+season roster. Step 3 needs the matches and the players. Steps 4 and 5 run after them, because steps 1 and 2 both create seasons and rosters, and step 6 runs
 last, after all players exist.
 
 ### Step 1: rosters
@@ -120,7 +121,7 @@ For every roster file:
 
 1. **Season** and **roster** (a club in a season) are found or created. A roster is matched by the club id
    (`ExternalId`) first, then by name within the season. A new season gets the current league name and a new roster
-   the club that already has the same (league, club id), otherwise a new club; steps 3 and 4 correct them.
+   the club that already has the same (league, club id), otherwise a new club; steps 4 and 5 correct them.
 2. **Players** are matched by their website id. New players are created; existing ones get their profile updated
    (full name, date of birth, height, weight, attack reach).
 3. **Roster entries** (`RosterPlayer`: shirt number, position, `MemberFrom`/`MemberTo`) are created or updated. The dates
@@ -144,13 +145,23 @@ Matches are upserted by **(league, website match id)**:
 Season, phase and round are taken from the file content, not from folder names. Changes are saved in batches of
 100 matches.
 
-### Step 3: league name of each season
+### Step 3: awards
+
+`AwardsImportStep` reads every award file (one award in one season of a league) and gives the award to the player with
+the fastest ace of each match. Players who tie all win it. The league gets a `LeagueAward` when its first file is
+imported.
+
+- Only differences are saved. The file covers the whole season, so a match it no longer lists loses the award.
+- A match or a winner that is not in the database is a warning, and the award of that match stays as it was.
+- An unknown award code, a file without aces and an ace without a speed are file errors; that file is skipped.
+
+### Step 4: league name of each season
 
 `SeasonLeagueNamesImportStep` sets `Season.LeagueName`, the name the league had in that season, from
 `league-names.json` (see [Manual data](#manual-data)). A season before the first entry of its league gets the current
 name (`Importer:Leagues:Name`, which also keeps `League.Name` current in every step).
 
-### Step 4: clubs
+### Step 5: clubs
 
 `ClubGroupingImportStep`: the rosters are grouped into clubs. A roster belongs to the group of its (league, club id), or
 (league, name) when it has no club id; a club id split by `club-splits.json` gives one group per part, and the groups of
@@ -166,7 +177,7 @@ name (`Importer:Leagues:Name`, which also keeps `League.Name` current in every s
 The grouping is a pure function (`Import/ClubGrouping`, unit-tested); the step applies its result in one transaction.
 A second run with the same data changes nothing.
 
-### Step 5: nationalities
+### Step 6: nationalities
 
 `NationalitiesImportStep`: every player gets the nationality that `nationalities.json` gives for his gender and website
 id, and a player the file does not list gets none (`PlayerNationalities`). The changes are written with one `UPDATE` per
@@ -198,7 +209,7 @@ Every run writes `data/import-report.json` and prints a summary:
 
 ```
 Rosters: 705, staff members created: 0; matches inserted: 0, updated: 0, skipped: 8641; players by roster: 0, by season: 0, unresolved players: 0, matches without MVP: 0, reception counts missing: 0, file errors: 0, warnings: 0
-Seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to another club: 62; nationalities changed: 0
+Match awards changed: 0; seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to another club: 62; nationalities changed: 0
 ```
 
 | Field | Meaning |
@@ -209,9 +220,10 @@ Seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to
 | `ReceptionCountsMissing` | Lines of the matches imported in this run with receptions but without a positive or perfect count. One line is expected in a full import (`--force true`); a sudden rise means the website changed how it rounds the percentages. |
 | `RosterEntriesFromCareer` | Roster entries created from the career of a player who moved during the season. |
 | `StaffMembersCreated` | New coaches and presidents (step 1). |
-| `SeasonsRenamed` | Seasons whose league name changed (step 3). |
-| `ClubsCreated`, `ClubsRenamed`, `ClubsDeleted`, `RostersMovedToAnotherClub` | Changes made by the club grouping (step 4). |
-| `NationalitiesChanged` | Players whose nationality was set or cleared (step 5). |
+| `MatchAwardsChanged` | Matches whose award winners were set, corrected or removed (step 3). |
+| `SeasonsRenamed` | Seasons whose league name changed (step 4). |
+| `ClubsCreated`, `ClubsRenamed`, `ClubsDeleted`, `RostersMovedToAnotherClub` | Changes made by the club grouping (step 5). |
+| `NationalitiesChanged` | Players whose nationality was set or cleared (step 6). |
 | `UnresolvedPlayers` | Players that could not be matched. Usually means the roster of that season was not scraped. |
 | `UnresolvedMvps` | MVPs given by name that are not among the match participants. |
 | `FileErrors` | Files that could not be read (invalid JSON, unsupported `SchemaVersion`, unknown status) or duplicate lines, and errors in the manual data files. Such files are skipped; the rest of the import continues. |

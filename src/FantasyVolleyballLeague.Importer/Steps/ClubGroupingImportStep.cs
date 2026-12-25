@@ -36,7 +36,7 @@ namespace FantasyVolleyballLeague.Importer.Steps
             _options = options.Value;
         }
 
-        public int Order => 4;
+        public int Order => 5;
 
         public string Name => "Group the rosters into clubs";
 
