@@ -1,12 +1,19 @@
 # FantasyVolleyballLeague
 
-@rules/project-overview.md
+## Project rules
 
-@rules/architecture.md
+The files in `.claude/rules` load without an import, so do not `@import` them here. `project-overview.md`,
+`architecture.md`, `commands-and-tests.md` and `security-and-data.md` always load. The others load only when a file
+that matches their `paths` is opened or edited. **Before planning, answering or reviewing without opening such a file,
+read the rule first:**
 
-@rules/commands-and-tests.md
-
-@rules/security-and-data.md
+| Topic | Read |
+|---|---|
+| Scraper, league websites, fixtures of pages | `.claude/rules/pls-source.md` |
+| Importer, manual data files | `.claude/rules/importer.md` |
+| Entities, database, migrations, sorting by name | `.claude/rules/data-model.md` |
+| API endpoints, slices, responses, paging | `.claude/rules/data-api.md` |
+| Tests | `.claude/rules/testing.md` |
 
 ## Claude tooling
 

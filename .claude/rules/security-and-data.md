@@ -21,7 +21,7 @@ The GitHub repository is public: everything committed is published.
 
 - The DataApi is read-only: no endpoint changes data.
 - Before it is exposed publicly it needs rate limiting and a decision about authorization, both on the `v1` group (see
-  `architecture.md`). Neither exists yet.
+  `data-api.md`). Neither exists yet.
 - Error responses are Problem Details without stack traces, SQL or connection details.
 
 ### Rights to the data

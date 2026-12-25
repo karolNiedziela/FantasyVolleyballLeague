@@ -7,7 +7,8 @@ allowed-tools: Read, Grep, Glob, Bash(dotnet build:*), Bash(dotnet test:*), Powe
 # Scraper sources
 
 Read first: `src/FantasyVolleyballLeague.Scraper/README.md` (options, data layout, sources) and
-`.claude/rules/project-overview.md`. Code rules: `.claude/rules/architecture.md`.
+`.claude/rules/pls-source.md` (PLS websites) and `.claude/rules/project-overview.md` (data pipeline). Code rules:
+`.claude/rules/architecture.md`.
 
 Always present the diagnosis and the full list of files to change, and wait for the user's approval before
 editing (user preference). Delegate reading raw web pages to the `html-page-analyst` agent; do not load
