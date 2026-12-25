@@ -16,7 +16,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetPlayerStatistic
         [FromQuery(Name = PagingQueryParameters.Offset)] int Offset = PagingDefaults.DefaultOffset,
         [FromQuery(Name = PagingQueryParameters.Limit)] int Limit = PagingDefaults.DefaultLimit) : ISortableQuery<PlayerMatchStatistics>, IPagedQuery
     {
-        public static SortMap<PlayerMatchStatistics> SortMap { get; } = new SortMap<PlayerMatchStatistics>()
+        public static SortMap<PlayerMatchStatistics> SortMap { get; } = new SortMap<PlayerMatchStatistics>(x => x.Id)
             .Add(StatisticsSortFields.Date, x => x.Match.Date)
             .WithDefault($"-{StatisticsSortFields.Date}");
     }

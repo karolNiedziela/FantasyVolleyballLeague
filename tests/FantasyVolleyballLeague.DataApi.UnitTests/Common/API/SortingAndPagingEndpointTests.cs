@@ -75,7 +75,7 @@ namespace FantasyVolleyballLeague.DataApi.UnitTests.Common.API
             int Offset = PagingDefaults.DefaultOffset,
             int Limit = PagingDefaults.DefaultLimit) : ISortableQuery<SortItem>, IPagedQuery
         {
-            public static SortMap<SortItem> SortMap { get; } = new SortMap<SortItem>()
+            public static SortMap<SortItem> SortMap { get; } = new SortMap<SortItem>(item => item.Id)
                 .Add("name", item => item.Name)
                 .WithDefault("name");
         }

@@ -13,7 +13,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Players.GetPlayerRosters
     {
         // MemberFrom is nullable and Postgres puts NULL first when descending, so an unknown date counts as the
         // earliest one: the dated roster player comes first in a descending sort.
-        public static SortMap<RosterPlayer> SortMap { get; } = new SortMap<RosterPlayer>()
+        public static SortMap<RosterPlayer> SortMap { get; } = new SortMap<RosterPlayer>(x => x.Id)
             .Add(PlayerCareerSortFields.Season, x => x.Roster.Season.StartYear)
             .Add(PlayerCareerSortFields.MemberFrom, x => x.MemberFrom ?? DateOnly.MinValue)
             .WithDefault($"-{PlayerCareerSortFields.Season},-{PlayerCareerSortFields.MemberFrom}");

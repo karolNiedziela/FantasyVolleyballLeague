@@ -1,14 +1,19 @@
-using FantasyVolleyballLeague.VolleyballData.Domain;
+using System.Linq.Expressions;
 
 namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
 {
-    internal sealed class SortParseResult<T> where T : Entity
+    internal sealed class SortParseResult<T>
     {
         private readonly IReadOnlyList<SortInstruction<T>> _instructions;
+        private readonly Expression<Func<T, Guid>> _tieBreaker;
 
-        private SortParseResult(IReadOnlyList<SortInstruction<T>> instructions, IReadOnlyDictionary<string, string[]> errors)
+        private SortParseResult(
+            IReadOnlyList<SortInstruction<T>> instructions,
+            IReadOnlyDictionary<string, string[]> errors,
+            Expression<Func<T, Guid>> tieBreaker)
         {
             _instructions = instructions;
+            _tieBreaker = tieBreaker;
             Errors = errors;
         }
 
@@ -16,14 +21,14 @@ namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
 
         public bool IsValid => Errors.Count == 0;
 
-        public static SortParseResult<T> Success(IReadOnlyList<SortInstruction<T>> instructions)
+        public static SortParseResult<T> Success(IReadOnlyList<SortInstruction<T>> instructions, Expression<Func<T, Guid>> tieBreaker)
         {
-            return new SortParseResult<T>(instructions, new Dictionary<string, string[]>());
+            return new SortParseResult<T>(instructions, new Dictionary<string, string[]>(), tieBreaker);
         }
 
-        public static SortParseResult<T> Failure(string parameter, IEnumerable<string> messages)
+        public static SortParseResult<T> Failure(string parameter, IEnumerable<string> messages, Expression<Func<T, Guid>> tieBreaker)
         {
-            return new SortParseResult<T>([], new Dictionary<string, string[]> { [parameter] = messages.ToArray() });
+            return new SortParseResult<T>([], new Dictionary<string, string[]> { [parameter] = messages.ToArray() }, tieBreaker);
         }
 
         public IQueryable<T> Apply(IQueryable<T> query)
@@ -41,7 +46,7 @@ namespace FantasyVolleyballLeague.DataApi.Common.API.Sorting
                     : instruction.Key.ThenBy(ordered, instruction.Ascending);
             }
 
-            return ordered is null ? query.OrderBy(entity => entity.Id) : ordered.ThenBy(entity => entity.Id);
+            return ordered is null ? query.OrderBy(_tieBreaker) : ordered.ThenBy(_tieBreaker);
         }
     }
 }
