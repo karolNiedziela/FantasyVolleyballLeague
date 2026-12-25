@@ -1,0 +1,9 @@
+@PlayerId = 00000000-0000-0000-0000-000000000000
+
+### Statistics of a player season by season, with the career sums (take the id from GET /players)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/{{PlayerId}}/season-statistics
+Accept: application/json
+
+### Error: the player does not exist (404)
+GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/players/00000000-0000-0000-0000-000000000001/season-statistics
+Accept: application/json

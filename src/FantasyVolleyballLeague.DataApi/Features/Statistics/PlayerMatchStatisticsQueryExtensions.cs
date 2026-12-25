@@ -52,6 +52,14 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics
             return statistics.SumBy(x => x.PlayerId);
         }
 
+        /// <summary>
+        /// Expects the lines of one player (<see cref="WherePlayer"/>): it does not keep players apart.
+        /// </summary>
+        public static IQueryable<PlayerStatisticsTotals> SumBySeason(this IQueryable<PlayerMatchStatistics> statistics)
+        {
+            return statistics.SumBy(x => x.Match.SeasonId);
+        }
+
         private static IQueryable<PlayerStatisticsTotals> SumBy(
             this IQueryable<PlayerMatchStatistics> statistics,
             Expression<Func<PlayerMatchStatistics, Guid>> playerOrSeasonId)
