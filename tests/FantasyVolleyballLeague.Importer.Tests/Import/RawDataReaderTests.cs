@@ -81,6 +81,15 @@ namespace FantasyVolleyballLeague.Importer.Tests.Import
             roster.Staff.ShouldBeEmpty();
         }
 
+        [Fact]
+        public async Task ReadAsync_Should_ReadTheReceptionCountsOfAMatchFile()
+        {
+            var match = await RawDataReader.ReadAsync<MatchFile>(FilePath("match-with-reception-counts.json"), file => file.SchemaVersion, TestContext.Current.CancellationToken);
+
+            var player = match.HomeRoster.Players.ShouldHaveSingleItem();
+            (player.ReceptionPositiveCount, player.ReceptionPerfectCount).ShouldBe((9, 4));
+        }
+
         private static RawDataReader CreateReader()
         {
             return new RawDataReader(Options.Create(new StorageOptions { DataRoot = DataRoot }));

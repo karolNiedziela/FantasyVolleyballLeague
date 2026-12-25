@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.Importer.Import;
+using FantasyVolleyballLeague.Importer.Records;
 
 namespace FantasyVolleyballLeague.Importer.Tests.Import
 {
@@ -26,6 +27,25 @@ namespace FantasyVolleyballLeague.Importer.Tests.Import
         public void ParsePercent_Should_ReturnNull_When_ThereIsNoNumber(string? value)
         {
             StatisticsParsing.ParsePercent(value).ShouldBeNull();
+        }
+
+        [Theory]
+        [InlineData(68, null, 21, true)]
+        [InlineData(68, 38, null, true)]
+        [InlineData(68, 38, 21, false)]
+        [InlineData(5, 0, 0, false)]
+        [InlineData(0, null, null, false)]
+        [InlineData(null, null, null, false)]
+        public void IsReceptionCountMissing_Should_FindReceptionsWithoutACount(int? total, int? positiveCount, int? perfectCount, bool expected)
+        {
+            var playerStatistics = new PlayerStatisticsFile
+            {
+                ReceptionTotal = total,
+                ReceptionPositiveCount = positiveCount,
+                ReceptionPerfectCount = perfectCount,
+            };
+
+            StatisticsParsing.IsReceptionCountMissing(playerStatistics).ShouldBe(expected);
         }
 
         [Fact]

@@ -42,6 +42,10 @@ dotnet run --project src/FantasyVolleyballLeague.Importer
 
 A connection string from environment variables (as set by Aspire) takes precedence over `appsettings.local.json`.
 
+| Option | Values | Meaning |
+|---|---|---|
+| `--force` | `true` | Import every match again, also when its file is not newer than the database. Use it when the files or the Importer got a new field. |
+
 ## Configuration
 
 `appsettings.json`:
@@ -135,7 +139,7 @@ Matches are upserted by **(league, website match id)**:
 |---|---|
 | Match not in the database | Inserted with its sets, player statistics and MVP. |
 | File's `ScrapedAtUtc` is newer than `Match.SourceScrapedAt` | Updated: schedule (round, rosters, date), status, details, sets, statistics and MVP are replaced. This is how a scheduled match becomes finished. |
-| File not newer | Skipped. |
+| File not newer | Skipped, or updated as above with `--force true`. |
 
 Season, phase and round are taken from the file content, not from folder names. Changes are saved in batches of
 100 matches.
@@ -193,7 +197,7 @@ it. The MVP is matched by player id, otherwise by name among the match participa
 Every run writes `data/import-report.json` and prints a summary:
 
 ```
-Rosters: 705, staff members created: 0; matches inserted: 0, updated: 0, skipped: 8641; players by roster: 0, by season: 0, unresolved players: 0, matches without MVP: 0, file errors: 0, warnings: 0
+Rosters: 705, staff members created: 0; matches inserted: 0, updated: 0, skipped: 8641; players by roster: 0, by season: 0, unresolved players: 0, matches without MVP: 0, reception counts missing: 0, file errors: 0, warnings: 0
 Seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to another club: 62; nationalities changed: 0
 ```
 
@@ -202,6 +206,7 @@ Seasons renamed: 48; clubs created: 0, renamed: 6, deleted: 17; rosters moved to
 | `RostersImported`, `MatchesInserted`, `MatchesUpdated`, `MatchesSkipped` | What was imported in this run. |
 | `PlayersResolvedByRoster` | Statistics lines matched through a roster (no player id in the file). |
 | `PlayersResolvedBySeason` | Lines matched by name on another roster of the same gender and season (step 4 above). |
+| `ReceptionCountsMissing` | Lines of the matches imported in this run with receptions but without a positive or perfect count. One line is expected in a full import (`--force true`); a sudden rise means the website changed how it rounds the percentages. |
 | `RosterEntriesFromCareer` | Roster entries created from the career of a player who moved during the season. |
 | `StaffMembersCreated` | New coaches and presidents (step 1). |
 | `SeasonsRenamed` | Seasons whose league name changed (step 3). |

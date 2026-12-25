@@ -6,6 +6,7 @@ using FantasyVolleyballLeague.Importer.Steps;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 
 var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
 {
@@ -17,6 +18,7 @@ var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
 // so a connection string injected by the Aspire AppHost still wins.
 builder.Configuration.AddJsonFile("appsettings.local.json", optional: true);
 builder.Configuration.AddEnvironmentVariables();
+builder.Configuration.AddCommandLine(args, ImporterOptions.SwitchMappings);
 
 builder.AddNpgsqlDbContext<FantasyVolleyballLeagueDbContext>(DatabaseResource.Name);
 
@@ -44,6 +46,10 @@ Console.CancelKeyPress += (_, eventArgs) =>
 };
 
 using var scope = host.Services.CreateScope();
+
+// A bare --force (without "true") is ignored by the configuration, so show what was understood.
+var importerOptions = scope.ServiceProvider.GetRequiredService<IOptions<ImporterOptions>>().Value;
+Console.WriteLine($"Force: {importerOptions.Force}");
 
 var runner = scope.ServiceProvider.GetRequiredService<ImportRunner>();
 

@@ -1,0 +1,17 @@
+{
+  "SchemaVersion": 1,
+  "HomeRoster": {
+    "Name": "Test Club",
+    "Players": [
+      {
+        "Number": 11,
+        "Name": "Testowa Anna",
+        "ReceptionTotal": 14,
+        "ReceptionPositivePercent": "64%",
+        "ReceptionPerfectPercent": "28%",
+        "ReceptionPositiveCount": 9,
+        "ReceptionPerfectCount": 4
+      }
+    ]
+  }
+}

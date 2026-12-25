@@ -24,6 +24,10 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
 
         public decimal? ReceptionPerfectPercent { get; private set; }
 
+        public int? ReceptionPositiveCount { get; private set; }
+
+        public int? ReceptionPerfectCount { get; private set; }
+
         public int? AttackTotal { get; private set; }
 
         public int? AttackErrors { get; private set; }
@@ -63,6 +67,8 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
             int? receptionErrors,
             decimal? receptionPositivePercent,
             decimal? receptionPerfectPercent,
+            int? receptionPositiveCount,
+            int? receptionPerfectCount,
             int? attackTotal,
             int? attackErrors,
             int? attackBlocked,
@@ -82,6 +88,8 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain
             ReceptionErrors = receptionErrors;
             ReceptionPositivePercent = receptionPositivePercent;
             ReceptionPerfectPercent = receptionPerfectPercent;
+            ReceptionPositiveCount = receptionPositiveCount;
+            ReceptionPerfectCount = receptionPerfectCount;
             AttackTotal = attackTotal;
             AttackErrors = attackErrors;
             AttackBlocked = attackBlocked;

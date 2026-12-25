@@ -1,4 +1,5 @@
 using System.Globalization;
+using FantasyVolleyballLeague.Importer.Records;
 
 namespace FantasyVolleyballLeague.Importer.Import
 {
@@ -19,6 +20,15 @@ namespace FantasyVolleyballLeague.Importer.Import
             return decimal.TryParse(trimmed, NumberStyles.Number, CultureInfo.InvariantCulture, out var percent)
                 ? percent
                 : null;
+        }
+
+        /// <summary>
+        /// The player received, but the Scraper could not derive the positive or perfect count from the percentage.
+        /// </summary>
+        public static bool IsReceptionCountMissing(PlayerStatisticsFile playerStatistics)
+        {
+            return playerStatistics.ReceptionTotal > 0
+                && (playerStatistics.ReceptionPositiveCount is null || playerStatistics.ReceptionPerfectCount is null);
         }
 
         /// <summary>

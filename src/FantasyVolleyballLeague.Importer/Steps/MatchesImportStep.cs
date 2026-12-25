@@ -11,7 +11,7 @@ namespace FantasyVolleyballLeague.Importer.Steps
 {
     /// <summary>
     /// Upserts matches by (league, website match id). A match is skipped when its file is not newer than
-    /// <see cref="Match.SourceScrapedAt"/>; otherwise schedule, details, sets, player statistics and MVP are
+    /// <see cref="Match.SourceScrapedAt"/> (unless <c>--force</c> is set); otherwise schedule, details, sets, player statistics and MVP are
     /// replaced with the file content (e.g. a scheduled match that has been played).
     /// </summary>
     internal sealed class MatchesImportStep : IImportStep
@@ -98,7 +98,7 @@ namespace FantasyVolleyballLeague.Importer.Steps
         {
             var scrapedAt = StatisticsParsing.ToUtcOffset(file.ScrapedAtUtc);
             var key = (leagueId, file.MatchId);
-            if (_importedMatches.TryGetValue(key, out var imported) && scrapedAt <= imported.SourceScrapedAt)
+            if (_importedMatches.TryGetValue(key, out var imported) && imported.ShouldSkip(scrapedAt, _options.Force))
             {
                 _report.MatchesSkipped++;
                 return false;
@@ -191,6 +191,11 @@ namespace FantasyVolleyballLeague.Importer.Steps
                 context.ParticipantsByNameKey.TryAdd(PlayerNameKey.Create(row.Name), playerId);
                 _catalog.EnsureRosterEntry(rosterId, playerId, row.Number, row.Name);
 
+                if (StatisticsParsing.IsReceptionCountMissing(row))
+                {
+                    _report.ReceptionCountsMissing++;
+                }
+
                 statistics.Add(new PlayerMatchStatistics(
                     number: row.Number,
                     pointsTotal: row.PointsTotal,
@@ -201,6 +206,8 @@ namespace FantasyVolleyballLeague.Importer.Steps
                     receptionErrors: row.ReceptionErrors,
                     receptionPositivePercent: StatisticsParsing.ParsePercent(row.ReceptionPositivePercent),
                     receptionPerfectPercent: StatisticsParsing.ParsePercent(row.ReceptionPerfectPercent),
+                    receptionPositiveCount: row.ReceptionPositiveCount,
+                    receptionPerfectCount: row.ReceptionPerfectCount,
                     attackTotal: row.AttackTotal,
                     attackErrors: row.AttackErrors,
                     attackBlocked: row.AttackBlocked,
