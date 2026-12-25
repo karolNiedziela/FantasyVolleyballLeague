@@ -8,42 +8,22 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches
     {
         public static IQueryable<Match> WhereLeague(this IQueryable<Match> matches, Guid? leagueId)
         {
-            if (!leagueId.HasValue)
-            {
-                return matches;
-            }
-
-            return matches.Where(x => x.LeagueId == leagueId.Value);
+            return matches.WhereIfProvided(leagueId, id => x => x.LeagueId == id);
         }
 
         public static IQueryable<Match> WhereSeason(this IQueryable<Match> matches, Guid? seasonId)
         {
-            if (!seasonId.HasValue)
-            {
-                return matches;
-            }
-
-            return matches.Where(x => x.SeasonId == seasonId.Value);
+            return matches.WhereIfProvided(seasonId, id => x => x.SeasonId == id);
         }
 
         public static IQueryable<Match> WhereRound(this IQueryable<Match> matches, Guid? roundId)
         {
-            if (!roundId.HasValue)
-            {
-                return matches;
-            }
-
-            return matches.Where(x => x.RoundId == roundId.Value);
+            return matches.WhereIfProvided(roundId, id => x => x.RoundId == id);
         }
 
         public static IQueryable<Match> WhereRoster(this IQueryable<Match> matches, Guid? rosterId)
         {
-            if (!rosterId.HasValue)
-            {
-                return matches;
-            }
-
-            return matches.Where(x => x.HomeRosterId == rosterId.Value || x.AwayRosterId == rosterId.Value);
+            return matches.WhereIfProvided(rosterId, id => x => x.HomeRosterId == id || x.AwayRosterId == id);
         }
 
         public static IQueryable<Match> WhereStatus(this IQueryable<Match> matches, string? statusCode)
@@ -72,26 +52,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches
 
         public static IQueryable<Match> WhereDateFrom(this IQueryable<Match> matches, DateOnly? dateFrom)
         {
-            if (!dateFrom.HasValue)
-            {
-                return matches;
-            }
-
-            var start = dateFrom.Value.ToStartOfUtcDay();
-
-            return matches.Where(x => x.Date >= start);
+            return matches.WhereIfProvided(dateFrom?.ToStartOfUtcDay(), start => x => x.Date >= start);
         }
 
         public static IQueryable<Match> WhereDateTo(this IQueryable<Match> matches, DateOnly? dateTo)
         {
-            if (!dateTo.HasValue)
-            {
-                return matches;
-            }
-
-            var endExclusive = dateTo.Value.AddDays(1).ToStartOfUtcDay();
-
-            return matches.Where(x => x.Date < endExclusive);
+            return matches.WhereIfProvided(dateTo?.ToStartOfNextUtcDay(), endExclusive => x => x.Date < endExclusive);
         }
 
         /// <summary>

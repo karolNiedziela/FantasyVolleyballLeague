@@ -1,3 +1,4 @@
+using FantasyVolleyballLeague.DataApi.Common.Extensions;
 using FantasyVolleyballLeague.VolleyballData.Domain;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Seasons
@@ -6,12 +7,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Seasons
     {
         public static IQueryable<Season> WhereStartYear(this IQueryable<Season> seasons, int? startYear)
         {
-            if (!startYear.HasValue)
-            {
-                return seasons;
-            }
-
-            return seasons.Where(x => x.StartYear == startYear.Value);
+            return seasons.WhereIfProvided(startYear, year => x => x.StartYear == year);
         }
 
         public static IQueryable<Season> WhereCurrent(this IQueryable<Season> seasons, bool? current, IQueryable<Season> allSeasons)

@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.DataApi.Common.API.Summaries;
+using FantasyVolleyballLeague.DataApi.Common.Extensions;
 using FantasyVolleyballLeague.VolleyballData.Domain;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Rounds
@@ -12,12 +13,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds
 
         public static IQueryable<Round> WherePhase(this IQueryable<Round> rounds, Guid? phaseId)
         {
-            if (!phaseId.HasValue)
-            {
-                return rounds;
-            }
-
-            return rounds.Where(x => x.PhaseId == phaseId.Value);
+            return rounds.WhereIfProvided(phaseId, id => x => x.PhaseId == id);
         }
 
         public static IOrderedQueryable<Round> OrderByPhaseStageRound(this IQueryable<Round> rounds)

@@ -13,32 +13,17 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics
 
         public static IQueryable<PlayerMatchStatistics> WhereSeason(this IQueryable<PlayerMatchStatistics> statistics, Guid? seasonId)
         {
-            if (!seasonId.HasValue)
-            {
-                return statistics;
-            }
-
-            return statistics.Where(x => x.Match.SeasonId == seasonId.Value);
+            return statistics.WhereIfProvided(seasonId, id => x => x.Match.SeasonId == id);
         }
 
         public static IQueryable<PlayerMatchStatistics> WhereLeague(this IQueryable<PlayerMatchStatistics> statistics, Guid? leagueId)
         {
-            if (!leagueId.HasValue)
-            {
-                return statistics;
-            }
-
-            return statistics.Where(x => x.Match.LeagueId == leagueId.Value);
+            return statistics.WhereIfProvided(leagueId, id => x => x.Match.LeagueId == id);
         }
 
         public static IQueryable<PlayerMatchStatistics> WhereRoster(this IQueryable<PlayerMatchStatistics> statistics, Guid? rosterId)
         {
-            if (!rosterId.HasValue)
-            {
-                return statistics;
-            }
-
-            return statistics.Where(x => x.RosterId == rosterId.Value);
+            return statistics.WhereIfProvided(rosterId, id => x => x.RosterId == id);
         }
 
         /// <summary>
@@ -91,26 +76,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics
 
         public static IQueryable<PlayerMatchStatistics> WhereDateFrom(this IQueryable<PlayerMatchStatistics> statistics, DateOnly? dateFrom)
         {
-            if (!dateFrom.HasValue)
-            {
-                return statistics;
-            }
-
-            var start = dateFrom.Value.ToStartOfUtcDay();
-
-            return statistics.Where(x => x.Match.Date >= start);
+            return statistics.WhereIfProvided(dateFrom?.ToStartOfUtcDay(), start => x => x.Match.Date >= start);
         }
 
         public static IQueryable<PlayerMatchStatistics> WhereDateTo(this IQueryable<PlayerMatchStatistics> statistics, DateOnly? dateTo)
         {
-            if (!dateTo.HasValue)
-            {
-                return statistics;
-            }
-
-            var endExclusive = dateTo.Value.AddDays(1).ToStartOfUtcDay();
-
-            return statistics.Where(x => x.Match.Date < endExclusive);
+            return statistics.WhereIfProvided(dateTo?.ToStartOfNextUtcDay(), endExclusive => x => x.Match.Date < endExclusive);
         }
     }
 }
