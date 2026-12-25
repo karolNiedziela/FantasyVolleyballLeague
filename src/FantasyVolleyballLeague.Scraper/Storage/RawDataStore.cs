@@ -10,8 +10,9 @@ namespace FantasyVolleyballLeague.Scraper.Storage
     /// <summary>
     /// Reads and writes the raw JSON layer:
     /// <c>{DataRoot}/raw/matches/{League}/{YYYY-YYYY}/{matchId}.json</c>,
-    /// <c>{DataRoot}/raw/matches/{League}/{YYYY-YYYY}/_manifest.json</c> and
-    /// <c>{DataRoot}/raw/rosters/{League}/{YYYY-YYYY}/{clubId}.json</c>.
+    /// <c>{DataRoot}/raw/matches/{League}/{YYYY-YYYY}/_manifest.json</c>,
+    /// <c>{DataRoot}/raw/rosters/{League}/{YYYY-YYYY}/{clubId}.json</c> and
+    /// <c>{DataRoot}/raw/awards/{League}/{YYYY-YYYY}/{award code}.json</c>.
     /// </summary>
     internal sealed class RawDataStore
     {
@@ -79,6 +80,23 @@ namespace FantasyVolleyballLeague.Scraper.Storage
         public Task WriteRosterAsync(RosterRecord roster, CancellationToken cancellationToken)
         {
             return WriteAsync(GetRosterPath(roster.League, roster.Season, roster.Club.ExternalId), roster, cancellationToken);
+        }
+
+        public string GetAwardsDirectory(string leagueKey, SeasonReference season)
+        {
+            return Path.Combine(Root, "raw", "awards", leagueKey, season.FolderName);
+        }
+
+        public bool AwardsExist(string leagueKey, SeasonReference season)
+        {
+            var directory = GetAwardsDirectory(leagueKey, season);
+            return Directory.Exists(directory) && Directory.EnumerateFiles(directory, "*.json").Any();
+        }
+
+        public Task WriteAwardAsync(AwardRecord award, CancellationToken cancellationToken)
+        {
+            var path = Path.Combine(GetAwardsDirectory(award.League, award.Season), $"{award.Award}.json");
+            return WriteAsync(path, award, cancellationToken);
         }
 
         private string GetMatchPath(string leagueKey, SeasonReference season, int matchId)

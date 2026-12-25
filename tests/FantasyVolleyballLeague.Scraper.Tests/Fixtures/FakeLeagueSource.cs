@@ -49,5 +49,10 @@ namespace FantasyVolleyballLeague.Scraper.Tests.Fixtures
         {
             throw new NotSupportedException();
         }
+
+        public Task<IReadOnlyList<AwardRecord>> GetAwardsAsync(LeagueOptions league, Season season, PlaywrightSession session)
+        {
+            throw new NotSupportedException();
+        }
     }
 }

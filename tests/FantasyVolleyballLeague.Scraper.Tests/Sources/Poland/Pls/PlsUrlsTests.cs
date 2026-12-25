@@ -41,5 +41,12 @@ namespace FantasyVolleyballLeague.Scraper.Tests.Sources.Poland.Pls
         {
             PlsUrls.Player(League, 2433, 53).ShouldBe("https://www.tauronliga.pl/players/id/2433/tour/53.html");
         }
+
+        [Fact]
+        public void SuperAceRanking_Should_ReturnThePageOfTheSeasonOnTheAwardsWebsite()
+        {
+            PlsUrls.SuperAceRanking(League, tour: 53, page: 8)
+                .ShouldBe("https://superas.tauronliga.pl/super-as/p/8/rankingScope/season/tour/53/action/ranking.html");
+        }
     }
 }

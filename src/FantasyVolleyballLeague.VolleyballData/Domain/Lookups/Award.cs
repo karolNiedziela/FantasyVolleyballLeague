@@ -1,3 +1,5 @@
+using FantasyVolleyballLeague.Shared.Constants;
+
 namespace FantasyVolleyballLeague.VolleyballData.Domain.Lookups
 {
     /// <summary>
@@ -8,7 +10,7 @@ namespace FantasyVolleyballLeague.VolleyballData.Domain.Lookups
         /// <summary>
         /// The fastest ace of the match, given only for a serve of at least 100 km/h.
         /// </summary>
-        public static readonly Award RedBullSuperAce = new(1, "red_bull_super_ace", "Red Bull Super As");
+        public static readonly Award RedBullSuperAce = new(1, AwardCodes.RedBullSuperAce,"Red Bull Super As");
 
         public int Id { get; private set; }
 

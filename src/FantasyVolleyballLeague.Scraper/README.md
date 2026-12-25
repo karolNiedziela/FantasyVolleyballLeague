@@ -30,14 +30,14 @@ dotnet run --project src/FantasyVolleyballLeague.Scraper -- --job Matches --curr
 
 The Aspire AppHost also exposes two resources that run the current-season
 refresh on demand from the dashboard: `scraper-matches`
-(`--job Matches --current true`) and `scraper-rosters`
+(`--job Matches --current true`, with the awards) and `scraper-rosters`
 (`--job Rosters --current true`).
 
 ## Command-line options
 
 | Option      | Values                         | Meaning                                                                                    |
 | ----------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
-| `--job`     | `Matches` (default), `Rosters` | What to scrape: match files or season rosters.                                             |
+| `--job`     | `Matches` (default), `Rosters`, `Awards` | What to scrape: match files (then the awards), season rosters or only the awards. |
 | `--league`  | league key, e.g. `PlusLiga`    | Only this league. All configured leagues when omitted.                                     |
 | `--from`    | start year, e.g. `2000`        | First season to process (inclusive).                                                       |
 | `--to`      | start year, e.g. `2018`        | Last season to process (inclusive).                                                        |
@@ -84,7 +84,8 @@ skipped, so a run resumes where the previous one stopped.
       "Key": "PlusLiga",
       "Source": "Pls",
       "DisplayName": "TAURON Liga",
-      "BaseUrl": "https://www.tauronliga.pl"
+      "BaseUrl": "https://www.tauronliga.pl",
+      "HasAwards": true
     },
     {
       "Key": "PLS1Liga",
@@ -120,6 +121,7 @@ skipped, so a run resumes where the previous one stopped.
 | `Leagues:Key`                   | Stable league identifier used in folder names. It does not change when the sponsor brand does.                                                                                                   |
 | `Leagues:Source`                | Which [source](#sources) scrapes the league. An unknown value stops the Scraper at startup.                                                                                                      |
 | `Leagues:BaseUrl`               | Website of the league.                                                                                                                                                                           |
+| `Leagues:HasAwards`             | `true` scrapes the awards of the league after its matches (default `false`). The source knows which awards.                                                                                      |
 
 Any setting can be overridden on the command line, e.g.
 `--Playwright:Headless false`.
@@ -170,13 +172,26 @@ attack reach). Rosters of past seasons are skipped when the file already exists;
 the newest season is always refreshed, because squads change during the season.
 A failing profile page keeps the data from the squad page.
 
+### Awards (after the matches, or `--job Awards`)
+
+When all matches are saved, `--job Matches` scrapes the awards of every league
+with `Leagues:HasAwards`. `--job Awards` runs only this step, for
+example when the website adds the awards of a match later.
+
+The only award today is `red_bull_super_ace` (TAURON Liga, from 2026/27): the
+Scraper reads the whole season ranking, every ace of at least 100 km/h. All aces
+are stored, not only the winners; the Importer picks the fastest ace of each
+match. When a page or a row cannot be read, nothing is saved and the previous
+file stays.
+
 ## Output: `data/raw`
 
 ```
 data/raw/
 ├── matches/{LeagueKey}/{YYYY-YYYY}/{matchId}.json
 ├── matches/{LeagueKey}/{YYYY-YYYY}/_manifest.json
-└── rosters/{LeagueKey}/{YYYY-YYYY}/{clubId}.json
+├── rosters/{LeagueKey}/{YYYY-YYYY}/{clubId}.json
+└── awards/{LeagueKey}/{YYYY-YYYY}/{awardCode}.json
 ```
 
 Files are self-describing (`SchemaVersion: 1`): a match file carries its league,
@@ -260,6 +275,9 @@ president stored in its file. The manifest stores the
 scrape time, `IsComplete`, match counts, `FailedMatches` and
 `MatchesWithoutStatistics`.
 
+An award file contains the code of the award (`Award`) and `Aces`, one entry per
+ace: `MatchId`, `Player` (`Name`, `ExternalId`) and `SpeedKmh`.
+
 ## Sources
 
 A **source** is the website system the data comes from, recognised by its HTML
@@ -276,7 +294,8 @@ Sources/
     ├── PlsUrls.cs, PlsExternalIds.cs
     ├── Seasons/               season list
     ├── Matches/               schedule, match header and the statistics parsers
-    └── Rosters/               clubs, squad and player pages
+    ├── Rosters/               clubs, squad and player pages
+    └── Awards/                Red Bull Super As ranking
 ```
 
 ### PLS (Poland)

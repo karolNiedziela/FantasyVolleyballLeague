@@ -53,5 +53,11 @@ namespace FantasyVolleyballLeague.Scraper.Sources
         /// the website.
         /// </param>
         Task<RosterRecord> GetRosterAsync(LeagueOptions league, Season season, ClubLink club, RosterRecord? stored, PlaywrightSession session);
+
+        /// <summary>
+        /// The awards of the season, for leagues with <see cref="LeagueOptions.HasAwards"/>; empty when the season has
+        /// none. Throws <see cref="InvalidOperationException"/> when an award cannot be read completely.
+        /// </summary>
+        Task<IReadOnlyList<AwardRecord>> GetAwardsAsync(LeagueOptions league, Season season, PlaywrightSession session);
     }
 }

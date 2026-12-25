@@ -6,6 +6,7 @@
     Keeps only what the parsers read (tables, boxes, links with ids, data-* attributes, the statistics widget iframes)
     and removes the rest: scripts, styles, images, comments, the page header, navigation and footer, the games
     slider, banners, news articles, the cookie dialog, other iframes and the fan club box with private contacts.
+    Of a Super As ranking page only the ranking section stays, with its first five rows.
 
     The repository is public: never commit a full page. The PLS terms of use (point 10) forbid publishing their
     pages, news texts are copyrighted and the boxes contain personal data.
@@ -68,6 +69,20 @@ foreach ($file in $Path) {
                 $node.Remove()
             }
         }
+    }
+
+    $ranking = $document.DocumentNode.SelectSingleNode("//section[@data-module='superas-ranking']")
+    if ($ranking) {
+        $extraRows = $ranking.SelectNodes(".//div[contains(concat(' ', @class, ' '), ' ranking-table ')]/div[position() > 5]")
+        if ($extraRows) {
+            foreach ($row in @($extraRows)) {
+                $row.Remove()
+            }
+        }
+
+        $body = $document.DocumentNode.SelectSingleNode('//body')
+        $body.RemoveAllChildren()
+        $body.AppendChild($ranking) | Out-Null
     }
 
     $styledNodes = $document.DocumentNode.SelectNodes('//*[@style]')
