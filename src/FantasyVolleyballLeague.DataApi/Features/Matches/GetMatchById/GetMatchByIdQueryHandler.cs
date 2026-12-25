@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
 {
-    internal sealed class GetMatchByIdQueryHandler : IQueryHandler<GetMatchByIdQuery, GetMatchByIdResponse?>
+    internal sealed class GetMatchByIdQueryHandler : IQueryHandler<GetMatchByIdQuery, Result<GetMatchByIdResponse>>
     {
         private readonly IDbContext _dbContext;
 
@@ -15,9 +15,9 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
             _dbContext = dbContext;
         }
 
-        public async Task<GetMatchByIdResponse?> HandleAsync(GetMatchByIdQuery query, CancellationToken cancellationToken)
+        public async Task<Result<GetMatchByIdResponse>> HandleAsync(GetMatchByIdQuery query, CancellationToken cancellationToken)
         {
-            return await _dbContext.Set<Match>()
+            var match = await _dbContext.Set<Match>()
                 .Where(x => x.Id == query.Id)
                 .Select(x => new GetMatchByIdResponse
                 {
@@ -78,6 +78,13 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
                     Mvp = x.Mvp == null ? null : new PlayerSummaryResponse { Id = x.Mvp.Id, FullName = x.Mvp.FullName }
                 })
                 .FirstOrDefaultAsync(cancellationToken);
+
+            if (match is null)
+            {
+                return NotFoundErrors.Match;
+            }
+
+            return match;
         }
     }
 }

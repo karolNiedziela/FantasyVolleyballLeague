@@ -63,9 +63,20 @@ implements `IPagedQuery` must call `.WithPaging()`. Without them a bad `sort` or
 Range and allow-list checks stay in the filters. Unparseable parameters (`?offset=abc`) are handled by the framework
 and `GlobalExceptionHandler`.
 
-A 404 is `TypedResults.Problem(statusCode: StatusCodes.Status404NotFound)` (`ProblemHttpResult` in the return type) with
-`.ProducesProblem(StatusCodes.Status404NotFound)`. Do not put `NotFound` in `Results<...>`: it describes the 404 a second
-time, and since ASP.NET Core 11 two descriptions of one status code make the OpenAPI document answer 500.
+Expected failures are values, not exceptions and not `null`. A handler that can fail returns `Result<T>` (a union of `T`
+and `Error`, in `Common/ErrorHandling`), for example `return NotFoundErrors.Season;`, and the endpoint ends with
+`return result.ToOk();`, or `return result.ToPagedOk();` for a page.
+
+- Endpoints do not `switch` over a result: `ResultExtensions` does it once. In any other `switch` over a union a missing
+  case is a build error (CS8509), so do not add a `_` or `var` arm, which would hide it.
+- `ErrorExtensions.ToProblem` is the only place that maps an error to an HTTP status. A handler that cannot fail (a
+  top-level list) returns its response directly.
+- Exceptions stay for what is not expected: a programming error (argument checks), wrong configuration, cancellation, a
+  database failure. `GlobalExceptionHandler` answers them. The Scraper and the Importer are console applications and
+  keep using exceptions.
+- The endpoint returns `Results<..., ProblemHttpResult>` with `.ProducesProblem(StatusCodes.Status404NotFound)`. Do not
+  put `NotFound` in `Results<...>`: it describes the 404 a second time, and since ASP.NET Core 11 two descriptions of
+  one status code make the OpenAPI document answer 500.
 
 Lookups (gender, country, position, match status, statistics level, staff role) are exposed by their `Code`: a stable `snake_case`
 value (`women`, `outside_hitter`, `lineup_only`; countries use lowercase ISO 3166-1 alpha-2, `pl`), never by id or
@@ -75,7 +86,7 @@ an unknown or wrongly cased code with 400 and lists the codes as an OpenAPI `enu
 with `FromCode` and filters by the foreign key. Codes are a public contract: add new ones, never rename or remove one
 (`LookupCodeTests` pins them). `Name` stays for the Importer, which matches raw JSON values by it.
 
-Paging: a list endpoint returns `PagedResults.Ok(page)`, with `links` in the body and no `Link` header. This is the one
+Paging: a list endpoint returns `PagedResults.Ok(page)` (`ToPagedOk()` for a `Result`), with `links` in the body and no `Link` header. This is the one
 place where this file overrides the REST skill's `{ data, pagination, links }` envelope. Paging is offset-based (`offset`,
 `limit`), not keyset, on purpose: lists hold at most a few thousand rows, and clients need random page access. Revisit it for
 a list that grows far beyond that.

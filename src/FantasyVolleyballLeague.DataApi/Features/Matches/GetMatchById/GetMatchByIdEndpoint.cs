@@ -18,17 +18,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
 
         private static async Task<Results<Ok<GetMatchByIdResponse>, ProblemHttpResult>> GetMatchById(
             [AsParameters] GetMatchByIdQuery query,
-            IQueryHandler<GetMatchByIdQuery, GetMatchByIdResponse?> handler,
+            IQueryHandler<GetMatchByIdQuery, Result<GetMatchByIdResponse>> handler,
             CancellationToken cancellationToken)
         {
             var result = await handler.HandleAsync(query, cancellationToken);
 
-            if (result is null)
-            {
-                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
-            }
-
-            return TypedResults.Ok(result);
+            return result.ToOk();
         }
     }
 }

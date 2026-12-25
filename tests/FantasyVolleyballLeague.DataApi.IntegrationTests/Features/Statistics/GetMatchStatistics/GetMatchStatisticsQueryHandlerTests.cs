@@ -18,15 +18,15 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheMatchDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheMatchDoesNotExist()
         {
             var arena = new MatchArena(_men);
             await SeedAsync(_men);
             await SeedAsync(arena.Entities.Append(arena.Match()));
 
-            var response = await Handle(EntityId.New());
+            var result = await HandleResult(EntityId.New());
 
-            response.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Match);
         }
 
         [Fact]
@@ -191,7 +191,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
             response.AwayRoster.Players.ShouldBeEmpty();
         }
 
-        private Task<GetMatchStatisticsResponse?> Handle(Guid matchId)
+        private async Task<GetMatchStatisticsResponse> Handle(Guid matchId)
+        {
+            return (await HandleResult(matchId)).ShouldBeSuccess();
+        }
+
+        private Task<Result<GetMatchStatisticsResponse>> HandleResult(Guid matchId)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetMatchStatisticsQueryHandler(dbContext).HandleAsync(new GetMatchStatisticsQuery(matchId), TestContext.Current.CancellationToken));

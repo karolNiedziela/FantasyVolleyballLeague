@@ -18,13 +18,13 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_ThePlayerDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_ThePlayerDoesNotExist()
         {
             await SeedAsync(NameSeeds.Player("Jan Kowalski"));
 
-            var page = await Handle(new GetPlayerRostersQuery(EntityId.New()));
+            var result = await HandleResult(new GetPlayerRostersQuery(EntityId.New()));
 
-            page.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Player);
         }
 
         [Fact]
@@ -279,7 +279,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Players.GetP
             page.TotalCount.ShouldBe(3);
         }
 
-        private Task<PagedResponse<PlayerCareerResponse>?> Handle(GetPlayerRostersQuery query)
+        private async Task<PagedResponse<PlayerCareerResponse>> Handle(GetPlayerRostersQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<PagedResponse<PlayerCareerResponse>>> HandleResult(GetPlayerRostersQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetPlayerRostersQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

@@ -27,6 +27,7 @@
   <ItemGroup>
     <Using Include="Xunit" />
     <Using Include="Shouldly" />
+    <Using Include="FantasyVolleyballLeague.DataApi.Common.ErrorHandling" />
     <Using Include="FantasyVolleyballLeague.Shared.Types" />
   </ItemGroup>
 

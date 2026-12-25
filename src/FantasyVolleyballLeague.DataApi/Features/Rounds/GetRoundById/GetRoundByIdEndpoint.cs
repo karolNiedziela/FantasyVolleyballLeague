@@ -18,17 +18,12 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById
 
         private static async Task<Results<Ok<GetRoundByIdResponse>, ProblemHttpResult>> GetRoundById(
             [AsParameters] GetRoundByIdQuery query,
-            IQueryHandler<GetRoundByIdQuery, GetRoundByIdResponse?> handler,
+            IQueryHandler<GetRoundByIdQuery, Result<GetRoundByIdResponse>> handler,
             CancellationToken cancellationToken)
         {
             var result = await handler.HandleAsync(query, cancellationToken);
 
-            if (result is null)
-            {
-                return TypedResults.Problem(statusCode: StatusCodes.Status404NotFound);
-            }
-
-            return TypedResults.Ok(result);
+            return result.ToOk();
         }
     }
 }

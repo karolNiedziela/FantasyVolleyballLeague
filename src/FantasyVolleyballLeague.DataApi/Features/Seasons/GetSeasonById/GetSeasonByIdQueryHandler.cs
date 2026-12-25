@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasonById
 {
-    internal sealed class GetSeasonByIdQueryHandler : IQueryHandler<GetSeasonByIdQuery, GetSeasonByIdResponse?>
+    internal sealed class GetSeasonByIdQueryHandler : IQueryHandler<GetSeasonByIdQuery, Result<GetSeasonByIdResponse>>
     {
         private readonly IDbContext _dbContext;
 
@@ -16,7 +16,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasonById
             _dbContext = dbContext;
         }
 
-        public async Task<GetSeasonByIdResponse?> HandleAsync(GetSeasonByIdQuery query, CancellationToken cancellationToken)
+        public async Task<Result<GetSeasonByIdResponse>> HandleAsync(GetSeasonByIdQuery query, CancellationToken cancellationToken)
         {
             var allSeasons = _dbContext.Set<Season>();
             Expression<Func<Season, SeasonSummaryResponse>> toSummary = season => new SeasonSummaryResponse
@@ -63,7 +63,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Seasons.GetSeasonById
 
             if (season is null)
             {
-                return null;
+                return NotFoundErrors.Season;
             }
 
             var phases = await LoadPhasesAsync(query.Id, cancellationToken);

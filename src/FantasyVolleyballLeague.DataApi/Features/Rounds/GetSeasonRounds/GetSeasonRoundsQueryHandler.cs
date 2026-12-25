@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetSeasonRounds
 {
-    internal sealed class GetSeasonRoundsQueryHandler : IQueryHandler<GetSeasonRoundsQuery, PagedResponse<RoundSummaryResponse>?>
+    internal sealed class GetSeasonRoundsQueryHandler : IQueryHandler<GetSeasonRoundsQuery, Result<PagedResponse<RoundSummaryResponse>>>
     {
         private readonly IDbContext _dbContext;
 
@@ -16,14 +16,14 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetSeasonRounds
             _dbContext = dbContext;
         }
 
-        public async Task<PagedResponse<RoundSummaryResponse>?> HandleAsync(GetSeasonRoundsQuery query, CancellationToken cancellationToken)
+        public async Task<Result<PagedResponse<RoundSummaryResponse>>> HandleAsync(GetSeasonRoundsQuery query, CancellationToken cancellationToken)
         {
             var seasonExists = await _dbContext.Set<Season>()
                 .AnyAsync(x => x.Id == query.SeasonId, cancellationToken);
 
             if (!seasonExists)
             {
-                return null;
+                return NotFoundErrors.Season;
             }
 
             return await _dbContext.Set<Round>()

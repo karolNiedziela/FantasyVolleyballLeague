@@ -13,13 +13,13 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Leagues.GetL
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheLeagueDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheLeagueDoesNotExist()
         {
             await SeedAsync(League("TAURON Liga", 1, LeagueGender.Men));
 
-            var result = await Handle(new GetLeagueByIdQuery(EntityId.New()));
+            var result = await HandleResult(new GetLeagueByIdQuery(EntityId.New()));
 
-            result.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.League);
         }
 
         [Fact]
@@ -92,7 +92,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Leagues.GetL
             return new League(name, divisionNumber, Country.Poland.Id, gender.Id);
         }
 
-        private Task<GetLeagueByIdResponse?> Handle(GetLeagueByIdQuery query)
+        private async Task<GetLeagueByIdResponse> Handle(GetLeagueByIdQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<GetLeagueByIdResponse>> HandleResult(GetLeagueByIdQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetLeagueByIdQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

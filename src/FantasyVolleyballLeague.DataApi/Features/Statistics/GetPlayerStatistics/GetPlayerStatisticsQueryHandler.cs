@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetPlayerStatistics
 {
-    internal sealed class GetPlayerStatisticsQueryHandler : IQueryHandler<GetPlayerStatisticsQuery, PagedResponse<PlayerStatisticsResponse>?>
+    internal sealed class GetPlayerStatisticsQueryHandler : IQueryHandler<GetPlayerStatisticsQuery, Result<PagedResponse<PlayerStatisticsResponse>>>
     {
         private readonly IDbContext _dbContext;
 
@@ -17,14 +17,14 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetPlayerStatistic
             _dbContext = dbContext;
         }
 
-        public async Task<PagedResponse<PlayerStatisticsResponse>?> HandleAsync(GetPlayerStatisticsQuery query, CancellationToken cancellationToken)
+        public async Task<Result<PagedResponse<PlayerStatisticsResponse>>> HandleAsync(GetPlayerStatisticsQuery query, CancellationToken cancellationToken)
         {
             var playerExists = await _dbContext.Set<Player>()
                 .AnyAsync(x => x.Id == query.PlayerId, cancellationToken);
 
             if (!playerExists)
             {
-                return null;
+                return NotFoundErrors.Player;
             }
 
             var page = await _dbContext.Set<PlayerMatchStatistics>()

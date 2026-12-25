@@ -16,15 +16,15 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetR
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_TheRosterDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_TheRosterDoesNotExist()
         {
             var season = SeasonSeeds.Season(_men, 2023);
             var club = NameSeeds.Club(_men, "Lublin");
             await SeedAsync(_men, season, club, NameSeeds.Roster(_men, season, club, "Lublin"));
 
-            var result = await Handle(EntityId.New());
+            var result = await HandleResult(EntityId.New());
 
-            result.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Roster);
         }
 
         [Fact]
@@ -352,7 +352,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Rosters.GetR
             result.ShouldNotBeNull().Staff.ShouldHaveSingleItem().StaffMemberId.ShouldBe(own.Id);
         }
 
-        private Task<GetRosterByIdResponse?> Handle(Guid id)
+        private async Task<GetRosterByIdResponse> Handle(Guid id)
+        {
+            return (await HandleResult(id)).ShouldBeSuccess();
+        }
+
+        private Task<Result<GetRosterByIdResponse>> HandleResult(Guid id)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetRosterByIdQueryHandler(dbContext).HandleAsync(new GetRosterByIdQuery(id), TestContext.Current.CancellationToken));

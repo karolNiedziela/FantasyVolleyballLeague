@@ -19,11 +19,11 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
         }
 
         [Fact]
-        public async Task HandleAsync_Should_ReturnNull_When_ThePlayerDoesNotExist()
+        public async Task HandleAsync_Should_ReturnNotFoundError_When_ThePlayerDoesNotExist()
         {
-            var page = await Handle(new GetPlayerStatisticsQuery(EntityId.New()));
+            var result = await HandleResult(new GetPlayerStatisticsQuery(EntityId.New()));
 
-            page.ShouldBeNull();
+            result.ShouldBeError(NotFoundErrors.Player);
         }
 
         [Fact]
@@ -238,7 +238,12 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Statistics.G
             page.Items.Select(item => item.Match.Id).ShouldBe([matches[1].Id, matches[2].Id]);
         }
 
-        private Task<PagedResponse<PlayerStatisticsResponse>?> Handle(GetPlayerStatisticsQuery query)
+        private async Task<PagedResponse<PlayerStatisticsResponse>> Handle(GetPlayerStatisticsQuery query)
+        {
+            return (await HandleResult(query)).ShouldBeSuccess();
+        }
+
+        private Task<Result<PagedResponse<PlayerStatisticsResponse>>> HandleResult(GetPlayerStatisticsQuery query)
         {
             return ExecuteDbContextAsync(dbContext =>
                 new GetPlayerStatisticsQueryHandler(dbContext).HandleAsync(query, TestContext.Current.CancellationToken));

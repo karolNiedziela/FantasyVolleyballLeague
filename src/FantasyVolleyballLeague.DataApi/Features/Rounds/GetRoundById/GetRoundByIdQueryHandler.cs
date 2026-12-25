@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById
 {
-    internal sealed class GetRoundByIdQueryHandler : IQueryHandler<GetRoundByIdQuery, GetRoundByIdResponse?>
+    internal sealed class GetRoundByIdQueryHandler : IQueryHandler<GetRoundByIdQuery, Result<GetRoundByIdResponse>>
     {
         private readonly IDbContext _dbContext;
 
@@ -15,7 +15,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById
             _dbContext = dbContext;
         }
 
-        public async Task<GetRoundByIdResponse?> HandleAsync(GetRoundByIdQuery query, CancellationToken cancellationToken)
+        public async Task<Result<GetRoundByIdResponse>> HandleAsync(GetRoundByIdQuery query, CancellationToken cancellationToken)
         {
             var season = await _dbContext.Set<Round>()
                 .Where(x => x.Id == query.Id)
@@ -30,7 +30,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Rounds.GetRoundById
 
             if (season is null)
             {
-                return null;
+                return NotFoundErrors.Round;
             }
 
             var rounds = await _dbContext.Set<Round>()
