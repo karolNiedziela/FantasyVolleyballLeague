@@ -46,7 +46,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetSeasonPlayerSta
                 .ApplySort(query)
                 .ToPagedResponseAsync(query.Offset, query.Limit, cancellationToken);
 
-            var playerIds = page.Items.Select(item => item.PlayerId).ToList();
+            var playerIds = page.Items.Select(item => item.PlayerOrSeasonId).ToList();
             var players = await _dbContext.Set<Player>()
                 .Where(x => playerIds.Contains(x.Id))
                 .Select(x => new PlayerSummaryResponse { Id = x.Id, FullName = x.FullName })
@@ -54,7 +54,11 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetSeasonPlayerSta
             var rosters = await GetRostersAsync(seasonLines, playerIds, cancellationToken);
 
             var items = page.Items
-                .Select(item => ToResponse(item, players[item.PlayerId], rosters[item.PlayerId].ToList()))
+                .Select(item => new SeasonPlayerStatisticsResponse(item)
+                {
+                    Player = players[item.PlayerOrSeasonId],
+                    Rosters = rosters[item.PlayerOrSeasonId].ToList()
+                })
                 .ToList();
 
             return new PagedResponse<SeasonPlayerStatisticsResponse>(items, page.Offset, page.Limit, page.TotalCount);
@@ -76,42 +80,6 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetSeasonPlayerSta
             return playerRosters.ToLookup(
                 x => x.PlayerId,
                 x => new RosterSummaryResponse { Id = x.RosterId, Name = x.Name });
-        }
-
-        private static SeasonPlayerStatisticsResponse ToResponse(
-            PlayerStatisticsTotals totals,
-            PlayerSummaryResponse player,
-            IReadOnlyList<RosterSummaryResponse> rosters)
-        {
-            if (totals.LinesWithStatistics == 0)
-            {
-                return new SeasonPlayerStatisticsResponse { Player = player, Rosters = rosters };
-            }
-
-            return new SeasonPlayerStatisticsResponse
-            {
-                Player = player,
-                Rosters = rosters,
-                MatchesPlayed = totals.MatchesPlayed,
-                PointsTotal = totals.PointsTotal,
-                PointsPerMatch = StatisticsRates.PerMatch(totals.PointsTotal, totals.MatchesPlayed),
-                ServeTotal = totals.ServeTotal,
-                ServeErrors = totals.ServeErrors,
-                Aces = totals.Aces,
-                ReceptionTotal = totals.ReceptionTotal,
-                ReceptionErrors = totals.ReceptionErrors,
-                ReceptionPositivePercent = StatisticsRates.Percent(totals.ReceptionPositiveCount, totals.ReceptionTotalWithPositiveCount),
-                ReceptionPerfectPercent = StatisticsRates.Percent(totals.ReceptionPerfectCount, totals.ReceptionTotalWithPerfectCount),
-                AttackTotal = totals.AttackTotal,
-                AttackErrors = totals.AttackErrors,
-                AttackBlocked = totals.AttackBlocked,
-                AttackPoints = totals.AttackPoints,
-                AttackSuccessPercent = StatisticsRates.Percent(totals.AttackPoints, totals.AttackTotal),
-                AttackEfficiencyPercent = StatisticsRates.Percent(
-                    totals.AttackPoints - totals.AttackErrors - totals.AttackBlocked,
-                    totals.AttackTotal),
-                Blocks = totals.Blocks
-            };
         }
     }
 }
