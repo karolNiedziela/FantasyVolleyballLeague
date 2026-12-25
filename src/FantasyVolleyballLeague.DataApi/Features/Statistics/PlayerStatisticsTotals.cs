@@ -5,7 +5,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics
     /// </summary>
     internal sealed record PlayerStatisticsTotals
     {
-        public Guid PlayerId { get; init; }
+        public Guid PlayerOrSeasonId { get; init; }
 
         /// <summary>
         /// 0 when the player only has lineup-only lines, so the zero sums below mean "unknown".

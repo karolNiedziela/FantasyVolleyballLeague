@@ -13,7 +13,7 @@ namespace FantasyVolleyballLeague.DataApi.Features.Statistics.GetSeasonPlayerSta
         [FromQuery(Name = PagingQueryParameters.Offset)] int Offset = PagingDefaults.DefaultOffset,
         [FromQuery(Name = PagingQueryParameters.Limit)] int Limit = PagingDefaults.DefaultLimit) : ISortableQuery<PlayerStatisticsTotals>, IPagedQuery
     {
-        public static SortMap<PlayerStatisticsTotals> SortMap { get; } = new SortMap<PlayerStatisticsTotals>(x => x.PlayerId)
+        public static SortMap<PlayerStatisticsTotals> SortMap { get; } = new SortMap<PlayerStatisticsTotals>(x => x.PlayerOrSeasonId)
             .Add(StatisticsSortFields.Points, x => x.PointsTotal)
             .AddWithNullsLast(
                 StatisticsSortFields.PointsPerMatch,
