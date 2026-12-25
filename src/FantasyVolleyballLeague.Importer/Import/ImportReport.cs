@@ -24,6 +24,12 @@ namespace FantasyVolleyballLeague.Importer.Import
         public int MatchesWithoutMvp { get; set; }
 
         /// <summary>
+        /// Statistics lines of the matches imported in this run that have receptions but no positive or perfect count.
+        /// A sudden rise means that the website changed how it rounds the percentages.
+        /// </summary>
+        public int ReceptionCountsMissing { get; set; }
+
+        /// <summary>
         /// Players matched by roster shirt number or name (widget era, no player id in statistics).
         /// </summary>
         public int PlayersResolvedByRoster { get; set; }

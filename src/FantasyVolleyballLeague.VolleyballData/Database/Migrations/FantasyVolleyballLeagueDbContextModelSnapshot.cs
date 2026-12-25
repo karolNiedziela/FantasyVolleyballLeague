@@ -2129,9 +2129,15 @@ namespace FantasyVolleyballLeague.VolleyballData.Database.Migrations
                     b.Property<int?>("ReceptionErrors")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("ReceptionPerfectCount")
+                        .HasColumnType("integer");
+
                     b.Property<decimal?>("ReceptionPerfectPercent")
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)");
+
+                    b.Property<int?>("ReceptionPositiveCount")
+                        .HasColumnType("integer");
 
                     b.Property<decimal?>("ReceptionPositivePercent")
                         .HasPrecision(5, 2)
