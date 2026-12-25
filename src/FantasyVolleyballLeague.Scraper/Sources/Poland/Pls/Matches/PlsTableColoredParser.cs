@@ -53,6 +53,10 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
             //   12=ReceptionTotal, 13=ReceptionErrors, 14=Pos%, 15=Perf%,
             //   16=AttackTotal, 17=AttackErrors, 18=Blocked, 19=AttackPts, 20=Skut%, 21=Eff%,
             //   22=Blocks, 23=Wyblok, 24=Obrona, 25=Asysta
+            var receptionTotal = cells.IntAt(12);
+            var receptionPositivePercent = cells.TextAt(14);
+            var receptionPerfectPercent = cells.TextAt(15);
+
             return new PlayerMatchStatistics
             {
                 Number = HtmlNodeExtensions.ParseIntOrNull(th.Element("span")?.InnerText),
@@ -62,10 +66,12 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
                 ServeTotal = cells.IntAt(8),
                 ServeErrors = cells.IntAt(9),
                 Aces = cells.IntAt(10),
-                ReceptionTotal = cells.IntAt(12),
+                ReceptionTotal = receptionTotal,
                 ReceptionErrors = cells.IntAt(13),
-                ReceptionPositivePercent = cells.TextAt(14),
-                ReceptionPerfectPercent = cells.TextAt(15),
+                ReceptionPositivePercent = receptionPositivePercent,
+                ReceptionPerfectPercent = receptionPerfectPercent,
+                ReceptionPositiveCount = PlsReceptionCounts.FromRoundedPercent(receptionTotal, receptionPositivePercent),
+                ReceptionPerfectCount = PlsReceptionCounts.FromRoundedPercent(receptionTotal, receptionPerfectPercent),
                 AttackTotal = cells.IntAt(16),
                 AttackErrors = cells.IntAt(17),
                 AttackBlocked = cells.IntAt(18),

@@ -31,6 +31,10 @@
 
         public string? ReceptionPerfectPercent { get; init; }
 
+        public int? ReceptionPositiveCount { get; init; }
+
+        public int? ReceptionPerfectCount { get; init; }
+
         public int? AttackTotal { get; init; }
 
         public int? AttackErrors { get; init; }

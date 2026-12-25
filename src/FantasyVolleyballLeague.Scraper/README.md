@@ -240,6 +240,7 @@ Identifiers (`MatchId`, `ExternalId`) are the ids used by the league website.
 | `Date`, `IsTimeConfirmed` | UTC. For fixtures whose time is not announced yet, the date is local midnight and `IsTimeConfirmed` is `false`. |
 | `Stage`                   | Playoff stage, e.g. `I Ćwierćfinał`; empty when a phase has a single stage (the regular season).                |
 | Player statistics         | `null` when the source does not provide them. Percentages are kept as written by the website (`"41%"`, `"-"`).  |
+| `ReceptionPositiveCount`, `ReceptionPerfectCount` | Counts of positive and perfect receptions. A source that shows only the percentage derives them from it (see the PLS section); `0` without receptions, `null` when no count, or more than one, reproduces the percentage. |
 
 A roster file contains `Club` (`ExternalId`, `Name`) and `Players`
 (`ExternalId`, `FullName` as "First Last", `Position`, `ShirtNumber`,
@@ -299,6 +300,15 @@ for every season, but player statistics come in three formats:
 Widget-era statistics have no player ids, so the Importer matches those players
 through the season roster by shirt number and name. Scrape rosters for those
 seasons (`--job Rosters --from 2018`).
+
+Both formats with statistics show positive and perfect receptions only as a
+whole percentage, rounded differently, and `PlsReceptionCounts` derives the
+counts from it: the table shows `round(100 * count / total)`; the widget shows
+`Math.floor(100 * ratio)` of a server ratio rounded to two decimals (so 4 of 14
+receptions, 0.29, is shown as 28%). Checked on every line scraped up to
+2026-11: the rule of the format gives exactly one count for all but one of
+77,355 lines. That line has two possible counts, so its count stays `null`; this
+can happen in the widget when a player has more than about 50 receptions.
 
 ### Adding a source
 

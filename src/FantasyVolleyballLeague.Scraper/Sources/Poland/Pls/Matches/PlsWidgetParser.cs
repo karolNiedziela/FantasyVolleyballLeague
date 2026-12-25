@@ -72,6 +72,9 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
             var reception = GetColumns(items[5]);
             var attack = GetColumns(items[6]);
             var block = GetColumns(items[7]);
+            var receptionTotal = reception.IntAt(0);
+            var receptionPositivePercent = reception.TextAt(2);
+            var receptionPerfectPercent = reception.TextAt(3);
 
             return new PlayerMatchStatistics
             {
@@ -81,10 +84,12 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches
                 ServeTotal = serve.IntAt(0),
                 ServeErrors = serve.IntAt(1),
                 Aces = serve.IntAt(2),
-                ReceptionTotal = reception.IntAt(0),
+                ReceptionTotal = receptionTotal,
                 ReceptionErrors = reception.IntAt(1),
-                ReceptionPositivePercent = reception.TextAt(2),
-                ReceptionPerfectPercent = reception.TextAt(3),
+                ReceptionPositivePercent = receptionPositivePercent,
+                ReceptionPerfectPercent = receptionPerfectPercent,
+                ReceptionPositiveCount = PlsReceptionCounts.FromWidgetPercent(receptionTotal, receptionPositivePercent),
+                ReceptionPerfectCount = PlsReceptionCounts.FromWidgetPercent(receptionTotal, receptionPerfectPercent),
                 AttackTotal = attack.IntAt(0),
                 AttackErrors = attack.IntAt(1),
                 AttackBlocked = attack.IntAt(2),
