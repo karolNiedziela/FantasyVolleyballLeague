@@ -50,5 +50,10 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
         public OfficialsResponse Officials { get; init; } = new();
 
         public PlayerSummaryResponse? Mvp { get; init; }
+
+        /// <summary>
+        /// The awards won in the match, without the MVP. Players who tie have one entry each.
+        /// </summary>
+        public IReadOnlyList<MatchAwardResponse> Awards { get; init; } = [];
     }
 }

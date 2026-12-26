@@ -75,7 +75,18 @@ namespace FantasyVolleyballLeague.DataApi.Features.Matches.GetMatchById
                         SecondReferee = x.Officials.SecondReferee,
                         Commissioner = x.Officials.Commissioner
                     },
-                    Mvp = x.Mvp == null ? null : new PlayerSummaryResponse { Id = x.Mvp.Id, FullName = x.Mvp.FullName }
+                    Mvp = x.Mvp == null ? null : new PlayerSummaryResponse { Id = x.Mvp.Id, FullName = x.Mvp.FullName },
+                    Awards = x.Awards
+                        .OrderBy(matchAward => matchAward.AwardId)
+                        .ThenBy(matchAward => matchAward.Player.FullName)
+                        .ThenBy(matchAward => matchAward.Id)
+                        .Select(matchAward => new MatchAwardResponse
+                        {
+                            Award = matchAward.Award.Code,
+                            Player = new PlayerSummaryResponse { Id = matchAward.Player.Id, FullName = matchAward.Player.FullName },
+                            Serve = matchAward.Serve == null ? null : new AwardedServeResponse { SpeedKmh = matchAward.Serve.SpeedKmh }
+                        })
+                        .ToList()
                 })
                 .FirstOrDefaultAsync(cancellationToken);
 

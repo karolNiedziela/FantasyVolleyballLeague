@@ -35,6 +35,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetM
                 new Venue("Hala Globus", "Lublin"),
                 new MatchOfficials("Anna Nowak", null, null));
             match.AssignMvp(mvp.Id);
+            match.ReplaceServeAward(Award.RedBullSuperAce.Id, [(mvp.Id, 126)]);
             await SeedAsync(_men, mvp);
             await SeedAsync(arena.Entities.Append(match));
 
@@ -47,7 +48,7 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetM
                 [
                     "id", "externalId", "date", "isTimeConfirmed", "matchNumber", "status", "statisticsLevel", "attendance",
                     "league", "season", "round", "homeRoster", "awayRoster", "homeSetsWon", "awaySetsWon", "sets",
-                    "venue", "officials", "mvp"
+                    "venue", "officials", "mvp", "awards"
                 ],
                 ignoreOrder: true);
             PropertyNames(root["league"]!.AsObject()).ShouldBe(["id", "name", "divisionNumber", "country", "gender"], ignoreOrder: true);
@@ -59,6 +60,9 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetM
             PropertyNames(root["venue"]!.AsObject()).ShouldBe(["name", "city"], ignoreOrder: true);
             PropertyNames(root["officials"]!.AsObject()).ShouldBe(["firstReferee", "secondReferee", "commissioner"], ignoreOrder: true);
             PropertyNames(root["mvp"]!.AsObject()).ShouldBe(["id", "fullName"], ignoreOrder: true);
+            PropertyNames(root["awards"]![0]!.AsObject()).ShouldBe(["award", "player", "serve"], ignoreOrder: true);
+            PropertyNames(root["awards"]![0]!["player"]!.AsObject()).ShouldBe(["id", "fullName"], ignoreOrder: true);
+            PropertyNames(root["awards"]![0]!["serve"]!.AsObject()).ShouldBe(["speedKmh"]);
             root["status"]!.GetValue<string>().ShouldBe("finished");
             root["statisticsLevel"]!.GetValue<string>().ShouldBe("full");
             root["officials"]!["secondReferee"].ShouldBeNull();

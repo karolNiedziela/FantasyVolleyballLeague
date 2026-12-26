@@ -78,7 +78,7 @@ and `Error`, in `Common/ErrorHandling`), for example `return NotFoundErrors.Seas
   put `NotFound` in `Results<...>`: it describes the 404 a second time, and since ASP.NET Core 11 two descriptions of
   one status code make the OpenAPI document answer 500.
 
-Lookups (gender, country, position, match status, statistics level, staff role) are exposed by their `Code`: a stable `snake_case`
+Lookups (gender, country, position, match status, statistics level, staff role, award) are exposed by their `Code`: a stable `snake_case`
 value (`women`, `outside_hitter`, `lineup_only`; countries use lowercase ISO 3166-1 alpha-2, `pl`), never by id or
 `Name`. Responses carry the plain code (`"gender": "women"`); labels and translations belong to the clients. A lookup
 filter is a `string?` query parameter registered with `.WithCodeFilter(parameter, description, codes)`, which answers
