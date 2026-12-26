@@ -16,9 +16,9 @@ The Scraper and the Importer share nothing but the raw JSON files and the positi
 | `FantasyVolleyballLeague.DataApi` | Public read-only ASP.NET Core minimal API for third parties (vertical slices, URL versioning). Applies migrations on startup in Development. |
 | `FantasyVolleyballLeague.Scraper` | Playwright + HtmlAgilityPack **scraper** CLI. Source-independent processors (`DataProcessors/`), shared raw models (`Models/`) and per-source scrapers (`Sources/`). Writes raw JSON to `data/raw`. |
 | `FantasyVolleyballLeague.Importer` | **Importer** console app. Reads `data/raw`, upserts into Postgres using the VolleyballData DbContext (`InternalsVisibleTo`). |
-| `FantasyVolleyballLeague.AppHost` | Aspire: Postgres container, DataApi (healthy once migrations are applied), and explicit-start resources started from the dashboard: `scraper-matches` (current season matches), `scraper-rosters` (current season rosters) and `importer` (waits for the DataApi). Historical backfills run from the Scraper CLI. |
+| `FantasyVolleyballLeague.AppHost` | Aspire: Postgres container, DataApi (healthy once migrations are applied), and explicit-start resources started from the dashboard: `scraper-matches` (current season matches and awards), `scraper-rosters` (current season rosters) and `importer` (waits for the DataApi). Historical backfills run from the Scraper CLI. |
 | `FantasyVolleyballLeague.ServiceDefaults` | Aspire service defaults (OpenTelemetry, health checks). |
-| `FantasyVolleyballLeague.Shared` | Small dependency-free types and constants shared by the AppHost, the DataApi, the Importer, the Scraper, `VolleyballData` and the tests: `Constants/` (`PhaseNames`, `PositionNames`: the names in the raw JSON and in the database), `Persistence/` (`DatabaseResource`: database name and the pinned Postgres image), `Types/` (`Entity`, `EntityId`) and `Text/` (`NameNormalizer`). No packages. |
+| `FantasyVolleyballLeague.Shared` | Small dependency-free types and constants shared by the AppHost, the DataApi, the Importer, the Scraper, `VolleyballData` and the tests: `Constants/` (`PhaseNames`, `PositionNames`, `AwardCodes`: the values in the raw JSON and in the database), `Persistence/` (`DatabaseResource`: database name and the pinned Postgres image), `Types/` (`Entity`, `EntityId`) and `Text/` (`NameNormalizer`). No packages. |
 
 Project references:
 - `DataApi` → `VolleyballData`, `Shared`, `ServiceDefaults`.
@@ -49,7 +49,7 @@ The backend is split by product area, not by technical layer. Do not add Domain/
       └── Infrastructure/  # DI wiring
 
 - `FantasyVolleyballLeague.Shared`: a small library of public, dependency-free building blocks used by several projects,
-  one folder per kind: `Constants/` (`PhaseNames`, `PositionNames`), `Persistence/` (`DatabaseResource`), `Types/`
+  one folder per kind: `Constants/` (`PhaseNames`, `PositionNames`, `AwardCodes`), `Persistence/` (`DatabaseResource`), `Types/`
   (`Entity`, `EntityId`) and `Text/` (`NameNormalizer`). Pure code only: no NuGet packages and no reference to another
   project, so the Importer and the AppHost do not pull in ASP.NET Core (the reason it is not part of `ServiceDefaults`).
   Something belongs here only when two projects need it; code used by one project stays in that project. Its namespaces

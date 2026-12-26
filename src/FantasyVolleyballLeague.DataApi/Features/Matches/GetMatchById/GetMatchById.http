@@ -1,6 +1,6 @@
 @MatchId = 00000000-0000-0000-0000-000000000000
 
-### Match with its league, season, round, rosters, sets, venue, officials and MVP (take the id from GET /matches)
+### Match with its league, season, round, rosters, sets, venue, officials, MVP and awards (take the id from GET /matches)
 GET {{DataApi_HostAddress}}/api/{{ApiVersion}}/matches/{{MatchId}}
 Accept: application/json
 

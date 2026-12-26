@@ -40,6 +40,10 @@ PLS URL patterns (`PlsUrls`):
   (BBTS Bielsko-Biała is 11 on tauronliga.pl and 12 on tauron1liga.pl), and the same id means different clubs on
   different sites. Filter rosters by club id together with the league. The site navigation also contains `/teams/id/` links, so selectors must be scoped to the match header.
 - Player: `/players/id/{playerId}/tour/{tour}.html`. The player id is stable across seasons.
+- Red Bull Super As ranking: `/super-as/p/{page}/rankingScope/season/tour/{tour}/action/ranking.html` on
+  `https://superas.tauronliga.pl` (men's TAURON Liga only, from 2026/27). It lists every ace of at least 100 km/h with
+  the player id and the match id. The fastest ace of a match wins the award; speeds are whole km/h, so players can tie.
+  The `super-ace` widget on the match page shows the same aces without ids, so it is not used.
 
 PLS match page eras (each has its own parser in `Scraper/Sources/Poland/Pls/Matches`; the header
 `PlsMatchHeaderParser` works for all eras):

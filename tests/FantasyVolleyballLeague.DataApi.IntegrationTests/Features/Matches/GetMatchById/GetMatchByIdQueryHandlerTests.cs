@@ -102,6 +102,57 @@ namespace FantasyVolleyballLeague.DataApi.IntegrationTests.Features.Matches.GetM
             response.Officials.SecondReferee.ShouldBeNull();
             response.Officials.Commissioner.ShouldBeNull();
             response.Mvp.ShouldBeNull();
+            response.Awards.ShouldBeEmpty();
+        }
+
+        [Fact]
+        public async Task HandleAsync_Should_ReturnTheWinnerOfAnAward()
+        {
+            var arena = new MatchArena(_men);
+            var winner = NameSeeds.Player("Jan Kowalski");
+            var match = arena.Match(sets: [(25, 20), (25, 20), (25, 20)]);
+            match.ReplaceServeAward(Award.RedBullSuperAce.Id, [(winner.Id, 126)]);
+            await SeedAsync(_men, winner);
+            await SeedAsync(arena.Entities.Append(match));
+
+            var response = await Handle(match.Id);
+
+            var award = response.Awards.ShouldHaveSingleItem();
+            award.Award.ShouldBe("red_bull_super_ace");
+            award.Player.Id.ShouldBe(winner.Id);
+            award.Player.FullName.ShouldBe("Jan Kowalski");
+            award.Serve.ShouldNotBeNull().SpeedKmh.ShouldBe(126);
+        }
+
+        [Fact]
+        public async Task HandleAsync_Should_ReturnEveryWinnerByName_When_PlayersTie()
+        {
+            var arena = new MatchArena(_men);
+            var zielinski = NameSeeds.Player("Piotr Zieliński");
+            var kowalski = NameSeeds.Player("Jan Kowalski");
+            var match = arena.Match(sets: [(25, 20), (25, 20), (25, 20)]);
+            match.ReplaceServeAward(Award.RedBullSuperAce.Id, [(zielinski.Id, 113), (kowalski.Id, 113)]);
+            await SeedAsync(_men, zielinski, kowalski);
+            await SeedAsync(arena.Entities.Append(match));
+
+            var response = await Handle(match.Id);
+
+            response.Awards.Select(award => award.Player.FullName).ShouldBe(["Jan Kowalski", "Piotr Zieliński"]);
+            response.Sets.Count.ShouldBe(3);
+        }
+
+        [Fact]
+        public async Task HandleAsync_Should_ReturnNoServe_When_TheAwardIsNotGivenForAServe()
+        {
+            var arena = new MatchArena(_men);
+            var winner = NameSeeds.Player("Jan Kowalski");
+            var match = arena.Match();
+            await SeedAsync(_men, winner);
+            await SeedAsync(arena.Entities.Concat([match, new MatchAward(match.Id, Award.RedBullSuperAce.Id, winner.Id)]));
+
+            var response = await Handle(match.Id);
+
+            response.Awards.ShouldHaveSingleItem().Serve.ShouldBeNull();
         }
 
         [Fact]

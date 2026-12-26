@@ -17,5 +17,10 @@ namespace FantasyVolleyballLeague.Scraper
         public string DisplayName { get; set; } = string.Empty;
 
         public string BaseUrl { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Whether to scrape awards after the matches of the league. Its source knows which ones.
+        /// </summary>
+        public bool HasAwards { get; set; }
     }
 }

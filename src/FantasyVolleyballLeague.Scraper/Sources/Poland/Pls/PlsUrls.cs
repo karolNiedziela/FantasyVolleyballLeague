@@ -40,5 +40,16 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls
                 ? $"{league.BaseUrl}/players/id/{player}.html"
                 : $"{league.BaseUrl}/players/id/{player}/tour/{tour.Value.ToString(CultureInfo.InvariantCulture)}.html";
         }
+
+        /// <summary>
+        /// A page (from 1) of the Super As season ranking, on the <c>superas</c> subdomain of the league's website.
+        /// </summary>
+        public static string SuperAceRanking(LeagueOptions league, int tour, int page)
+        {
+            var baseUrl = league.BaseUrl.Replace("://www.", "://superas.", StringComparison.Ordinal);
+            var pageNumber = page.ToString(CultureInfo.InvariantCulture);
+            var tourId = tour.ToString(CultureInfo.InvariantCulture);
+            return $"{baseUrl}/super-as/p/{pageNumber}/rankingScope/season/tour/{tourId}/action/ranking.html";
+        }
     }
 }

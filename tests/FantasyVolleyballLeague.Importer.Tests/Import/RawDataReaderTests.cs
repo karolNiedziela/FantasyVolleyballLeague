@@ -90,6 +90,15 @@ namespace FantasyVolleyballLeague.Importer.Tests.Import
             (player.ReceptionPositiveCount, player.ReceptionPerfectCount).ShouldBe((9, 4));
         }
 
+        [Fact]
+        public async Task ReadAsync_Should_ReadTheAcesOfAnAwardFile()
+        {
+            var award = await RawDataReader.ReadAsync<AwardFile>(FilePath("award-with-ace.json"), file => file.SchemaVersion, TestContext.Current.CancellationToken);
+
+            award.Award.ShouldBe("red_bull_super_ace");
+            award.Aces.ShouldBe([new AceFile { MatchId = 101, Player = new PlayerReferenceFile("Jan Kowalski", 7), SpeedKmh = 126 }]);
+        }
+
         private static RawDataReader CreateReader()
         {
             return new RawDataReader(Options.Create(new StorageOptions { DataRoot = DataRoot }));

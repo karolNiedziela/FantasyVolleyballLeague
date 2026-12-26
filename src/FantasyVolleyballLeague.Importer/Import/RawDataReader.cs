@@ -4,7 +4,7 @@ using Microsoft.Extensions.Options;
 namespace FantasyVolleyballLeague.Importer.Import
 {
     /// <summary>
-    /// Reads the raw JSON layer written by the scraper (<c>{DataRoot}/raw/{matches|rosters}/{League}/{YYYY-YYYY}/*.json</c>).
+    /// Reads the raw JSON layer written by the scraper (<c>{DataRoot}/raw/{matches|rosters|awards}/{League}/{YYYY-YYYY}/*.json</c>).
     /// </summary>
     internal sealed class RawDataReader
     {

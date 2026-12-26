@@ -4,5 +4,6 @@ namespace FantasyVolleyballLeague.Scraper
     {
         Matches,
         Rosters,
+        Awards,
     }
 }

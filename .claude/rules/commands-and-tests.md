@@ -10,9 +10,10 @@ dotnet run --project FantasyVolleyballLeague.AppHost
 dotnet build src/FantasyVolleyballLeague.Scraper
 pwsh src/FantasyVolleyballLeague.Scraper/bin/Debug/net11.0/playwright.ps1 install chromium
 
-# Scraper: rosters first (widget-era players are resolved through them), then matches
+# Scraper: rosters first (widget-era players are resolved through them), then matches (with awards); Awards runs alone
 dotnet run --project src/FantasyVolleyballLeague.Scraper -- --job Rosters --from 2018
 dotnet run --project src/FantasyVolleyballLeague.Scraper -- --job Matches --current true
+dotnet run --project src/FantasyVolleyballLeague.Scraper -- --job Awards --current true
 
 # Importer (idempotent)
 dotnet run --project src/FantasyVolleyballLeague.Importer
@@ -21,7 +22,7 @@ dotnet run --project src/FantasyVolleyballLeague.Importer
 dotnet ef migrations add <Name> --project src/FantasyVolleyballLeague.VolleyballData --startup-project src/FantasyVolleyballLeague.DataApi
 ```
 
-Scraper options: `--job Matches|Rosters`, `--league <key>`, `--from <year>`, `--to <year>`, `--current true`,
+Scraper options: `--job Matches|Rosters|Awards`, `--league <key>`, `--from <year>`, `--to <year>`, `--current true`,
 `--force true`, `--max-attempts <n>`. Booleans take an explicit value. A season is identified by its start year.
 Full details are in the Scraper and Importer READMEs.
 

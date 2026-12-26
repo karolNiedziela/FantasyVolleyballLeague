@@ -19,6 +19,11 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls
             return Match(TeamIdRegex(), url);
         }
 
+        public static int? FromMatchUrl(string? url)
+        {
+            return Match(MatchIdRegex(), url);
+        }
+
         public static int? FromTourUrl(string? url)
         {
             return Match(TourIdRegex(), url);
@@ -40,6 +45,9 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls
 
         [GeneratedRegex(@"/teams/id/(\d+)")]
         private static partial Regex TeamIdRegex();
+
+        [GeneratedRegex(@"/games/(?:action/show/)?id/(\d+)")]
+        private static partial Regex MatchIdRegex();
 
         [GeneratedRegex(@"/tour/(\d+)")]
         private static partial Regex TourIdRegex();

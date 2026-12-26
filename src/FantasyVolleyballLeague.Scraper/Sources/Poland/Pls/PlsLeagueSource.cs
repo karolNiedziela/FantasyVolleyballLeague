@@ -1,4 +1,5 @@
 using FantasyVolleyballLeague.Scraper.Models;
+using FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Awards;
 using FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Matches;
 using FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Rosters;
 using FantasyVolleyballLeague.Scraper.Sources.Poland.Pls.Seasons;
@@ -59,6 +60,12 @@ namespace FantasyVolleyballLeague.Scraper.Sources.Poland.Pls
         public Task<RosterRecord> GetRosterAsync(LeagueOptions league, Season season, ClubLink club, RosterRecord? stored, PlaywrightSession session)
         {
             return _rosterScrapper.GetRosterAsync(league, season, club, stored, session);
+        }
+
+        public async Task<IReadOnlyList<AwardRecord>> GetAwardsAsync(LeagueOptions league, Season season, PlaywrightSession session)
+        {
+            var superAce = await PlsSuperAceScrapper.GetAwardAsync(league, season, session);
+            return superAce is null ? [] : [superAce];
         }
     }
 }

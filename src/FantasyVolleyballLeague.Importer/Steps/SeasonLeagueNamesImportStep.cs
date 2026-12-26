@@ -35,7 +35,7 @@ namespace FantasyVolleyballLeague.Importer.Steps
             _options = options.Value;
         }
 
-        public int Order => 3;
+        public int Order => 4;
 
         public string Name => "Set the league name of each season (historical names from league-names.json)";
 

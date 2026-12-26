@@ -37,7 +37,7 @@ namespace FantasyVolleyballLeague.Importer
                 $"reception counts missing: {_report.ReceptionCountsMissing}, " +
                 $"file errors: {_report.FileErrors.Count}, warnings: {_report.Warnings.Count}");
             Console.WriteLine(
-                $"Seasons renamed: {_report.SeasonsRenamed}; clubs created: {_report.ClubsCreated}, renamed: {_report.ClubsRenamed}, " +
+                $"Match awards changed: {_report.MatchAwardsChanged}; seasons renamed: {_report.SeasonsRenamed}; clubs created: {_report.ClubsCreated}, renamed: {_report.ClubsRenamed}, " +
                 $"deleted: {_report.ClubsDeleted}; rosters moved to another club: {_report.RostersMovedToAnotherClub}; nationalities changed: {_report.NationalitiesChanged}");
             Console.WriteLine($"Report: {reportPath}");
         }

@@ -21,6 +21,7 @@ tauronliga.pl / tauron1liga.pl ──(Scraper, Playwright)──► data/raw/*.j
   - `data/raw/matches/{LeagueKey}/{YYYY-YYYY}/{matchId}.json`
   - `data/raw/matches/{LeagueKey}/{YYYY-YYYY}/_manifest.json`
   - `data/raw/rosters/{LeagueKey}/{YYYY-YYYY}/{clubId}.json`
+  - `data/raw/awards/{LeagueKey}/{YYYY-YYYY}/{awardCode}.json`
 - Files are self-describing (`SchemaVersion: 1`): each file carries its league, season, phase, stage
   and round context. The importer never derives context from folder names.
 - Matches have a `Status` of `Scheduled` or `Finished`. Seasons in progress are re-scraped, and a

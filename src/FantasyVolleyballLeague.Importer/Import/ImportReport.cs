@@ -24,6 +24,11 @@ namespace FantasyVolleyballLeague.Importer.Import
         public int MatchesWithoutMvp { get; set; }
 
         /// <summary>
+        /// Matches whose award winners were set, corrected or removed.
+        /// </summary>
+        public int MatchAwardsChanged { get; set; }
+
+        /// <summary>
         /// Statistics lines of the matches imported in this run that have receptions but no positive or perfect count.
         /// A sudden rise means that the website changed how it rounds the percentages.
         /// </summary>
